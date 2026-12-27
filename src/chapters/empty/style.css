@@ -26,4 +26,6 @@ html:not(.story-on) .opening { position: relative; min-height: 100svh; backgroun
 @media (max-height: 500px) {
   .opening-street { gap: 0.5rem; align-content: end; padding-block: 0 1rem; }
   .opening-street h1 { font-size: min(13vw, 18svh); }
+  /* Leaves the lit windows beside the words in view. */
+  .stage-empty .words p { font-size: min(2.75rem, 12svh); }
 }

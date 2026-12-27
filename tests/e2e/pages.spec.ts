@@ -16,7 +16,7 @@ test.describe('without JavaScript', () => {
   test('all chapters and people are readable', async ({ page }) => {
     await page.goto('/');
     const titles = page.locator('[data-chapter] h2');
-    await expect(titles).toHaveCount(7);
+    await expect(titles).toHaveCount(12);
     for (const title of await titles.all()) await expect(title).toBeVisible();
     const links = page.locator('[data-chapter="0615"] a[href^="/people/"]');
     await expect(links).toHaveCount(4);

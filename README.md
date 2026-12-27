@@ -1,10 +1,12 @@
-# Berlin before it wakes
+# Berlin, lamp to lamp
 
-**Goal:** cinematic scroll stories of cities: Berlin from 04:00 to 07:00 at `/`, and one full day in Karachi at `/karachi`.
+The folder and package still carry the first title, Berlin before it wakes.
+
+**Goal:** cinematic scroll stories of cities: one day in Berlin from 04:00 to 22:00 at `/`, and one full day in Karachi at `/karachi`.
 **Status:** active
 **Started:** 2026-12-27
 
-See [the design](docs/design.md), [the story and shoot plan](docs/story.md) and [the build plan](docs/plan.md).
+See [the design](docs/design.md), [the story and shoot plan](docs/story.md), [the build plan](docs/plan.md) and [Berlin's day after 07:00](docs/design-berlin-day.md).
 
 ## Run it
 
@@ -29,6 +31,11 @@ Every picture and sound is a drawn or generated stand-in. To swap one, save your
 | People | `people/<name>`, `people/<name>-1` and so on | Portraits 1600x1200, face near the center |
 | Sunrise | `sunrise/night`, `day` | Same tripod position, so one fades into the other |
 | Awake | `awake/01` to `04` | Shown as quick cuts |
+| Courtyards | `courtyards/gate-1` to `3`, `yard` | 1600x900. The hole in a gate is transparent, in the exact middle, 30 percent wide and 36 percent high |
+| The field | `the-field/field`, `kite-1` to `5` | Kites are square with a transparent background |
+| Späti | `spaeti/shop`, `shelf-1` to `3`, `door` | Shelves and door are 480x837. Their places in `shop` are set in `src/chapters/spaeti` |
+| Lamps on | `lamps-on/day`, `night` | Same tripod position, the street of Empty |
+| Lights out | the files of Empty | |
 | Sound | `sound/<chapter>` | About 10 seconds, made to loop |
 
 Karachi's files are in `public/media/karachi/`:
@@ -69,6 +76,9 @@ Not checked yet: Safari, Firefox and a real phone.
 
 ## Next
 
+- Look at Berlin's day on branch `build/berlin-day`, then decide about merging it
+- Decide about the [connecting page](docs/design-arrivals.md), then build it
+- Next cities, in this order: Istanbul, Tokyo, Prague, Paris, Mexico City, Reykjavík
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
 
@@ -93,3 +103,5 @@ Not checked yet: Safari, Firefox and a real phone.
 - Each city has its own chapters and own scenes. The engine receives a city and knows none by name
 - Karachi's clock counts on past midnight inside, so 04:45 at the start and 04:45 at the end are different places
 - There is no recorded call to prayer. The chapter shows light only
+- Berlin goes on after 07:00 and ends when its four people go to bed. Karachi returns to its start, Berlin does not
+- In the Späti the page turns dark although it is day outside, because the shop is

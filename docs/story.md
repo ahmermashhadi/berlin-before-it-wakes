@@ -1,5 +1,7 @@
 # Berlin before it wakes
 
+The first seven chapters. The rest of the day is in [Berlin, lamp to lamp](design-berlin-day.md).
+
 **Status:** idea, not approved for building.
 **Design:** [berlin-before-it-wakes-design.md](design.md)
 

@@ -1,0 +1,10 @@
+.stage-courtyards { background: #d3c8b2; }
+/* Its own layer, so the first gate covers the others but never the words. */
+.yards { position: absolute; inset: 0; z-index: 0; }
+/* Larger than the screen, so the next yard already fills it when a gate disappears. */
+.yards .plate {
+  width: max(120vw, 213.4svh);
+  height: max(120svh, 67.5vw);
+  margin-left: calc(max(120vw, 213.4svh) / -2);
+  margin-top: calc(max(120svh, 67.5vw) / -2);
+}

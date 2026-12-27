@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { openStory, scrollToPosition } from '../e2e/helpers.ts';
 
-const positions = [0, 1.25, 3.25, 5.5, 9, 12.5, 14.3, 15.9, 17.25, 18.9];
+const positions = [0, 1.25, 3.25, 5.5, 9, 12.5, 14.3, 15.9, 17.25, 18.9, 22, 24.8, 25.9, 27.6, 28.2, 30.5];
 
 for (const { name, width, height } of [
   { name: 'desktop', width: 1280, height: 800 },

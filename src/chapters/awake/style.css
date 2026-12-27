@@ -1,6 +1,6 @@
 .stage-awake { background: var(--morning); color: var(--dark); }
 .stage-awake .words { background: linear-gradient(to top, rgb(223 230 236 / 0.95), rgb(223 230 236 / 0.7) 50%, transparent); }
 html:not(.story-on) [data-cut]:not([data-cut='3']) { display: none; }
-.stage-awake .words h2 { color: #8a4312; }
+.stage-awake .words h2 { color: #7f3608; }
 /* Calm version: pictures melt into each other instead of cutting. */
 .stage-awake[data-calm] [data-cut] { transition: opacity 600ms var(--ease-out); }

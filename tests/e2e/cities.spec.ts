@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test';
 import { clock, openStory, scrollToPosition } from './helpers.ts';
 
 const cities = [
-  { from: '/', chapters: 7, other: 'Karachi, night to night', to: /\/karachi$/, start: '04:45' },
-  { from: '/karachi', chapters: 12, other: 'Berlin before it wakes', to: /:\d+\/$/, start: '04:00' },
+  { from: '/', chapters: 12, other: 'Karachi, night to night', to: /\/karachi$/, start: '04:45' },
+  { from: '/karachi', chapters: 12, other: 'Berlin, lamp to lamp', to: /:\d+\/$/, start: '04:00' },
 ];
 
 for (const { from, chapters, other, to, start } of cities) {

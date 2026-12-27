@@ -7,18 +7,24 @@ export const berlin: City = {
   id: 'berlin',
   name: 'Berlin',
   path: '',
-  title: 'Berlin before it wakes',
-  description: 'A scroll story of Berlin from 04:00 to 07:00, and the people who wake it.',
+  title: 'Berlin, lamp to lamp',
+  description: 'A scroll story of one day in Berlin, and the four people who wake it.',
   hint: 'Scroll to let the morning in.',
   chapters,
   people,
   peopleChapter: '0615',
   // Quick, because light and dark digits cancel each other out halfway.
-  turns: [{ from: 414.85, to: 415.15, into: 'day' }],
+  turns: [
+    { from: 414.85, to: 415.15, into: 'day' },
+    // The dark shop, and out again.
+    { from: 1044, to: 1046, into: 'night' },
+    { from: 1153.5, to: 1155.5, into: 'day' },
+    { from: 1176.5, to: 1177.5, into: 'night' },
+  ],
   windows,
   credits: {
-    heading: 'Made in Berlin, before breakfast.',
-    text: 'A story told between 04:00 and 07:00.',
+    heading: 'Made in Berlin, between two nights.',
+    text: 'A story told from 04:00 to 22:00.',
     link: 'About this story',
   },
 };

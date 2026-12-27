@@ -54,9 +54,9 @@ test('the crowd changes in cuts, one picture at a time', async ({ page }) => {
   expect(shown.size).toBe(4);
 });
 
-test('the last line and the credits can be reached', async ({ page }) => {
+test('the morning line and the credits can be reached', async ({ page }) => {
   await openStory(page);
-  await scrollToPosition(page, 17.9);
+  await scrollToPosition(page, 17.7);
   await expect(page.getByText('Good morning. You just missed them.')).toBeInViewport();
   await scrollToPosition(page, 99);
   await page.getByRole('link', { name: 'About this story' }).click();

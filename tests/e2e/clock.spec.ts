@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { clock, openStory, scrollToPosition } from './helpers.ts';
 
-test('starts at 04:00 and stops at 07:00', async ({ page }) => {
+test('starts at 04:00 and stops at 22:00', async ({ page }) => {
   await openStory(page);
   await expect(clock(page)).toHaveText('04:00');
   await scrollToPosition(page, 99);
-  await expect(clock(page)).toHaveText('07:00');
+  await expect(clock(page)).toHaveText('22:00');
 });
 
 test('runs backward when scrolling up', async ({ page }) => {
@@ -81,7 +81,7 @@ test.describe('the chapter menu', () => {
     await openStory(page);
     await page.getByRole('button', { name: 'Chapters' }).click();
     const links = page.getByRole('dialog').locator('ol').getByRole('link');
-    await expect(links).toHaveCount(7);
+    await expect(links).toHaveCount(12);
     await links.filter({ hasText: 'Bread' }).click();
     await expect(clock(page)).toHaveText('05:30');
     await expect(page.getByRole('dialog')).toBeHidden();

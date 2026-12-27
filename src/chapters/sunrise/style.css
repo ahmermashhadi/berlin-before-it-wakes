@@ -8,8 +8,14 @@
 /* The second line arrives when the light has turned. */
 .story-on .stage-sunrise .words p:last-child, .story-on .stage-sunset .words p:first-child { color: var(--dark); }
 html:not(.story-on) .wash { display: none; }
-/* Karachi's gold is too close to one orange for both, so its chapter name changes with the light. */
-.story-on[data-city='karachi'] .stage[data-light='night'] .words h2 { color: var(--lamp); }
-.story-on[data-city='karachi'] .stage[data-light='day'] .words h2 { color: #7f3608; }
-[data-city='karachi'] .wash-day { background: linear-gradient(to top, rgb(var(--shade-day) / 0.94), rgb(var(--shade-day) / 0.74) 55%, transparent); }
-[data-city='karachi'] .wash-night { background: linear-gradient(to top, rgb(var(--shade) / 0.88), rgb(var(--shade) / 0.62) 55%, transparent); }
+/* One orange is too weak on both grounds, so the chapter name changes with the light. Berlin's sunrise keeps its own. */
+.story-on .stage-sunset[data-light='night'] .words h2,
+.story-on[data-city='karachi'] .stage-sunrise[data-light='night'] .words h2 { color: var(--lamp); }
+.story-on .stage-sunset[data-light='day'] .words h2,
+.story-on[data-city='karachi'] .stage-sunrise[data-light='day'] .words h2 { color: #7f3608; }
+:is([data-city='karachi'] .stage, .stage-sunset) .wash-day { background: linear-gradient(to top, rgb(var(--shade-day) / 0.94), rgb(var(--shade-day) / 0.74) 55%, transparent); }
+:is([data-city='karachi'] .stage, .stage-sunset) .wash-night { background: linear-gradient(to top, rgb(var(--shade) / 0.88), rgb(var(--shade) / 0.62) 55%, transparent); }
+/* On a phone held sideways the words reach far up. */
+@media (max-height: 500px) {
+  .stage-sunset .wash { inset: 0; }
+}

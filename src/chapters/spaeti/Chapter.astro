@@ -1,0 +1,31 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The dark shop, three lit shelves, and one fridge door that all three use. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const shop = chapter.media[0]!;
+const shelves = chapter.media.slice(1, 4);
+const door = chapter.media[4]!;
+---
+
+<ChapterShell chapter={chapter} scene="spaeti" order={order}>
+  <div class="plate">
+    <Media media={shop} />
+    {
+      shelves.map((shelf, i) => (
+        <div class="fridge" style={`left:${14 + i * 26}%`}>
+          <div class="spill" data-spill />
+          <div class="shelf" data-shelf><Media media={shelf} /></div>
+          <div class="door" data-door><Media media={door} /></div>
+        </div>
+      ))
+    }
+  </div>
+</ChapterShell>

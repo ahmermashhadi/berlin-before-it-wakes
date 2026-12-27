@@ -15,6 +15,11 @@ test('chapters follow the approved times and lengths', () => {
     ['the-early', 375, 3],
     ['sunrise', 410, 2.5],
     ['awake', 420, 1.5],
+    ['courtyards', 600, 2.5],
+    ['the-field', 900, 3],
+    ['spaeti', 1050, 2],
+    ['lamps-on', 1160, 2.5],
+    ['lights-out', 1290, 1.5],
   ]);
 });
 
@@ -63,6 +68,11 @@ for (const city of cities) {
     expect(city.chapters.some((c) => c.id === city.peopleChapter)).toBe(true);
   });
 }
+
+test('Berlin and Karachi are equally long', () => {
+  const length = (city: (typeof cities)[number]) => city.chapters.reduce((sum, chapter) => sum + chapter.screens, 0);
+  expect(length(berlin)).toBe(length(karachi));
+});
 
 test('Berlin keeps its addresses', () => {
   expect(berlin.path).toBe('');

@@ -10,22 +10,23 @@ test('time runs evenly inside each chapter', () => {
   expect(minuteAt(9, chapters)).toBe(352.5);
 });
 
-test('time stops at 07:00 and never starts before 04:00', () => {
+test('time stops at 22:00 and never starts before 04:00', () => {
   expect(minuteAt(16.5, chapters)).toBe(420);
-  expect(minuteAt(99, chapters)).toBe(420);
+  expect(minuteAt(28, chapters)).toBe(1290);
+  expect(minuteAt(99, chapters)).toBe(1320);
   expect(minuteAt(-1, chapters)).toBe(240);
 });
 
 test('a minute maps back to its position', () => {
   expect(positionAt(330, chapters)).toBe(7);
   expect(positionAt(420, chapters)).toBe(16.5);
-  for (const position of [0.4, 3, 8.1, 12, 15.9]) expect(positionAt(minuteAt(position, chapters), chapters)).toBeCloseTo(position);
+  for (const position of [0.4, 3, 8.1, 12, 15.9, 17, 22, 27.5, 29]) expect(positionAt(minuteAt(position, chapters), chapters)).toBeCloseTo(position);
 });
 
 test('finds the chapter and how far into it the reader is', () => {
   expect(chapterAt(9, chapters)).toMatchObject({ chapter: { id: '0530' }, progress: 0.5 });
   expect(chapterAt(2.5, chapters)).toMatchObject({ chapter: { id: '0420' }, progress: 0 });
-  expect(chapterAt(99, chapters)).toMatchObject({ chapter: { id: '0700' }, progress: 1 });
+  expect(chapterAt(99, chapters)).toMatchObject({ chapter: { id: '2130' }, progress: 1 });
   expect(chapterAt(-1, chapters)).toMatchObject({ chapter: { id: '0400' }, progress: 0 });
 });
 

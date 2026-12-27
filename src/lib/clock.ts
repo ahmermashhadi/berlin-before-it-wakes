@@ -5,7 +5,7 @@ import type { Chapter } from '../content/types.ts';
 export const clamp = (value: number, min = 0, max = 1): number => Math.min(max, Math.max(min, value));
 
 const endMinute = (chapters: Chapter[], index: number): number =>
-  chapters[index + 1]?.startMinute ?? chapters[index]!.startMinute;
+  chapters[index + 1]?.startMinute ?? chapters[index]!.pace?.at(-1)![1] ?? chapters[index]!.startMinute;
 
 export function chapterAt(position: number, chapters: Chapter[]): { chapter: Chapter; progress: number } {
   let start = 0;

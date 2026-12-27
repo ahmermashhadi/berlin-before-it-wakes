@@ -1,0 +1,10 @@
+.stage-spaeti { background: #0a0502; }
+.fridge { position: absolute; top: 10%; width: 20%; height: 62%; perspective: 1400px; }
+.shelf, .door { position: absolute; inset: 0; }
+.shelf { opacity: 0.2; }
+.door { transform-origin: 0 50%; }
+/* The light a fridge throws into the shop. */
+.spill { position: absolute; inset: -30% -70% -45%; background: radial-gradient(closest-side, rgb(200 238 243 / 0.4), rgb(200 238 243 / 0.12) 55%, transparent); opacity: 0; }
+/* Keeps the light off the clock. */
+.stage-spaeti .plate::after { content: ''; position: absolute; inset: 0 0 auto; height: 34%; background: linear-gradient(rgb(var(--shade) / 0.92), rgb(var(--shade) / 0.7) 55%, transparent); }
+.stage.stage-spaeti[data-tone='bulbs'] .words { background: linear-gradient(to top, rgb(var(--shade) / 0.92), rgb(var(--shade) / 0.8) 55%, transparent); }

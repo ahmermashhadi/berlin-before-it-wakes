@@ -1,0 +1,20 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import { STEP } from './depth.ts';
+import './style.css';
+
+interface Props {
+  /** Gates with a hole in the middle, then the yard behind the last one. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+---
+
+<ChapterShell chapter={chapter} scene="courtyards" order={order}>
+  <div class="yards" data-yards>
+    {chapter.media.map((media, i) => <div class="plate" data-yard style={`z-index:${chapter.media.length - i};transform:scale(${STEP ** -i})`}><Media media={media} /></div>)}
+  </div>
+</ChapterShell>

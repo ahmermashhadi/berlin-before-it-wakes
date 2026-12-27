@@ -8,6 +8,9 @@ import Bread from '../chapters/bread/Chapter.astro';
 import TheEarly from '../chapters/the-early/Chapter.astro';
 import Sunrise from '../chapters/sunrise/Chapter.astro';
 import Awake from '../chapters/awake/Chapter.astro';
+import Courtyards from '../chapters/courtyards/Chapter.astro';
+import TheField from '../chapters/the-field/Chapter.astro';
+import Spaeti from '../chapters/spaeti/Chapter.astro';
 import { berlin } from '../content/berlin/index.ts';
 
 const at = (order: number) => ({ chapter: berlin.chapters[order]!, order });
@@ -21,6 +24,11 @@ const at = (order: number) => ({ chapter: berlin.chapters[order]!, order });
   <TheEarly {...at(4)} city={berlin} />
   <Sunrise {...at(5)} />
   <Awake {...at(6)} />
+  <Courtyards {...at(7)} />
+  <TheField {...at(8)} />
+  <Spaeti {...at(9)} />
+  <Sunrise {...at(10)} to="night" />
+  <Empty {...at(11)} windows={berlin.windows} from="street" lit={[5, 6, 17, 18]} />
 </StoryPage>
 
 <script>

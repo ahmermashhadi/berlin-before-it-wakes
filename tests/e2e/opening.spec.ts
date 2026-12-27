@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { openStory, scrollToPosition } from './helpers.ts';
 
 const layerOffsets = (page: Page) =>
-  page.locator('.stage-empty [data-depth]').evaluateAll((layers) => layers.map((layer) => new DOMMatrix(getComputedStyle(layer).transform).f));
+  page.locator('[data-chapter="0400"] [data-depth]').evaluateAll((layers) => layers.map((layer) => new DOMMatrix(getComputedStyle(layer).transform).f));
 
 test('nearer layers of the street move further', async ({ page }) => {
   await openStory(page);
@@ -21,24 +21,24 @@ test('nearer layers of the street move further', async ({ page }) => {
 test('the title gives way to the street', async ({ page }) => {
   await openStory(page);
   await expect(page.locator('[data-opening]')).toHaveCSS('opacity', '1');
-  await expect(page.locator('[data-street]')).toHaveCSS('opacity', '0');
+  await expect(page.locator('[data-chapter="0400"] [data-street]')).toHaveCSS('opacity', '0');
   await scrollToPosition(page, 1);
   await expect(page.locator('[data-opening]')).toHaveCSS('opacity', '0');
-  await expect(page.locator('[data-street]')).toHaveCSS('opacity', '1');
+  await expect(page.locator('[data-chapter="0400"] [data-street]')).toHaveCSS('opacity', '1');
 });
 
 test('the cursor light follows the mouse and lights windows nearby', async ({ page }) => {
   await openStory(page);
   await scrollToPosition(page, 1);
-  const target = page.locator('[data-window]').nth(5);
+  const target = page.locator('[data-chapter="0400"] [data-window]').nth(5);
   const box = (await target.boundingBox())!;
   await page.mouse.move(box.x - 20, box.y + 10);
   await expect(target).toHaveAttribute('data-lit', 'true');
-  await expect(page.locator('[data-glow]')).toHaveCSS('opacity', '1');
-  const far = page.locator('[data-window]').nth(11);
+  await expect(page.locator('[data-chapter="0400"] [data-glow]')).toHaveCSS('opacity', '1');
+  const far = page.locator('[data-chapter="0400"] [data-window]').nth(11);
   await expect(far).not.toHaveAttribute('data-lit', 'true');
   await expect.poll(async () => {
-    const glow = (await page.locator('[data-glow]').boundingBox())!;
+    const glow = (await page.locator('[data-chapter="0400"] [data-glow]').boundingBox())!;
     return Math.abs(glow.x + glow.width / 2 - (box.x - 20));
   }).toBeLessThan(5);
 });
@@ -59,10 +59,10 @@ test.describe('on a touch screen', () => {
 
   test('there is no cursor light and windows come on by themselves', async ({ page }) => {
     await openStory(page);
-    await expect(page.locator('[data-glow]')).toBeHidden();
-    await expect(page.locator('[data-window][data-lit="true"]')).toHaveCount(0);
+    await expect(page.locator('[data-chapter="0400"] [data-glow]')).toBeHidden();
+    await expect(page.locator('[data-chapter="0400"] [data-window][data-lit="true"]')).toHaveCount(0);
     await scrollToPosition(page, 2);
-    await expect.poll(() => page.locator('[data-window][data-lit="true"]').count()).toBeGreaterThan(2);
+    await expect.poll(() => page.locator('[data-chapter="0400"] [data-window][data-lit="true"]').count()).toBeGreaterThan(2);
   });
 });
 
@@ -73,7 +73,7 @@ test.describe('with reduced motion', () => {
     await openStory(page);
     await scrollToPosition(page, 1.25);
     expect((await layerOffsets(page)).every((y) => y === 0)).toBe(true);
-    await expect(page.locator('[data-glow]')).toBeHidden();
+    await expect(page.locator('[data-chapter="0400"] [data-glow]')).toBeHidden();
     await scrollToPosition(page, 3.25);
     const train = (await page.locator('[data-train]').boundingBox())!;
     expect(train.x).toBe(0);

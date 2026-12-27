@@ -2,6 +2,13 @@ import type { Chapter, Media } from '../types.ts';
 
 const image = (src: string, alt: string): Media => ({ kind: 'image', src: `/media/${src}.webp`, alt });
 
+const street = [
+  image('empty/sky', ''),
+  image('empty/far', ''),
+  image('empty/houses', 'A dark row of Berlin apartment houses'),
+  image('empty/street', 'A gas lamp on an empty street'),
+];
+
 export const chapters: Chapter[] = [
   {
     id: '0400',
@@ -11,12 +18,7 @@ export const chapters: Chapter[] = [
     startMinute: 240,
     screens: 2.5,
     lines: ['Nobody is looking at the city.', 'The lamps burn anyway.', 'Somewhere, one person is already up.'],
-    media: [
-      image('empty/sky', ''),
-      image('empty/far', ''),
-      image('empty/houses', 'A dark row of Berlin apartment houses'),
-      image('empty/street', 'A gas lamp on an empty street'),
-    ],
+    media: street,
   },
   {
     id: '0420',
@@ -98,6 +100,81 @@ export const chapters: Chapter[] = [
       image('awake/03', 'Bicycles in a row'),
       image('awake/04', 'A crowded train'),
     ],
+  },
+  {
+    id: '1000',
+    slug: 'courtyards',
+    sound: '/media/sound/courtyards.wav',
+    title: 'Courtyards',
+    startMinute: 600,
+    screens: 2.5,
+    lines: ['Behind every door, another door.', 'Behind the last one, the baker sleeps.'],
+    media: [
+      image('courtyards/gate-1', 'A street door opening into a chain of courtyards'),
+      image('courtyards/gate-2', ''),
+      image('courtyards/gate-3', ''),
+      image('courtyards/yard', 'The last courtyard, with one curtain drawn'),
+    ],
+    tone: 'day',
+  },
+  {
+    id: '1500',
+    slug: 'the-field',
+    sound: '/media/sound/the-field.wav',
+    title: 'The field',
+    startMinute: 900,
+    screens: 3,
+    lines: ['They closed the airport.', 'The sky stayed open.'],
+    media: [
+      image('the-field/field', 'An old runway across a wide field, with people on it'),
+      ...[1, 2, 3, 4, 5].map((kite) => image(`the-field/kite-${kite}`, '')),
+    ],
+    tone: 'day',
+  },
+  {
+    id: '1730',
+    slug: 'spaeti',
+    sound: '/media/sound/spaeti.wav',
+    title: 'Späti',
+    startMinute: 1050,
+    screens: 2,
+    lines: ['Everyone stops here', 'on the way to somewhere else.'],
+    media: [
+      image('spaeti/shop', 'A dark corner shop with three tall fridges'),
+      image('spaeti/shelf-1', 'Bottles in the light of a fridge'),
+      image('spaeti/shelf-2', ''),
+      image('spaeti/shelf-3', ''),
+      image('spaeti/door', ''),
+    ],
+    tone: 'bulbs',
+  },
+  {
+    id: '1920',
+    slug: 'lamps-on',
+    sound: '/media/sound/lamps-on.wav',
+    title: 'Lamps on',
+    startMinute: 1160,
+    screens: 2.5,
+    lines: ['The same lamps.', 'Different people under them.'],
+    media: [
+      image('lamps-on/day', 'The street from the beginning, in the last sun'),
+      image('lamps-on/night', 'The same street under burning lamps'),
+    ],
+    tone: 'turning',
+    // Slow around sunset at 19:37, then quickly on to bedtime.
+    pace: [[0, 1160], [0.5, 1177], [0.85, 1200], [1, 1290]],
+  },
+  {
+    id: '2130',
+    slug: 'lights-out',
+    sound: '/media/sound/lights-out.wav',
+    title: 'Lights out',
+    startMinute: 1290,
+    screens: 1.5,
+    lines: ['Four people go to bed.', 'Everyone else goes out.'],
+    media: street,
+    // The clock stops at 22:00.
+    pace: [[0, 1290], [1, 1320]],
   },
 ];
 

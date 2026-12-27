@@ -1,0 +1,26 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The field, then its kites. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [field, ...kites] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="the-field" order={order}>
+  <div class="plate" data-ground><Media media={field!} /></div>
+  {
+    kites.map((kite, i) => (
+      <Fragment>
+        <span class="string" data-string />
+        <div class={`kite kite-${i + 1}`} data-kite><Media media={kite} /></div>
+      </Fragment>
+    ))
+  }
+</ChapterShell>

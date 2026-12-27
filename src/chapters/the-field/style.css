@@ -1,0 +1,6 @@
+.stage-the-field { background: #d9e8ee; }
+.kite { position: absolute; left: 0; top: 0; width: clamp(5.5rem, 12vw, 12rem); aspect-ratio: 1; }
+.kite-2, .kite-4 { width: clamp(4.5rem, 9vw, 9rem); }
+/* 100 pixels long, and stretched to its kite. */
+.string { position: absolute; left: 0; top: 0; width: 100px; height: 1.5px; transform-origin: 0 50%; background: #4b5a63; opacity: 0.55; }
+html:not(.story-on) :is(.kite, .string) { display: none; }
