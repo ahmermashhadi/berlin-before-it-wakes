@@ -3,8 +3,6 @@ import { chapters } from '../content/chapters.ts';
 import { formatMinute } from '../lib/clock.ts';
 ---
 
-<div class="shade" aria-hidden="true"></div>
-<div class="shade shade-day" data-shade="day" aria-hidden="true"></div>
 <button class="clock press" type="button" aria-label="Chapters" aria-haspopup="dialog" data-clock>
   <span class="ink" data-ink="light" aria-hidden="true">04:00</span>
   <span class="ink ink-dark" data-ink="dark" aria-hidden="true">04:00</span>
@@ -27,23 +25,15 @@ import { formatMinute } from '../lib/clock.ts';
 </dialog>
 
 <style>
-  /* Keeps the clock readable over any picture. */
-  .shade { position: fixed; z-index: 15; inset: 0 0 auto; height: 11rem; pointer-events: none; background: linear-gradient(rgb(5 9 20 / 0.78), rgb(5 9 20 / 0.5) 40%, transparent); }
-  .shade-day { opacity: 0; background: linear-gradient(rgb(233 238 243 / 0.92), rgb(233 238 243 / 0.6) 40%, transparent); }
-  :global(html:not(.story-on)) .shade { display: none; }
   .clock {
-    position: fixed;
-    z-index: 20;
-    top: calc(var(--pad) * 0.5 + env(safe-area-inset-top, 0px));
-    right: calc(var(--pad) - 0.75rem);
-    display: none;
+    display: grid;
+    margin-left: auto;
     padding: 0.5rem 0.75rem;
     font-size: clamp(2.5rem, 5vw, 4.25rem);
     font-weight: 600;
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
-  :global(.story-on) .clock { display: grid; }
   .ink { grid-area: 1 / 1; }
   .ink-dark { color: var(--dark); opacity: 0; }
 
@@ -65,14 +55,14 @@ import { formatMinute } from '../lib/clock.ts';
   @starting-style {
     .menu[data-by='pointer'][open] { opacity: 0; }
   }
-  .menu-close { position: absolute; top: calc(var(--pad) * 0.5 + env(safe-area-inset-top, 0px)); right: calc(var(--pad) - 0.75rem); padding: 0.75rem; font-size: 1.5rem; }
+  .menu-close { position: absolute; z-index: 1; top: calc(var(--pad) * 0.5 + env(safe-area-inset-top, 0px)); right: calc(var(--pad) - 0.75rem); padding: 0.75rem; font-size: 1.5rem; }
   ol { list-style: none; margin: 0; padding: 0; }
   a {
     display: grid;
-    grid-template-columns: 5.5ch 1fr;
+    grid-template-columns: 5.5ch minmax(0, 1fr);
     gap: 0.35em;
     padding: 0.12em 0;
-    font-size: clamp(2rem, min(7vw, 9svh), 5.5rem);
+    font-size: clamp(1.5rem, min(7vw, 9svh), 5.5rem);
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.02em;

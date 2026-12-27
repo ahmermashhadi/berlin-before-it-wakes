@@ -1,1 +1,9 @@
 .day { opacity: 0; }
+.wash { position: absolute; inset: 40% 0 0; }
+.wash-night { background: linear-gradient(to top, rgb(5 9 20 / 0.82), rgb(5 9 20 / 0.45) 45%, transparent); }
+.wash-day { opacity: 0; background: linear-gradient(to top, rgb(233 238 243 / 0.92), rgb(233 238 243 / 0.6) 50%, transparent); }
+.story-on .stage-sunrise .words { background: none; }
+.story-on .stage-sunrise .words h2 { color: #c8711f; }
+/* The second line arrives when the light has turned. */
+.story-on .stage-sunrise .words p:last-child { color: var(--dark); }
+html:not(.story-on) .wash { display: none; }

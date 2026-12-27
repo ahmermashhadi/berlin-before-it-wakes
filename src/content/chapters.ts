@@ -9,6 +9,8 @@ export type Chapter = {
   screens: number;
   lines: string[];
   media: Media[];
+  /** Street ambience, looped. */
+  sound: string;
 };
 
 const image = (src: string, alt: string): Media => ({ kind: 'image', src: `/media/${src}.webp`, alt });
@@ -17,6 +19,7 @@ export const chapters: Chapter[] = [
   {
     id: '0400',
     slug: 'empty',
+    sound: '/media/sound/empty.wav',
     title: 'Empty',
     startMinute: 240,
     screens: 2.5,
@@ -31,6 +34,7 @@ export const chapters: Chapter[] = [
   {
     id: '0420',
     slug: 'first-train',
+    sound: '/media/sound/first-train.wav',
     title: 'First train',
     startMinute: 260,
     screens: 1.5,
@@ -43,6 +47,7 @@ export const chapters: Chapter[] = [
   {
     id: '0445',
     slug: 'market',
+    sound: '/media/sound/market.wav',
     title: 'Market',
     startMinute: 285,
     screens: 3,
@@ -62,6 +67,7 @@ export const chapters: Chapter[] = [
   {
     id: '0530',
     slug: 'bread',
+    sound: '/media/sound/bread.wav',
     title: 'Bread',
     startMinute: 330,
     screens: 4,
@@ -71,6 +77,7 @@ export const chapters: Chapter[] = [
   {
     id: '0615',
     slug: 'the-early',
+    sound: '/media/sound/the-early.wav',
     title: 'The early',
     startMinute: 375,
     screens: 3,
@@ -80,6 +87,7 @@ export const chapters: Chapter[] = [
   {
     id: '0650',
     slug: 'sunrise',
+    sound: '/media/sound/sunrise.wav',
     title: 'Sunrise',
     startMinute: 410,
     screens: 2.5,
@@ -92,6 +100,7 @@ export const chapters: Chapter[] = [
   {
     id: '0700',
     slug: 'awake',
+    sound: '/media/sound/awake.wav',
     title: 'Awake',
     startMinute: 420,
     screens: 1.5,

@@ -151,3 +151,18 @@ test.describe('with reduced motion', () => {
     await expect(overlay(page)).toBeHidden();
   });
 });
+
+test('an opened person looks the same as their own page', async ({ page }) => {
+  const layout = (root: string) =>
+    page.locator(root).evaluate((element) =>
+      ['h1', '.person-title p', '.person-text', '.person-media figure', '[data-next]'].map((selector) => {
+        const found = element.querySelector(selector)!;
+        const box = found.getBoundingClientRect();
+        return [selector, Math.round(box.x), Math.round(box.y), Math.round(box.height), getComputedStyle(found).fontSize];
+      }),
+    );
+  await openBaker(page);
+  const opened = await layout('[data-overlay]');
+  await page.goto('/people/baker');
+  expect(opened).toEqual(await layout('main'));
+});

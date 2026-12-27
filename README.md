@@ -15,3 +15,31 @@ npm run dev
 ```
 
 Checks: `npm run verify` runs the type check, unit tests and browser tests side by side. Browser tests use the installed Google Chrome.
+
+## Replace the placeholders
+
+Every picture and sound is a drawn or generated stand-in. To swap one, save your file over it in `public/media/`, with the same name and format. No code changes are needed.
+
+| Chapter | Files | Notes |
+|---|---|---|
+| Empty | `empty/sky`, `far`, `houses`, `street` | Four layers, 2400x1350. All but `sky` need a transparent background. Window positions are in `src/content/windows.ts` |
+| First train | `first-train/viaduct`, `train` | `train` is one long side view, 4800x1000, filling its frame from top to bottom |
+| Market | `market/01` to `09` | Any proportions; pictures are cropped to fit |
+| Bread | `bread/facade`, `bread/desktop/000` to `119`, `bread/phone/000` to `059` | One locked-off shot, exported as frames: 1600x900 and 800x1000. Both sets can be cropped from the same take |
+| People | `people/<name>`, `people/<name>-1` and so on | Portraits 1600x1200, face near the center |
+| Sunrise | `sunrise/night`, `day` | Same tripod position, so one fades into the other |
+| Awake | `awake/01` to `04` | Shown as quick cuts |
+| Sound | `sound/<chapter>` | About 10 seconds, made to loop |
+
+To use a clip instead of a picture, change its entry in `src/content/` to `{ kind: 'video', src: '...mp4', poster: '...webp', alt: '...' }`. To use another file type, change the path there too. All text is in `src/content/`.
+
+`npm run placeholders` draws only stand-ins that are missing, so it never replaces your footage. Naming part of a path, such as `npm run placeholders market`, redraws every matching picture **even if you have replaced it**.
+
+Size limits: 1.5 MB before the first view on desktop, 800 KB on phones, 8 MB and 3 MB for the bread frames. `npm run verify` checks them.
+
+## Checked so far
+
+- Chrome, with automated tests, including reduced motion, touch and no JavaScript
+- Scrolling the whole story on a processor slowed down four times: about 60 frames per second
+
+Not checked yet: Safari, Firefox and a real phone.

@@ -5,6 +5,7 @@ import { chapters, type ChapterId } from '../content/chapters.ts';
 import { chapterAt, clamp, positionAt } from './clock.ts';
 import { prefersReducedMotion } from './env.ts';
 import { lines } from './lines.ts';
+import { observeVideos } from './video.ts';
 
 export type ChapterMotion = { enter?(): void; leave?(): void; update(progress: number): void; destroy(): void };
 export type Story = {
@@ -32,6 +33,7 @@ type Act = {
   visible: boolean;
   local: number;
   showLines: (progress: number) => void;
+  stopVideos?: () => void;
   motion?: ChapterMotion;
 };
 
@@ -60,8 +62,13 @@ export function createStory(): Story {
     if (act.visible === visible) return;
     act.visible = visible;
     act.stage.dataset.visible = String(visible);
-    if (visible) act.motion?.enter?.();
-    else act.motion?.leave?.();
+    if (visible) {
+      act.stopVideos = observeVideos(act.stage);
+      act.motion?.enter?.();
+    } else {
+      act.stopVideos?.();
+      act.motion?.leave?.();
+    }
   }
 
   function render() {

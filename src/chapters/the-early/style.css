@@ -1,8 +1,9 @@
 .stage-the-early { background: linear-gradient(#0f1d3a, #1f3357); }
-.cards { list-style: none; margin: 0; padding: clamp(5.5rem, 13svh, 9rem) var(--pad) 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.75rem, 2vw, 2rem); align-items: start; }
+.cards { list-style: none; margin: 0; padding: clamp(5.5rem, 13svh, 9rem) var(--pad) 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 2rem); align-items: start; }
 .cards li:nth-child(even) { margin-top: 7svh; }
 .card { display: block; text-decoration: none; }
-.card-picture { display: block; height: 42svh; overflow: hidden; }
+.card { overflow-wrap: anywhere; }
+.card-picture { display: block; background: #1b2c56; height: 42svh; overflow: hidden; }
 .card-name { display: block; margin-top: 0.7rem; font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
 .card-role { display: block; line-height: 1.25; color: #c3cee0; }
 .card-picture img { transition: transform 500ms var(--ease-out); }
@@ -11,10 +12,25 @@
 .stage-the-early .words { padding-top: 6rem; }
 .stage-the-early .words p { font-size: clamp(2rem, 4.6vw, 4.25rem); max-width: 24ch; }
 @media (max-width: 640px) {
-  .cards { grid-template-columns: 1fr 1fr; padding-top: 5.5rem; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 5.5rem; }
   .cards li:nth-child(even) { margin-top: 3svh; }
   .card-picture { height: 23svh; }
   .card-name { font-size: 1.25rem; margin-top: 0.4rem; }
   .card-role { font-size: 1rem; }
+}
+@media (max-width: 640px) and (max-height: 700px) {
+  .card-picture { height: 20svh; }
+  .card-role { display: none; }
+}
+/* A phone held sideways */
+@media (max-height: 500px) {
+  .cards { padding-top: 5rem; }
+  .cards li:nth-child(even) { margin-top: 0; }
+  .card-picture { height: 36svh; }
+  .card-name { font-size: 1.125rem; margin-top: 0.4rem; }
+  .card-role { display: none; }
+  .stage-the-early .words { padding-top: 1rem; padding-bottom: 1rem; }
+  .stage-the-early .words h2 { margin-bottom: 0.2rem; }
+  .stage-the-early .words p { font-size: 1.75rem; max-width: none; }
 }
 html:not(.story-on) .cards { padding-bottom: 34svh; }

@@ -1,4 +1,5 @@
 ---
+import '../people/person.css';
 import Media from './Media.astro';
 import { nextPerson, type Person } from '../content/people.ts';
 
@@ -26,22 +27,3 @@ const next = nextPerson(person.slug);
   </nav>
   </div>
 </article>
-
-<style is:global>
-  .person { background: var(--night); color: var(--light); }
-  /* The portrait stays put while the text slides over it, so closing always starts from the portrait. */
-  .person-hero { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .person-portrait { position: absolute; inset: 0; overflow: hidden; }
-  .person-title { position: absolute; inset: auto 0 0; padding: 30svh var(--pad) var(--pad); background: linear-gradient(to top, rgb(5 9 20 / 0.85), transparent); }
-  .person-title h1 { font-size: clamp(3.5rem, 11vw, 11rem); line-height: 0.88; outline: none; overflow-wrap: anywhere; }
-  .person-title p { margin-top: 0.75rem; font-size: 1.5rem; }
-  .person-body { position: relative; background: var(--night); }
-  .person-text { max-width: 30ch; padding: 16svh var(--pad); font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.15; overflow-wrap: anywhere; box-sizing: content-box; }
-  .person-media { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.75rem, 1.5vw, 1.5rem); padding: 0 var(--pad); }
-  .person-media figure { grid-column: span 3; aspect-ratio: 4 / 3; overflow: hidden; }
-  .person-media figure:first-child { grid-column: span 6; aspect-ratio: 16 / 9; }
-  .person-media figure:nth-child(even):last-child { grid-column: span 6; aspect-ratio: 16 / 9; }
-  .person-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2rem; padding: 14svh var(--pad) calc(var(--pad) + env(safe-area-inset-bottom, 0px)); }
-  .person-nav a { font-size: 1.5rem; }
-  .person-nav .person-next { font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
-</style>

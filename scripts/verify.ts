@@ -14,6 +14,6 @@ const run = (script: string) =>
     });
   });
 
-const results = await Promise.all(['check', 'test', 'e2e'].map(run));
+const results = await Promise.all(['check', 'test', 'budgets', 'e2e'].map(run));
 console.log(results.every(Boolean) ? '\nall checks passed' : '\nsome checks failed');
 process.exit(results.every(Boolean) ? 0 : 1);

@@ -3,6 +3,7 @@ import type { Person } from '../content/people.ts';
 import { clamp } from '../lib/clock.ts';
 import { prefersReducedMotion } from '../lib/env.ts';
 import type { Story } from '../lib/story.ts';
+import { observeVideos } from '../lib/video.ts';
 import { cover, expandFrom, type Box } from './geometry.ts';
 
 type Slug = Person['slug'];
@@ -19,7 +20,7 @@ const personIn = (state: unknown): Slug | null => (state as { person?: Slug } | 
  */
 export function createOverlay(story: Story): { open(slug: Slug, card: HTMLElement): void; close(): void } {
   const root = document.querySelector<HTMLElement>('[data-overlay]')!;
-  const behind = document.querySelectorAll<HTMLElement>('#story, .credits, [data-clock]');
+  const behind = document.querySelectorAll<HTMLElement>('#story, .credits, [data-clock], [data-sound]');
   const storyTitle = document.title;
   const pages = new Map<Slug, Promise<Page>>();
   const at = { t: 0 };
@@ -27,6 +28,7 @@ export function createOverlay(story: Story): { open(slug: Slug, card: HTMLElemen
   let wanted: Slug | null = null;
   let shown: Slug | null = null;
   let leaving = false;
+  let stopVideos = () => {};
   let from: Box | null = null;
   let tween: gsap.core.Tween | null = null;
 
@@ -111,6 +113,8 @@ export function createOverlay(story: Story): { open(slug: Slug, card: HTMLElemen
     shown = slug;
     root.replaceChildren(document.importNode(page.content, true));
     root.scrollTop = 0;
+    stopVideos();
+    stopVideos = observeVideos(root);
     root.setAttribute('aria-label', page.title.split(' | ')[0]!);
     document.title = page.title;
   }
@@ -151,6 +155,7 @@ export function createOverlay(story: Story): { open(slug: Slug, card: HTMLElemen
     animate(0, () => {
       shown = null;
       setState('closed');
+      stopVideos();
       root.replaceChildren();
       root.removeAttribute('style');
       if (from || prefersReducedMotion()) cardOf(slug).focus({ preventScroll: true });

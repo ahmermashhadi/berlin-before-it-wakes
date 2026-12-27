@@ -1,0 +1,15 @@
+<button class="sound press" type="button" aria-label="Sound" aria-pressed="false" data-sound>
+  <span class="ink" data-ink="light" aria-hidden="true">Sound off</span>
+  <span class="ink ink-dark" data-ink="dark" aria-hidden="true">Sound off</span>
+</button>
+
+<style>
+  .sound {
+    display: grid;
+    padding: 0.75rem;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .ink { grid-area: 1 / 1; }
+  .ink-dark { color: var(--dark); opacity: 0; }
+</style>
