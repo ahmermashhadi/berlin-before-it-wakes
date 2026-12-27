@@ -69,7 +69,6 @@ Not checked yet: Safari, Firefox and a real phone.
 
 ## Next
 
-- Decide about merging branch `build/karachi` into `main`
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
 
