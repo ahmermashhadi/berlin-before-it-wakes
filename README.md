@@ -31,11 +31,34 @@ Every picture and sound is a drawn or generated stand-in. To swap one, save your
 | Awake | `awake/01` to `04` | Shown as quick cuts |
 | Sound | `sound/<chapter>` | About 10 seconds, made to loop |
 
+Karachi's files are in `public/media/karachi/`:
+
+| Chapter | Files | Notes |
+|---|---|---|
+| Before, Again | `before/sky`, `far`, `houses`, `street` | As in Berlin. Again shows the same four |
+| The call | `the-call/roofs`, `ring-1` to `ring-6` | One dark view, and the same view six times with only the newly lit windows on a transparent background |
+| Harbour | `harbour/01` to `09` | Any proportions |
+| Chai | `chai/stall`, `pan`, `glass` | `pan` and `glass` are transparent. The lip of the pan must stand straight above the glass |
+| Sunrise, Sea View | `sunrise/night`, `day`; `sea-view/day`, `night` | Same tripod position for each pair |
+| The bride | `the-bride/bus`, `far`, `middle`, `near`, `frame` | The three streets repeat sideways, so left and right edge must match. `middle`, `near` and `frame` are transparent |
+| White heat | `white-heat/street` | Without real shadows. The moving ones are drawn in `src/chapters/white-heat/style.css` and must fit the picture |
+| Tape ball | `tape-ball/street` | Pale, because dark words stand on it |
+| Burns Road | `burns-road/01` to `09` | `05` opens to the whole screen: 1600x1200. The others 800x600 |
+| The four | `people/<name>`, `people/<name>-1` and so on | As in Berlin |
+
 To use a clip instead of a picture, change its entry in `src/content/` to `{ kind: 'video', src: '...mp4', poster: '...webp', alt: '...' }`. To use another file type, change the path there too. All text is in `src/content/`.
 
 `npm run placeholders` draws only stand-ins that are missing, so it never replaces your footage. Naming part of a path, such as `npm run placeholders market`, redraws every matching picture **even if you have replaced it**.
 
+Karachi's pictures and clips may weigh 6 MB together. The drawn ones weigh under 2 MB. Real footage will need small files, made for phones, to stay below that.
+
 Size limits: 1.5 MB before the first view on desktop, 800 KB on phones, 8 MB and 3 MB for the bread frames. `npm run verify` checks them.
+
+## Add a city
+
+1. Copy `src/content/karachi/` and fill in its chapters, people, windows and turns of the light. Add the name to `City` in `src/content/types.ts` and the city to `src/content/cities.ts`, which puts it in every menu and footer.
+2. Add its pages under `src/pages/` and a script such as `src/karachi-page.ts` that registers its scenes. Shared scenes: `empty`, `market`, `sunrise`, `the-early`.
+3. Add its colors to `src/layouts/global.css` and its stand-ins to `scripts/placeholders/`.
 
 ## Checked so far
 
@@ -46,7 +69,7 @@ Not checked yet: Safari, Firefox and a real phone.
 
 ## Next
 
-- Karachi: the night half (04:45 to sunrise, plus the people) is built on branch `build/karachi`. The later chapters are single pictures. Look at it together, then go on with Task 7 of [its plan](docs/plan-karachi.md)
+- Decide about merging branch `build/karachi` into `main`
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
 

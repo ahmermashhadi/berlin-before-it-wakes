@@ -19,6 +19,9 @@ html:not(.story-on) .opening { position: relative; min-height: 100svh; backgroun
 /* Larger than the screen, so moving layers never show an edge. */
 .street .plate { width: max(116vw, 206.2svh); height: max(116svh, 65.25vw); margin-left: calc(max(116vw, 206.2svh) / -2); margin-top: calc(max(116svh, 65.25vw) / -2); }
 .stage-empty .words .outlined { margin-top: 1.75rem; }
+/* With enlarged text the lines below grow, and the title makes room for them. */
+.opening-street h1 { font-size: clamp(min(3.75rem, 15.5vw), 13vw, 13rem); }
+@media (max-width: 699px) { .opening-street { padding-top: 7rem; } }
 /* A phone held sideways: the title and both lines fit below the clock. */
 @media (max-height: 500px) {
   .opening-street { gap: 0.5rem; align-content: end; padding-block: 0 1rem; }
