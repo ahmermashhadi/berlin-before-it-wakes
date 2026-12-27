@@ -108,7 +108,7 @@ Object.entries(palettes).forEach(([id, colors], i) => {
 });
 
 // 05:30 bread
-add('bread/facade', W, H, `<defs>${vertical('g', [[0, '#0a1226'], [1, '#060a16']])}${glow('l', '#f0a04b')}</defs><rect width="${W}" height="${H}" fill="url(#g)"/>${Array.from({ length: 34 }, (_, y) => `<rect y="${y * 40}" width="${W}" height="2" fill="#0f1a35"/>`).join('')}<ellipse cx="1200" cy="675" rx="760" ry="560" fill="url(#l)" opacity=".55"/><rect x="960" y="540" width="480" height="270" fill="#1c1208"/>${tag(W, H, 'FACADE')}`);
+add('bread/facade', W, H, `<defs>${vertical('g', [[0, '#0a1226'], [1, '#060a16']])}${glow('l', '#f0a04b')}</defs><rect width="${W}" height="${H}" fill="url(#g)"/>${Array.from({ length: 34 }, (_, y) => `<rect y="${y * 40}" width="${W}" height="2" fill="#0f1a35"/>`).join('')}<ellipse cx="1200" cy="675" rx="760" ry="560" fill="url(#l)" opacity=".55"/>${tag(W, H, 'FACADE')}`);
 
 function kneading(t: number, w: number, h: number) {
   const press = Math.sin(t * Math.PI * 6) * 0.5 + 0.5;

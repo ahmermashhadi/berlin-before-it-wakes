@@ -56,6 +56,17 @@ test('shows one chapter in the middle of each chapter', async ({ page }) => {
   }
 });
 
+test('the words of two chapters never overlap while one hands over to the next', async ({ page }) => {
+  await openStory(page);
+  for (const position of [10.82, 10.86, 10.9, 10.94, 10.98]) {
+    await scrollToPosition(page, position);
+    const visible = await page.locator('.stage[data-visible="true"]').evaluateAll(
+      (stages) => stages.filter((stage) => Number(getComputedStyle(stage.querySelector('.words')!).opacity) * Number(getComputedStyle(stage).opacity) > 0.02).length,
+    );
+    expect(visible).toBeLessThanOrEqual(1);
+  }
+});
+
 test('media two chapters away is not requested', async ({ page }) => {
   const requested: string[] = [];
   page.on('request', (request) => requested.push(request.url()));

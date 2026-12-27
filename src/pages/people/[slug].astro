@@ -12,3 +12,8 @@ const { person } = Astro.props as { person: Person };
 <Base title={`${person.name} | Berlin before it wakes`} description={person.role}>
   <main data-person={person.slug}><PersonView person={person} /></main>
 </Base>
+
+<script>
+  // Reloading a person opened from the story leaves the story one step back in the same history.
+  addEventListener('popstate', () => location.reload());
+</script>

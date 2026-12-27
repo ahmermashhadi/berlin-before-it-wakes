@@ -7,6 +7,6 @@
 /* The next chapter shows through once the train has passed. */
 .story-on .stage-first-train { background: none; pointer-events: none; }
 .story-on .stage-first-train :is(.viaduct, .train) { pointer-events: auto; }
-.story-on .stage-first-train:not([data-still]) .train { width: 300vw; transform: translateX(100vw); }
-.story-on .stage-first-train:not([data-still]) .words { right: auto; padding: 0 0 6svh; transform: translateX(100vw); }
-.story-on .stage-first-train:not([data-still]) .words p { max-width: none; white-space: nowrap; font-size: min(14svh, 11vw); }
+.story-on .stage-first-train:not([data-calm]) .train { width: 300vw; transform: translateX(100vw); }
+.story-on .stage-first-train:not([data-calm]) .words { right: auto; padding: 0 0 6svh; transform: translateX(100vw); }
+.story-on .stage-first-train:not([data-calm]) .words p { max-width: none; white-space: nowrap; font-size: min(14svh, 11vw); }

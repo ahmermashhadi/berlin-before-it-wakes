@@ -3,12 +3,14 @@ import { chapters } from '../content/chapters.ts';
 import { formatMinute } from '../lib/clock.ts';
 ---
 
+<div class="shade" aria-hidden="true"></div>
+<div class="shade shade-day" data-shade="day" aria-hidden="true"></div>
 <button class="clock press" type="button" aria-label="Chapters" aria-haspopup="dialog" data-clock>
   <span class="ink" data-ink="light" aria-hidden="true">04:00</span>
   <span class="ink ink-dark" data-ink="dark" aria-hidden="true">04:00</span>
 </button>
 
-<dialog class="menu" aria-label="Chapters" data-menu>
+<dialog class="menu" aria-label="Chapters" data-menu data-lenis-prevent>
   <button class="menu-close press" type="button" data-menu-close>Close</button>
   <ol>
     {
@@ -25,6 +27,10 @@ import { formatMinute } from '../lib/clock.ts';
 </dialog>
 
 <style>
+  /* Keeps the clock readable over any picture. */
+  .shade { position: fixed; z-index: 15; inset: 0 0 auto; height: 11rem; pointer-events: none; background: linear-gradient(rgb(5 9 20 / 0.78), rgb(5 9 20 / 0.5) 40%, transparent); }
+  .shade-day { opacity: 0; background: linear-gradient(rgb(233 238 243 / 0.92), rgb(233 238 243 / 0.6) 40%, transparent); }
+  :global(html:not(.story-on)) .shade { display: none; }
   .clock {
     position: fixed;
     z-index: 20;
@@ -39,16 +45,6 @@ import { formatMinute } from '../lib/clock.ts';
   }
   :global(.story-on) .clock { display: grid; }
   .ink { grid-area: 1 / 1; }
-  /* Travels with its own ink, so the shade changes from night to day together with the digits. */
-  .ink::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -4rem -5rem -3.5rem -6rem;
-    background: radial-gradient(closest-side, rgb(5 9 20 / 0.8), rgb(5 9 20 / 0.55) 45%, transparent);
-    pointer-events: none;
-  }
-  .ink-dark::before { background: radial-gradient(closest-side, rgb(233 238 243 / 0.85), rgb(233 238 243 / 0.55) 45%, transparent); }
   .ink-dark { color: var(--dark); opacity: 0; }
 
   .menu {

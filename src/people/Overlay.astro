@@ -1,0 +1,17 @@
+<div class="overlay" data-overlay data-state="closed" data-lenis-prevent role="dialog" aria-modal="true" hidden></div>
+
+<style>
+  .overlay {
+    position: fixed;
+    z-index: 40;
+    inset: 0 0 auto;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform-origin: 0 0;
+    background: var(--night);
+  }
+  .overlay[hidden] { display: none; }
+  .overlay:is([data-state='opening'], [data-state='closing']) { overflow: hidden; }
+  .overlay[data-state='closing'] { pointer-events: none; }
+</style>

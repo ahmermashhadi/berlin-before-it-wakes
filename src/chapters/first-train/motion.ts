@@ -7,7 +7,7 @@ export function firstTrain(stage: HTMLElement): ChapterMotion {
   const backdrop = stage.querySelector<HTMLElement>('[data-backdrop]')!;
   const words = stage.querySelector<HTMLElement>('.words')!;
   const still = prefersReducedMotion();
-  if (still) stage.dataset.still = 'true';
+  if (still) stage.dataset.calm = 'true';
 
   return {
     update(progress) {

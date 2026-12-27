@@ -25,6 +25,7 @@ const HANDOVER = 0.2;
 type Act = {
   id: ChapterId;
   stage: HTMLElement;
+  words: HTMLElement;
   start: number;
   screens: number;
   fades: boolean;
@@ -40,7 +41,7 @@ export function createStory(): Story {
   let start = 0;
   const acts: Act[] = chapters.map((chapter) => {
     const stage = document.querySelector<HTMLElement>(`[data-chapter="${chapter.id}"] .stage`)!;
-    const act: Act = { id: chapter.id, stage, start, screens: chapter.screens, fades: true, visible: false, local: NaN, showLines: lines(stage) };
+    const act: Act = { id: chapter.id, stage, words: stage.querySelector<HTMLElement>('.words')!, start, screens: chapter.screens, fades: true, visible: false, local: NaN, showLines: lines(stage) };
     start += chapter.screens;
     return act;
   });
@@ -70,6 +71,8 @@ export function createStory(): Story {
     const left = (1 - progress) * current.screens;
     const handover = index === acts.length - 1 ? 0 : current.fades ? clamp(1 - left / HANDOVER) : Number(progress > 0.4);
 
+    // Laid out first, so chapters can measure themselves when they appear.
+    if (index !== active) acts.forEach((act, i) => (act.stage.dataset.near = String(Math.abs(i - index) <= 1)));
     acts.forEach((act, i) => {
       setVisible(act, i === index || (i === index + 1 && handover > 0));
       const local = clamp((position - act.start) / act.screens);
@@ -79,11 +82,16 @@ export function createStory(): Story {
       act.motion?.update(local);
     });
     current.stage.style.opacity = String(current.fades ? 1 - handover : 1);
-    if (index + 1 < acts.length) acts[index + 1]!.stage.style.opacity = '1';
+    const next = acts[index + 1];
+    if (next) next.stage.style.opacity = '1';
+    if (current.fades) {
+      // One chapter's words are gone before the next chapter's arrive.
+      current.words.style.opacity = String(1 - clamp(handover / 0.45));
+      if (next) next.words.style.opacity = String(clamp((handover - 0.5) / 0.5));
+    } else if (next) next.words.style.opacity = '1';
 
     if (index !== active) {
       active = index;
-      acts.forEach((act, i) => (act.stage.dataset.near = String(Math.abs(i - index) <= 1)));
       for (let i = 0; i <= Math.min(index + 1, acts.length - 1); i++) {
         const waiting = nearListeners.get(acts[i]!.id);
         nearListeners.delete(acts[i]!.id);
