@@ -39,6 +39,16 @@ import { formatMinute } from '../lib/clock.ts';
   }
   :global(.story-on) .clock { display: grid; }
   .ink { grid-area: 1 / 1; }
+  /* Travels with its own ink, so the shade changes from night to day together with the digits. */
+  .ink::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -4rem -5rem -3.5rem -6rem;
+    background: radial-gradient(closest-side, rgb(5 9 20 / 0.8), rgb(5 9 20 / 0.55) 45%, transparent);
+    pointer-events: none;
+  }
+  .ink-dark::before { background: radial-gradient(closest-side, rgb(233 238 243 / 0.85), rgb(233 238 243 / 0.55) 45%, transparent); }
   .ink-dark { color: var(--dark); opacity: 0; }
 
   .menu {

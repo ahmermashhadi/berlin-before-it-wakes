@@ -1,5 +1,6 @@
 ---
 import ChapterShell from '../../components/ChapterShell.astro';
+import Glow from '../../components/Glow.astro';
 import Media from '../../components/Media.astro';
 import { chapters } from '../../content/chapters.ts';
 import { windows } from '../../content/windows.ts';
@@ -23,6 +24,7 @@ const depths = [0.1, 0.3, 0.6, 1];
       ))
     }
   </div>
+  <Glow />
   <div class="opening" data-opening>
     <h1>Berlin before it wakes</h1>
     <p>Scroll to let the morning in.</p>

@@ -24,3 +24,8 @@
 }
 html:not(.story-on) .stall { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: var(--pad) var(--pad) 40svh; }
 html:not(.story-on) .crate { position: static; width: auto; height: 34svh; }
+.story-on .lift { opacity: 0; transform: scale(0.95); transition: opacity 500ms var(--ease-out) var(--wait, 0ms), transform 500ms var(--ease-out) var(--wait, 0ms); }
+.story-on [data-seen='true'] .lift { opacity: 1; transform: none; }
+.lift > * { transition: transform 400ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .crate:hover .lift > * { transform: scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .story-on .lift { transform: none; transition-property: opacity; } }
