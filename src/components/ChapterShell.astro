@@ -1,0 +1,55 @@
+---
+import type { Chapter } from '../content/chapters.ts';
+
+interface Props {
+  chapter: Chapter;
+}
+const { chapter } = Astro.props;
+---
+
+<section id={chapter.id} data-chapter={chapter.id} style={`--screens:${chapter.screens}`} aria-labelledby={`title-${chapter.id}`}>
+  <div class={`stage stage-${chapter.slug}`}>
+    <slot />
+    <div class="words">
+      <h2 id={`title-${chapter.id}`}>{chapter.title}</h2>
+      <div class="lines">{chapter.lines.map((line) => <p data-line>{line}</p>)}</div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .stage {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    background: var(--night);
+  }
+  .plate {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100vw, 177.78svh);
+    height: max(100svh, 56.25vw);
+    margin-left: calc(max(100vw, 177.78svh) / -2);
+    margin-top: calc(max(100svh, 56.25vw) / -2);
+  }
+  .words {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 30svh var(--pad) calc(var(--pad) + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to top, rgb(5 9 20 / 0.82), rgb(5 9 20 / 0.45) 45%, transparent);
+    pointer-events: none;
+  }
+  html:not(.story-on) .stage { display: flex; flex-direction: column; justify-content: flex-end; }
+  html:not(.story-on) .words { position: relative; }
+  .words h2 { font-size: 1.375rem; letter-spacing: 0; color: var(--lamp); margin-bottom: 0.6rem; }
+  .words p {
+    max-width: 17ch;
+    font-size: clamp(2.75rem, 7.4vw, 7rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .words p + p { margin-top: 0.35em; }
+</style>

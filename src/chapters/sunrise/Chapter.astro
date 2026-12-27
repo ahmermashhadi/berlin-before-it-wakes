@@ -1,0 +1,13 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import { chapters } from '../../content/chapters.ts';
+import './style.css';
+
+const chapter = chapters[5]!;
+---
+
+<ChapterShell chapter={chapter}>
+  <div class="plate"><Media media={chapter.media[0]!} /></div>
+  <div class="plate day" data-day><Media media={chapter.media[1]!} /></div>
+</ChapterShell>

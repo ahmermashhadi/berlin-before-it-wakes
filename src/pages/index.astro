@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Empty from '../chapters/empty/Chapter.astro';
+import FirstTrain from '../chapters/first-train/Chapter.astro';
+import Market from '../chapters/market/Chapter.astro';
+import Bread from '../chapters/bread/Chapter.astro';
+import TheEarly from '../chapters/the-early/Chapter.astro';
+import Sunrise from '../chapters/sunrise/Chapter.astro';
+import Awake from '../chapters/awake/Chapter.astro';
+import { credits } from '../content/chapters.ts';
+---
+
+<Base title="Berlin before it wakes" description="A scroll story of Berlin from 04:00 to 07:00, and the people who wake it.">
+  <main id="story">
+    <Empty />
+    <FirstTrain />
+    <Market />
+    <Bread />
+    <TheEarly />
+    <Sunrise />
+    <Awake />
+  </main>
+  <footer class="credits">
+    <p class="credits-heading">{credits.heading}</p>
+    <p>{credits.text}</p>
+    <a class="press" href="/about">{credits.link}</a>
+  </footer>
+</Base>
+
+<style>
+  .credits { position: relative; min-height: 100svh; display: grid; align-content: end; justify-items: start; gap: 1rem; padding: var(--pad); background: var(--morning); color: var(--dark); font-size: 1.375rem; }
+  .credits-heading { font-size: clamp(3.25rem, 10vw, 10rem); font-weight: 600; line-height: 0.88; letter-spacing: -0.03em; max-width: 9ch; }
+</style>

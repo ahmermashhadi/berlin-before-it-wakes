@@ -1,0 +1,24 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import { bread, chapters } from '../../content/chapters.ts';
+import './style.css';
+
+const chapter = chapters[3]!;
+const frame = (set: typeof bread.desktop, at: number) => `${set.path}/${String(Math.round(at * (set.count - 1))).padStart(3, '0')}.webp`;
+---
+
+<ChapterShell chapter={chapter}>
+  <div class="plate"><Media media={chapter.media[0]!} /></div>
+  <div class="bakery" data-bakery>
+    {
+      bread.stills.map((at, i) => (
+        <picture data-still={i}>
+          <source media="(max-width: 640px)" srcset={frame(bread.phone, at)} />
+          <img src={frame(bread.desktop, at)} alt={i === 0 ? 'Hands kneading dough in a warm bakery' : ''} loading="lazy" decoding="async" />
+        </picture>
+      ))
+    }
+    <canvas data-frames aria-hidden="true"></canvas>
+  </div>
+</ChapterShell>

@@ -1,0 +1,26 @@
+.stage-market { background: #0b1422; }
+.stall { position: absolute; inset: 0; }
+.crate { position: absolute; }
+.lift { width: 100%; height: 100%; overflow: hidden; }
+.crate-1 { left: 5vw; top: 12svh; width: 25vw; height: 58svh; }
+.crate-2 { left: 36vw; top: 4svh; width: 24vw; height: 32svh; }
+.crate-3 { left: 71vw; top: 20svh; width: 22vw; height: 52svh; }
+.crate-4 { left: 40vw; top: 56svh; width: 27vw; height: 60svh; }
+.crate-5 { left: 9vw; top: 88svh; width: 26vw; height: 36svh; }
+.crate-6 { left: 74vw; top: 92svh; width: 20vw; height: 48svh; }
+.crate-7 { left: 24vw; top: 134svh; width: 21vw; height: 50svh; }
+.crate-8 { left: 52vw; top: 128svh; width: 30vw; height: 38svh; }
+.crate-9 { left: 3vw; top: 150svh; width: 18vw; height: 42svh; }
+@media (max-width: 640px) {
+  .crate-1 { left: 4vw; width: 52vw; height: 40svh; }
+  .crate-2 { left: 60vw; width: 36vw; height: 24svh; }
+  .crate-3 { left: 46vw; top: 38svh; width: 50vw; height: 38svh; }
+  .crate-4 { left: 4vw; top: 60svh; width: 38vw; height: 34svh; }
+  .crate-5 { left: 30vw; top: 98svh; width: 62vw; height: 28svh; }
+  .crate-6 { left: 4vw; top: 104svh; width: 34vw; height: 32svh; }
+  .crate-7 { left: 44vw; top: 134svh; width: 52vw; height: 38svh; }
+  .crate-8 { left: 4vw; top: 142svh; width: 48vw; height: 26svh; }
+  .crate-9 { left: 58vw; top: 168svh; width: 36vw; height: 28svh; }
+}
+html:not(.story-on) .stall { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: var(--pad) var(--pad) 40svh; }
+html:not(.story-on) .crate { position: static; width: auto; height: 34svh; }

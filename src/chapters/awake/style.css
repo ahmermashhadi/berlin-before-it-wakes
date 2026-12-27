@@ -1,0 +1,3 @@
+.stage-awake { background: var(--morning); color: var(--dark); }
+.stage-awake .words { background: linear-gradient(to top, rgb(223 230 236 / 0.95), rgb(223 230 236 / 0.7) 50%, transparent); }
+.stage-awake .words h2 { color: #8a4312; }

@@ -1,0 +1,30 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import { chapters } from '../../content/chapters.ts';
+import { windows } from '../../content/windows.ts';
+import './style.css';
+
+const chapter = chapters[0]!;
+const depths = [0.1, 0.3, 0.6, 1];
+---
+
+<ChapterShell chapter={chapter}>
+  <div class="street" data-street>
+    {
+      chapter.media.map((media, i) => (
+        <div class="plate" data-depth={depths[i]}>
+          <Media media={media} eager />
+          {i === 2 &&
+            windows.map(([left, top, width, height]) => (
+              <span class="window" data-window style={`left:${left}%;top:${top}%;width:${width}%;height:${height}%`} />
+            ))}
+        </div>
+      ))
+    }
+  </div>
+  <div class="opening" data-opening>
+    <h1>Berlin before it wakes</h1>
+    <p>Scroll to let the morning in.</p>
+  </div>
+</ChapterShell>

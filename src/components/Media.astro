@@ -1,0 +1,18 @@
+---
+import type { Media } from '../content/chapters.ts';
+
+interface Props {
+  media: Media;
+  /** Load straight away. Only for what the reader sees first. */
+  eager?: boolean;
+}
+const { media, eager = false } = Astro.props;
+---
+
+{
+  media.kind === 'video' ? (
+    <video src={media.src} poster={media.poster} aria-label={media.alt} muted loop playsinline preload="none" />
+  ) : (
+    <img src={media.src} alt={media.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+  )
+}

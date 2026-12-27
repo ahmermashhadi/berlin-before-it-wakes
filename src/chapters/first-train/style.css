@@ -1,0 +1,6 @@
+.viaduct { position: absolute; inset: 0; overflow: hidden; background: var(--night); }
+.train { position: absolute; top: 0; left: 0; width: 300vw; height: 100%; }
+.stage-first-train .words { background: none; }
+.stage-first-train .words p { text-shadow: 0 2px 30px rgb(5 9 20 / 0.7); }
+html:not(.story-on) .train { width: 100%; }
+html:not(.story-on) .stage-first-train .words { background: linear-gradient(to top, rgb(5 9 20 / 0.9), transparent); }

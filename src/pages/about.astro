@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="About | Berlin before it wakes" description="How this story was made.">
+  <main class="about">
+    <h1>About this story</h1>
+    <p>Berlin before it wakes follows the city from 04:00 to 07:00, through the people who are up before everyone else.</p>
+    <p>The pictures here are drawn stand-ins and the words are a draft. Both will be replaced with footage and voices from real mornings in Berlin.</p>
+    <h2>Credits</h2>
+    <p>Typeface: Barlow Condensed, by Jeremy Tribby. Built with Astro, GSAP and Lenis.</p>
+    <p><a class="press" href="/">Back to 04:00</a></p>
+  </main>
+</Base>
+
+<style>
+  .about { max-width: 46rem; padding: 18svh var(--pad) var(--pad); font-size: 1.5rem; line-height: 1.4; }
+  h1 { font-size: clamp(3.25rem, 9vw, 7rem); margin-bottom: 3rem; }
+  h2 { font-size: 2rem; margin: 3.5rem 0 1rem; }
+  p + p { margin-top: 1.25rem; }
+</style>

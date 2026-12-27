@@ -1,0 +1,23 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import { chapters } from '../../content/chapters.ts';
+import { people } from '../../content/people.ts';
+import './style.css';
+---
+
+<ChapterShell chapter={chapters[4]!}>
+  <ul class="cards">
+    {
+      people.map((person) => (
+        <li>
+          <a class="card press" href={`/people/${person.slug}`} data-person-link={person.slug}>
+            <span class="card-picture" data-card-picture><Media media={person.portrait} /></span>
+            <span class="card-name">{person.name}</span>
+            <span class="card-role">{person.role}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</ChapterShell>
