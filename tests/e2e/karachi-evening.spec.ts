@@ -206,3 +206,25 @@ test('Begin again keeps its distance from the last sentence', async ({ page }) =
   const link = (await page.getByRole('link', { name: 'Begin again' }).boundingBox())!;
   expect(link.y - (words.y + words.height)).toBeGreaterThanOrEqual(16);
 });
+
+for (const [width, height] of [[320, 568], [390, 664], [390, 844], [430, 932], [768, 1024], [844, 390], [1280, 800]] as const) {
+  test(`all four lit windows can be seen at the end at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await openKarachi(page);
+    await scrollToPosition(page, 29);
+    const words = (await page.locator('#title-again').boundingBox())!;
+    const beside = (await page.locator('[data-chapter="again"] [data-line]').evaluate((line) => {
+      const range = document.createRange();
+      range.selectNodeContents(line);
+      return range.getBoundingClientRect().right;
+    }));
+    const lit = await page.locator('[data-chapter="again"] [data-always]').evaluateAll((all) => all.map((pane) => pane.getBoundingClientRect()).map(({ left, right, top, bottom }) => ({ left, right, top, bottom })));
+    expect(lit).toHaveLength(4);
+    for (const pane of lit) {
+      expect(pane.left).toBeGreaterThanOrEqual(0);
+      expect(pane.right).toBeLessThanOrEqual(width);
+      expect(pane.top).toBeGreaterThanOrEqual(0);
+      expect(pane.bottom <= words.y || pane.left >= beside).toBe(true);
+    }
+  });
+}

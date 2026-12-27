@@ -163,9 +163,11 @@ export function createStory(chapters: Chapter[]): Story {
     moveTo(position);
   });
 
-  addEventListener('beforeunload', () => {
-    if (!paused) save();
-  });
+  // Phones often close a page without the first of these.
+  for (const type of ['beforeunload', 'pagehide'])
+    addEventListener(type, () => {
+      if (!paused) save();
+    });
 
   const saved: unknown = history.state?.position;
   if (typeof saved === 'number') {
@@ -191,12 +193,16 @@ export function createStory(chapters: Chapter[]): Story {
       if (how === 'instant') {
         gsap.set(cover, { opacity: 0 });
         moveTo(target);
+        save();
         return;
       }
       gsap
         .timeline()
         .to(cover, { opacity: 1, duration: 0.2, ease: 'power2.out' })
-        .add(() => moveTo(target))
+        .add(() => {
+          moveTo(target);
+          if (!paused) save(); // A person opened meanwhile has a history entry of its own.
+        })
         .to(cover, { opacity: 0, duration: 0.3, ease: 'power2.out' });
     },
     onChapter(callback) {

@@ -114,3 +114,20 @@ test.describe('on a phone', () => {
     expect(await position(page)).toBeLessThan(8.8);
   });
 });
+
+test('a key held past the full glass does not scroll the page on', async ({ page }) => {
+  await openKarachi(page);
+  await scrollToPosition(page, 9.4);
+  await button(page).focus();
+  // A held key repeats, also after the button has left.
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.down('Space');
+    await page.waitForTimeout(40);
+  }
+  await expect(button(page)).toHaveCount(0);
+  expect(await position(page)).toBeLessThanOrEqual(9.76);
+  await page.keyboard.up('Space');
+  // The next press is an ordinary one again.
+  await page.keyboard.press('Space');
+  await expect.poll(() => position(page)).toBeGreaterThan(10.2);
+});

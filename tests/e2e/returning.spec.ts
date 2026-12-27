@@ -147,3 +147,19 @@ test.describe('without JavaScript', () => {
     expect(Math.max(text, behind) / Math.min(text, behind)).toBeGreaterThan(4.5);
   });
 });
+
+test('a jump is remembered at once, not only when the page closes', async ({ page }) => {
+  await openStory(page, '/karachi');
+  await page.getByRole('button', { name: 'Chapters' }).click();
+  await page.getByRole('dialog').getByRole('link', { name: /The four/ }).click();
+  await expect.poll(() => page.evaluate(() => history.state?.position)).toBeCloseTo(25.5, 1);
+});
+
+test('the chapter menu is closed when the browser brings the page back', async ({ page }) => {
+  await openStory(page, '/karachi');
+  await page.getByRole('button', { name: 'Chapters' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  // What the browser does when it keeps a page for Back.
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+  await expect(page.getByRole('dialog')).toBeHidden();
+});

@@ -26,6 +26,8 @@ export function startClock(story: Story, { chapters }: City) {
     menu.showModal();
   });
   menu.addEventListener('close', () => story.resume());
+  // The browser may keep this page for Back. It should not return with the menu open.
+  addEventListener('pagehide', () => menu.close());
   menu.querySelector('[data-menu-close]')!.addEventListener('click', () => menu.close());
   menu.querySelectorAll<HTMLAnchorElement>('a[data-minute]').forEach((link) =>
     link.addEventListener('click', (event) => {

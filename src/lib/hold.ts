@@ -6,6 +6,8 @@ import type { Story } from './story.ts';
  */
 export function holdToGlide(button: HTMLElement, story: Story, { speed, until }: { speed: number; until: number }) {
   let held = false;
+  /** The key that started a hold, until it is let go. */
+  let heldKey = '';
 
   const start = () => {
     held = true;
@@ -31,11 +33,20 @@ export function holdToGlide(button: HTMLElement, story: Story, { speed, until }:
   button.addEventListener('keydown', (event) => {
     if (!isHoldKey(event)) return;
     event.preventDefault();
-    if (!event.repeat) start();
+    if (event.repeat) return;
+    heldKey = event.key;
+    start();
   });
   button.addEventListener('keyup', (event) => isHoldKey(event) && stop());
 
+  // The button may leave while its key is still down. The key must not scroll the page then.
+  addEventListener('keydown', (event) => event.key === heldKey && event.repeat && event.preventDefault());
+  addEventListener('keyup', (event) => event.key === heldKey && (heldKey = ''));
+
   addEventListener('pointerdown', (event) => !event.isPrimary && stop());
-  addEventListener('blur', stop);
+  addEventListener('blur', () => {
+    heldKey = '';
+    stop();
+  });
   document.addEventListener('visibilitychange', () => document.hidden && stop());
 }

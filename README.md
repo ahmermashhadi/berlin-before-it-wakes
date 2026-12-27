@@ -82,6 +82,8 @@ Not checked yet: Safari, Firefox and a real phone.
 - A phone held sideways loads the larger desktop bread frames
 - The spoken names of the sound and clock buttons leave out "off" and the time
 - The audio engine keeps running silently after sound is turned off
+- With reduced motion, "Start here" in Karachi leads to the right chapter, but the clock shows that chapter's first minute
+- With text twice as large on a phone, the words of the people chapter cover its lower cards
 
 ## Decisions
 
@@ -89,3 +91,6 @@ Not checked yet: Safari, Firefox and a real phone.
 - If the story script takes longer than six seconds, the plain page stays
 - With reduced motion, clips show only their poster
 - Media lives in `public/media/`, so swapping footage needs no code
+- Each city has its own chapters and own scenes. The engine receives a city and knows none by name
+- Karachi's clock counts on past midnight inside, so 04:45 at the start and 04:45 at the end are different places
+- There is no recorded call to prayer. The chapter shows light only
