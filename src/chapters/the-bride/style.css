@@ -1,0 +1,11 @@
+.stage-the-bride { background: #f4e3bd; }
+/* As high as the picture of the window, but only as wide as the screen. */
+.ride { position: absolute; inset-inline: 0; top: 50%; height: max(100svh, 56.25vw); margin-top: calc(max(100svh, 56.25vw) / -2); }
+/* Each street is as long as the screen and its own way together, and a little more for rounding. */
+.pass { position: absolute; left: 0; background-repeat: repeat-x; background-size: auto 100%; }
+.pass-far { top: 0; height: 64%; width: 162vw; }
+.pass-middle { top: 24%; height: 40%; width: 242vw; }
+.pass-near { top: 21%; height: 43%; width: 402vw; }
+.bus { position: absolute; left: 0; top: 0; width: max(140vw, 120svh); height: 100%; }
+/* Without scripts the ride stands still and shows the street. */
+html:not(.story-on) .bus { display: none; }

@@ -2,6 +2,7 @@ import { chai } from './chapters/chai/motion.ts';
 import { emptyStreet } from './chapters/empty/motion.ts';
 import { market } from './chapters/market/motion.ts';
 import { sunrise } from './chapters/sunrise/motion.ts';
+import { theBride } from './chapters/the-bride/motion.ts';
 import { theCall } from './chapters/the-call/motion.ts';
 import { theEarly } from './chapters/the-early/motion.ts';
 import { karachi } from './content/karachi/index.ts';
@@ -13,6 +14,7 @@ startPage(karachi, (story) => {
   story.register('0525', market);
   story.register('0542', chai(story, { start: 8, screens: 2.5 }));
   story.register('0612', sunrise({ to: 'day' }));
+  story.register('0800', theBride);
   story.register('1820', sunrise({ to: 'night' }));
   story.register('0100', theEarly(story, karachi));
   story.register('again', emptyStreet);

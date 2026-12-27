@@ -93,7 +93,13 @@ export const chapters: Chapter[] = [
     startMinute: 480,
     screens: 3,
     lines: ['They call her the bride.', 'Only a dozen are still dressed.'],
-    media: [image('the-bride/bus', 'The painted side of a W-11 minibus')],
+    media: [
+      image('the-bride/bus', 'The painted side of a W-11 minibus'),
+      image('the-bride/far', 'A morning street passing the bus windows'),
+      image('the-bride/middle', ''),
+      image('the-bride/near', ''),
+      image('the-bride/frame', ''),
+    ],
     tone: 'day',
   },
   {

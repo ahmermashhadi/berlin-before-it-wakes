@@ -76,7 +76,7 @@ for (const { name, width, height } of [{ name: 'desktop', width: 1280, height: 8
     await page.setViewportSize({ width, height });
     await openKarachi(page);
     const weak: string[] = [];
-    for (const at of [1.7, 4.6, 6.5, 9.25, 10, 10.2, 12, 14.5, 17, 19, 21.5, 24, 27, 29]) {
+    for (const at of [1.7, 4.6, 6.5, 9.25, 10, 10.2, 12, 13.1, 14.5, 15.7, 17, 19, 21.5, 24, 27, 29]) {
       await scrollToPosition(page, at);
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(100);

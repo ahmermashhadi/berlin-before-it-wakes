@@ -1,0 +1,24 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The outside of the bus, three streets from far to near that repeat sideways, and the window frame. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [bus, far, middle, near, frame] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="the-bride" order={order}>
+  <div class="ride" data-ride>
+    <div class="pass pass-far" data-pass role="img" aria-label={far!.alt} style={`background-image:url(${far!.src})`}></div>
+    <div class="pass pass-middle" data-pass style={`background-image:url(${middle!.src})`}></div>
+    <div class="pass pass-near" data-pass style={`background-image:url(${near!.src})`}></div>
+  </div>
+  <div class="plate" data-frame><Media media={frame!} /></div>
+  <div class="bus" data-bus><Media media={bus!} /></div>
+</ChapterShell>
