@@ -20,7 +20,7 @@ const personIn = (state: unknown): Slug | null => (state as { person?: Slug } | 
  */
 export function createOverlay(story: Story): { open(slug: Slug, card: HTMLElement): void; close(): void } {
   const root = document.querySelector<HTMLElement>('[data-overlay]')!;
-  const behind = document.querySelectorAll<HTMLElement>('#story, .credits, [data-clock], [data-sound]');
+  const behind = document.querySelectorAll<HTMLElement>('.skip, #story, .credits, [data-clock], [data-sound]');
   const storyTitle = document.title;
   const pages = new Map<Slug, Promise<Page>>();
   const at = { t: 0 };
@@ -46,6 +46,7 @@ export function createOverlay(story: Story): { open(slug: Slug, card: HTMLElemen
       const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
       const content = parsed.querySelector('main[data-person] > *');
       if (!content) throw new Error(`${url(slug)} has no person in it`);
+      content.querySelectorAll('noscript').forEach((element) => element.remove());
       return { title: parsed.title, content };
     });
     pages.set(slug, page);
@@ -63,7 +64,7 @@ export function createOverlay(story: Story): { open(slug: Slug, card: HTMLElemen
 
   function apply() {
     const { t } = at;
-    const words = root.querySelectorAll<HTMLElement>('.person-title, .person-body');
+    const words = root.querySelectorAll<HTMLElement>('.person-title, .person-body, .person-close');
     const picture = root.querySelector<HTMLImageElement>('[data-portrait] :is(img, video)')!;
     if (t === 1 || !from) {
       root.style.transform = '';
@@ -130,8 +131,8 @@ export function createOverlay(story: Story): { open(slug: Slug, card: HTMLElemen
       return;
     }
     if (wanted !== slug) return;
+    story.pause(); // Saves the position in the story's own history entry, so before adding another.
     if (personIn(history.state) !== slug) history.pushState({ person: slug }, '', url(slug));
-    story.pause();
     if (shown !== slug) {
       tween?.kill();
       at.t = 0;

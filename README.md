@@ -43,3 +43,25 @@ Size limits: 1.5 MB before the first view on desktop, 800 KB on phones, 8 MB and
 - Scrolling the whole story on a processor slowed down four times: about 60 frames per second
 
 Not checked yet: Safari, Firefox and a real phone.
+
+## Next
+
+- Try the site on a real phone, and in Safari and Firefox
+- Shoot the footage and replace the placeholders, starting with one chapter
+
+## Known small issues
+
+- A portrait clip that is not 4:3 jumps slightly at the end of opening
+- Escape is ignored while a person is still loading
+- Sound cannot be turned off while a person is open
+- Jumping past the bread chapter still loads all its frames
+- A phone held sideways loads the larger desktop bread frames
+- The spoken names of the sound and clock buttons leave out "off" and the time
+- The audio engine keeps running silently after sound is turned off
+
+## Decisions
+
+- The scroll position is kept in the browser history in screen heights, so Back and reload return to the same minute on any screen size
+- If the story script takes longer than six seconds, the plain page stays
+- With reduced motion, clips show only their poster
+- Media lives in `public/media/`, so swapping footage needs no code

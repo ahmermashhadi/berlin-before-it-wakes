@@ -1,5 +1,5 @@
 import type { Person } from '../../content/people.ts';
-import { clamp } from '../../lib/clock.ts';
+import { chapters } from '../../content/chapters.ts';
 import { prefersReducedMotion } from '../../lib/env.ts';
 import type { ChapterMotion, Story } from '../../lib/story.ts';
 import { createOverlay } from '../../people/overlay.ts';
@@ -17,13 +17,26 @@ export const theEarly = (story: Story) => (stage: HTMLElement): ChapterMotion =>
     }),
   );
 
+  document.querySelector('[data-skip]')!.addEventListener('click', (event) => {
+    event.preventDefault();
+    story.jumpTo(chapters.find((chapter) => chapter.id === '0615')!.startMinute, 'instant');
+    cards[0]!.focus({ preventScroll: true });
+  });
+
   return {
+    // Timed, not tied to the scroll, because links to 06:15 land on the first moment of the chapter.
+    enter() {
+      cards.forEach((card, i) =>
+        card.parentElement!.animate(
+          still ? { opacity: [0, 1] } : { opacity: [0, 1], translate: ['0 3svh', '0 0'] },
+          { duration: 500, delay: i * 70, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' },
+        ),
+      );
+    },
     update(progress) {
+      if (still) return;
       cards.forEach((card, i) => {
-        const shown = clamp((progress - 0.02 - i * 0.05) / 0.12);
-        const item = card.parentElement!;
-        item.style.opacity = String(shown);
-        if (!still) item.style.transform = `translateY(${(1 - shown) * 12 + (0.5 - progress) * (i % 2 ? 7 : 2)}svh)`;
+        card.parentElement!.style.transform = `translateY(${(0.5 - progress) * (i % 2 ? 7 : 2)}svh)`;
       });
     },
     destroy() {},

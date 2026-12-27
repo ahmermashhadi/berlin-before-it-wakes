@@ -5,7 +5,7 @@ import { chapters, type ChapterId } from '../content/chapters.ts';
 import { chapterAt, clamp, positionAt } from './clock.ts';
 import { prefersReducedMotion } from './env.ts';
 import { lines } from './lines.ts';
-import { observeVideos } from './video.ts';
+import { loadPosters, observeVideos } from './video.ts';
 
 export type ChapterMotion = { enter?(): void; leave?(): void; update(progress: number): void; destroy(): void };
 export type Story = {
@@ -57,6 +57,16 @@ export function createStory(): Story {
   let position = scrollY / screen;
   let active = -1;
   let paused = false;
+  let saving = 0;
+
+  // The position is kept in the history entry, in screen heights. The browser would restore
+  // pixels, which mean another minute once the screen has changed size.
+  history.scrollRestoration = 'manual';
+  function save() {
+    clearTimeout(saving);
+    saving = 0;
+    history.replaceState({ ...history.state, position }, '');
+  }
 
   function setVisible(act: Act, visible: boolean) {
     if (act.visible === visible) return;
@@ -79,7 +89,12 @@ export function createStory(): Story {
     const handover = index === acts.length - 1 ? 0 : current.fades ? clamp(1 - left / HANDOVER) : Number(progress > 0.4);
 
     // Laid out first, so chapters can measure themselves when they appear.
-    if (index !== active) acts.forEach((act, i) => (act.stage.dataset.near = String(Math.abs(i - index) <= 1)));
+    if (index !== active)
+      acts.forEach((act, i) => {
+        const near = Math.abs(i - index) <= 1;
+        act.stage.dataset.near = String(near);
+        if (near) loadPosters(act.stage);
+      });
     acts.forEach((act, i) => {
       setVisible(act, i === index || (i === index + 1 && handover > 0));
       const local = clamp((position - act.start) / act.screens);
@@ -125,6 +140,7 @@ export function createStory(): Story {
     if (now === position) return;
     position = now;
     render();
+    saving ||= window.setTimeout(save, 400); // Browsers limit how often the history may change.
   });
 
   addEventListener('resize', () => {
@@ -135,7 +151,16 @@ export function createStory(): Story {
     moveTo(position);
   });
 
-  render();
+  addEventListener('beforeunload', () => {
+    if (!paused) save();
+  });
+
+  const saved: unknown = history.state?.position;
+  if (typeof saved === 'number') {
+    moveTo(saved);
+    // An address such as /#0615 makes the browser jump there once more when loading ends.
+    if (document.readyState !== 'complete') addEventListener('load', () => requestAnimationFrame(() => moveTo(saved)), { once: true });
+  } else render();
   document.documentElement.dataset.ready = 'true';
 
   return {
@@ -175,6 +200,7 @@ export function createStory(): Story {
       callback(position);
     },
     pause() {
+      if (!paused) save();
       paused = true;
       lenis?.stop();
     },

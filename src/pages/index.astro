@@ -21,6 +21,7 @@ import { credits } from '../content/chapters.ts';
       if (!document.documentElement.dataset.ready) document.documentElement.classList.remove('story-on');
     }, 6000);
   </script>
+  <a class="skip" href="#0615" data-skip>Skip to the people</a>
   <div class="shade" data-shade="night" aria-hidden="true"></div>
   <div class="shade shade-day" data-shade="day" aria-hidden="true"></div>
   <div class="bar">
@@ -68,6 +69,8 @@ import { credits } from '../content/chapters.ts';
   }
   .bar > :global(:is(button, dialog)) { pointer-events: auto; }
   :global(.story-on) .bar { display: flex; }
+  .skip { position: fixed; z-index: 25; top: 0; left: 0; padding: 0.75rem 1.25rem; background: var(--night); font-size: 1.375rem; }
+  .skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }
   .cover { position: fixed; inset: 0; z-index: 30; background: #000; opacity: 0; pointer-events: none; }
   .stage-ruler { position: fixed; top: 0; width: 0; height: 100svh; visibility: hidden; }
   .credits { position: relative; z-index: 11; min-height: 100svh; display: grid; align-content: end; justify-items: start; gap: 1rem; padding: var(--pad); background: var(--morning); color: var(--dark); font-size: 1.375rem; }

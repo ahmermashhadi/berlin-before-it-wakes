@@ -34,6 +34,7 @@ export function startClock(story: Story) {
       menu.close();
       history.replaceState(history.state, '', link.hash);
       story.jumpTo(Number(link.dataset.minute), byKeyboard(event) || steps ? 'instant' : 'fade');
+      if (byKeyboard(event)) document.querySelector<HTMLElement>(`#title-${link.hash.slice(1)}`)!.focus({ preventScroll: true });
     }),
   );
 }

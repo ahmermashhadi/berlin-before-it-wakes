@@ -11,7 +11,19 @@ const { media, eager = false } = Astro.props;
 
 {
   media.kind === 'video' ? (
-    <video src={media.src} poster={media.poster} aria-label={media.alt} muted loop playsinline preload="none" />
+    <Fragment>
+      {!eager && <noscript><img src={media.poster} alt={media.alt} loading="lazy" /></noscript>}
+      <video
+        src={media.src}
+        poster={eager ? media.poster : undefined}
+        data-poster={eager ? undefined : media.poster}
+        aria-label={media.alt}
+        muted
+        loop
+        playsinline
+        preload="none"
+      />
+    </Fragment>
   ) : (
     <img src={media.src} alt={media.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />
   )

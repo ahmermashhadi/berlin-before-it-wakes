@@ -6,6 +6,7 @@
 .person-title { position: absolute; inset: auto 0 0; padding: 30svh var(--pad) var(--pad); background: linear-gradient(to top, rgb(5 9 20 / 0.85), transparent); }
 .person-title h1 { font-size: clamp(3.5rem, 11vw, 11rem); line-height: 0.88; outline: none; overflow-wrap: anywhere; }
 .person-title p { margin-top: 0.75rem; font-size: 1.5rem; }
+.person-close { position: absolute; top: calc(var(--pad) * 0.5 + env(safe-area-inset-top, 0px)); right: var(--pad); padding: 0.6rem 1rem; background: rgb(5 9 20 / 0.8); font-size: 1.375rem; line-height: 1; text-decoration: none; }
 .person-body { position: relative; background: var(--night); }
 .person-text { max-width: calc(30ch + 2 * var(--pad)); padding: 16svh var(--pad); font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.15; overflow-wrap: anywhere; }
 .person-media { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.75rem, 1.5vw, 1.5rem); padding: 0 var(--pad); }

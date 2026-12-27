@@ -1,5 +1,17 @@
-/** Plays the clips inside root while they are in view. The returned function pauses them all. */
+import { prefersReducedMotion } from './env.ts';
+
+/** Browsers fetch every poster at once, even hidden ones, so far away clips keep theirs in data-poster. */
+export function loadPosters(root: HTMLElement) {
+  root.querySelectorAll<HTMLVideoElement>('video[data-poster]').forEach((video) => {
+    video.poster = video.dataset.poster!;
+    video.removeAttribute('data-poster');
+  });
+}
+
+/** Plays the clips inside root while they are in view. The returned function pauses them all. With reduced motion only the posters show. */
 export function observeVideos(root: HTMLElement): () => void {
+  loadPosters(root);
+  if (prefersReducedMotion()) return () => {};
   const videos = [...root.querySelectorAll('video')];
   const observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {

@@ -8,14 +8,20 @@ import { theEarly } from './chapters/the-early/motion.ts';
 import { startSound } from './lib/ambience.ts';
 import { startClock } from './lib/clock-view.ts';
 import { createStory } from './lib/story.ts';
+import { observeVideos } from './lib/video.ts';
 
-const story = createStory();
-story.register('0400', emptyStreet);
-story.register('0420', firstTrain, { handover: 'none' });
-story.register('0445', market);
-story.register('0530', bread(story));
-story.register('0615', theEarly(story));
-story.register('0650', sunrise);
-story.register('0700', awake);
-startClock(story);
-startSound(story);
+if (document.documentElement.classList.contains('story-on')) {
+  const story = createStory();
+  story.register('0400', emptyStreet);
+  story.register('0420', firstTrain, { handover: 'none' });
+  story.register('0445', market);
+  story.register('0530', bread(story));
+  story.register('0615', theEarly(story));
+  story.register('0650', sunrise);
+  story.register('0700', awake);
+  startClock(story);
+  startSound(story);
+} else {
+  // Too late: the reader already has the plain page, so leave it as it is.
+  observeVideos(document.body);
+}
