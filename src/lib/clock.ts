@@ -16,16 +16,29 @@ export function chapterAt(position: number, chapters: Chapter[]): { chapter: Cha
   return { chapter: chapters.at(-1)!, progress: 1 };
 }
 
+const paceOf = (chapters: Chapter[], index: number): [progress: number, minute: number][] =>
+  chapters[index]!.pace ?? [[0, chapters[index]!.startMinute], [1, endMinute(chapters, index)]];
+
+/** Follows a line of points, sorted by the first value of each. */
+function along(points: [number, number][], value: number): number {
+  const next = Math.max(1, points.findIndex(([at]) => value <= at));
+  const [fromX, fromY] = points[next - 1]!;
+  const [toX, toY] = points[next]!;
+  return toX === fromX ? fromY : fromY + (toY - fromY) * clamp((value - fromX) / (toX - fromX));
+}
+
 export function minuteAt(position: number, chapters: Chapter[]): number {
   const { chapter, progress } = chapterAt(position, chapters);
-  return chapter.startMinute + (endMinute(chapters, chapters.indexOf(chapter)) - chapter.startMinute) * progress;
+  return along(paceOf(chapters, chapters.indexOf(chapter)), progress);
 }
 
 export function positionAt(minute: number, chapters: Chapter[]): number {
   let start = 0;
   for (const [index, chapter] of chapters.entries()) {
-    const end = endMinute(chapters, index);
-    if (minute < end) return start + chapter.screens * clamp((minute - chapter.startMinute) / (end - chapter.startMinute));
+    if (minute < endMinute(chapters, index)) {
+      const byMinute = paceOf(chapters, index).map(([progress, at]): [number, number] => [at, progress]);
+      return start + chapter.screens * along(byMinute, minute);
+    }
     if (index === chapters.length - 1) break;
     start += chapter.screens;
   }
@@ -33,6 +46,6 @@ export function positionAt(minute: number, chapters: Chapter[]): number {
 }
 
 export function formatMinute(minute: number): string {
-  const whole = Math.floor(minute);
+  const whole = Math.floor(minute) % (24 * 60);
   return `${String(Math.floor(whole / 60)).padStart(2, '0')}:${String(whole % 60).padStart(2, '0')}`;
 }

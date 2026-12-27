@@ -1,0 +1,29 @@
+import type { City, Turn } from '../content/types.ts';
+import { clamp, minuteAt } from './clock.ts';
+import type { Story } from './story.ts';
+
+/** 0 at night, 1 by day, and between the two only while the light turns. */
+export function dayAt(minute: number, turns: Turn[]): number {
+  let day = 0;
+  for (const { from, to, into } of turns) {
+    if (minute < from) break;
+    const turned = clamp((minute - from) / (to - from));
+    day = into === 'day' ? turned : 1 - turned;
+  }
+  return day;
+}
+
+/** Keeps the clock and its shade readable: light on dark at night, dark on light by day. */
+export function startLight(story: Story, { chapters, turns }: City) {
+  const night = document.querySelectorAll<HTMLElement>('[data-ink="light"], [data-shade="night"]');
+  const day = document.querySelectorAll<HTMLElement>('[data-ink="dark"], [data-shade="day"]');
+  let shown = NaN;
+
+  story.onPosition((position) => {
+    const now = dayAt(minuteAt(position, chapters), turns);
+    if (now === shown) return;
+    shown = now;
+    night.forEach((element) => (element.style.opacity = String(1 - now)));
+    day.forEach((element) => (element.style.opacity = String(now)));
+  });
+}
