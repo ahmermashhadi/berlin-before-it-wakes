@@ -1,4 +1,4 @@
-import { chapters } from '../content/chapters.ts';
+import type { Chapter } from '../content/types.ts';
 import { chapterAt } from './clock.ts';
 import type { Story } from './story.ts';
 
@@ -6,17 +6,17 @@ import type { Story } from './story.ts';
 const MEETING = 0.1;
 
 /** Volume of every chapter's sound. The values always add up to 1. */
-export function gains(chapterIndex: number, progress: number): number[] {
-  const all = chapters.map(() => 0);
+export function gains(chapterIndex: number, progress: number, count: number): number[] {
+  const all = Array<number>(count).fill(0);
   const toStart = chapterIndex === 0 ? 1 : Math.min(1, progress / MEETING);
-  const toEnd = chapterIndex === chapters.length - 1 ? 1 : Math.min(1, (1 - progress) / MEETING);
+  const toEnd = chapterIndex === count - 1 ? 1 : Math.min(1, (1 - progress) / MEETING);
   const own = 0.5 + 0.5 * Math.min(toStart, toEnd);
   all[chapterIndex] = own;
   if (own < 1) all[chapterIndex + (toStart < toEnd ? -1 : 1)] = 1 - own;
   return all;
 }
 
-export function startSound(story: Story) {
+export function startSound(story: Story, chapters: Chapter[]) {
   const button = document.querySelector<HTMLButtonElement>('[data-sound]')!;
   const labels = button.querySelectorAll<HTMLElement>('[data-ink]');
   let context: AudioContext | null = null;
@@ -49,7 +49,7 @@ export function startSound(story: Story) {
     const { chapter, progress } = chapterAt(position, chapters);
     const index = chapters.indexOf(chapter);
     for (const near of [index, index - 1, index + 1]) void addChannel(near, context);
-    const volumes = gains(index, progress);
+    const volumes = gains(index, progress, chapters.length);
     for (const [i, channel] of channels) channel.gain.setTargetAtTime(volumes[i]!, context.currentTime, 0.12);
   }
 

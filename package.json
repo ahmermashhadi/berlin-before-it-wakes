@@ -13,6 +13,7 @@
     "check": "astro check",
     "test": "vitest run",
     "e2e": "playwright test",
+    "looks": "playwright test -c playwright.looks.config.ts",
     "verify": "node scripts/verify.ts",
     "placeholders": "node scripts/placeholders.ts",
     "budgets": "node scripts/check-budgets.ts"

@@ -1,16 +1,20 @@
 ---
-import { chapters, type Chapter } from '../content/chapters.ts';
+import type { Chapter } from '../content/types.ts';
 
 interface Props {
   chapter: Chapter;
+  /** Folder of the scene, for its styles. */
+  scene: string;
+  /** Place in the city's day, from 0. Earlier chapters lie on top. */
+  order: number;
   /** How far into the chapter its words appear, from 0 to 1. */
   linesFrom?: number;
 }
-const { chapter, linesFrom } = Astro.props;
+const { chapter, scene, order, linesFrom } = Astro.props;
 ---
 
 <section id={chapter.id} data-chapter={chapter.id} style={`--screens:${chapter.screens}`} aria-labelledby={`title-${chapter.id}`}>
-  <div class={`stage stage-${chapter.slug}`} data-lines-from={linesFrom} style={`z-index:${10 - chapters.indexOf(chapter)}`}>
+  <div class={`stage stage-${scene}`} data-lines-from={linesFrom} style={`z-index:${100 - order}`}>
     <slot />
     <div class="words">
       <h2 id={`title-${chapter.id}`} tabindex="-1">{chapter.title}</h2>
@@ -26,6 +30,8 @@ const { chapter, linesFrom } = Astro.props;
     overflow: hidden;
     background: var(--night);
   }
+  /* Keeps the order of the stages to themselves, below the bar and the footer. */
+  #story { isolation: isolate; }
   .story-on [data-chapter] { height: calc(var(--screens) * 100svh); }
   .story-on #story { padding-bottom: 100svh; }
   .story-on .stage { position: fixed; inset: 0 0 auto; height: 100svh; min-height: 0; visibility: hidden; }

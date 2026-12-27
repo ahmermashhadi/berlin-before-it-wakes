@@ -1,12 +1,16 @@
 ---
 import ChapterShell from '../../components/ChapterShell.astro';
 import Media from '../../components/Media.astro';
-import { chapters } from '../../content/chapters.ts';
+import type { Chapter } from '../../content/types.ts';
 import './style.css';
 
-const chapter = chapters[6]!;
+interface Props {
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
 ---
 
-<ChapterShell chapter={chapter}>
+<ChapterShell chapter={chapter} scene="awake" order={order}>
   {chapter.media.map((media, i) => <div class="plate" data-cut={i}><Media media={media} /></div>)}
 </ChapterShell>

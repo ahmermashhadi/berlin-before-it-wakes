@@ -1,17 +1,23 @@
 ---
 import ChapterShell from '../../components/ChapterShell.astro';
 import Media from '../../components/Media.astro';
-import { chapters } from '../../content/chapters.ts';
-import { people } from '../../content/people.ts';
+import type { Chapter, City } from '../../content/types.ts';
 import './style.css';
+
+interface Props {
+  chapter: Chapter;
+  order: number;
+  city: City;
+}
+const { chapter, order, city } = Astro.props;
 ---
 
-<ChapterShell chapter={chapters[4]!}>
+<ChapterShell chapter={chapter} scene="the-early" order={order}>
   <ul class="cards">
     {
-      people.map((person) => (
+      city.people.map((person) => (
         <li>
-          <a class="card press" href={`/people/${person.slug}`} data-person-link={person.slug}>
+          <a class="card press" href={`${city.path}/people/${person.slug}`} data-person-link={person.slug}>
             <span class="card-picture" data-card-picture><Media media={person.portrait} /></span>
             <span class="card-name">{person.name}</span>
             <span class="card-role">{person.role}</span>

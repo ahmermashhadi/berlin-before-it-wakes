@@ -1,7 +1,7 @@
 // Fails when the bread frames are incomplete or too heavy.
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { bread } from '../src/content/chapters.ts';
+import { bread } from '../src/content/berlin/chapters.ts';
 
 const limits = [
   { set: bread.desktop, megabytes: 8 },

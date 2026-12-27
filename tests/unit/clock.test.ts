@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { chapters } from '../../src/content/chapters.ts';
+import { chapters } from '../../src/content/berlin/chapters.ts';
 import { chapterAt, formatMinute, minuteAt, positionAt } from '../../src/lib/clock.ts';
 
 test('time runs evenly inside each chapter', () => {

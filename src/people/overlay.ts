@@ -1,16 +1,15 @@
 import gsap from 'gsap';
-import type { Person } from '../content/people.ts';
+import type { City } from '../content/types.ts';
 import { clamp } from '../lib/clock.ts';
 import { prefersReducedMotion } from '../lib/env.ts';
 import type { Story } from '../lib/story.ts';
 import { observeVideos } from '../lib/video.ts';
 import { cover, expandFrom, type Box } from './geometry.ts';
 
-type Slug = Person['slug'];
+type Slug = string;
 type Page = { title: string; content: Element };
 type State = 'closed' | 'opening' | 'open' | 'closing';
 
-const url = (slug: Slug) => `/people/${slug}`;
 const cardOf = (slug: Slug) => document.querySelector<HTMLElement>(`[data-person-link="${slug}"]`)!;
 const personIn = (state: unknown): Slug | null => (state as { person?: Slug } | null)?.person ?? null;
 
@@ -18,7 +17,8 @@ const personIn = (state: unknown): Slug | null => (state as { person?: Slug } | 
  * Shows a person's page over the story. The browser history decides who is open:
  * opening adds an entry, and every way of closing goes back.
  */
-export function createOverlay(story: Story): { open(slug: Slug, card: HTMLElement): void; close(): void } {
+export function createOverlay(story: Story, city: City): { open(slug: Slug, card: HTMLElement): void; close(): void } {
+  const url = (slug: Slug) => `${city.path}/people/${slug}`;
   const root = document.querySelector<HTMLElement>('[data-overlay]')!;
   const behind = document.querySelectorAll<HTMLElement>('.skip, #story, .credits, [data-clock], [data-sound]');
   const storyTitle = document.title;
@@ -201,11 +201,11 @@ export function createOverlay(story: Story): { open(slug: Slug, card: HTMLElemen
     const link = (event.target as Element).closest<HTMLElement>('[data-close], [data-next]');
     if (!link) return;
     event.preventDefault();
-    if (link.dataset.next) void change(link.dataset.next as Slug);
+    if (link.dataset.next) void change(link.dataset.next);
     else close();
   });
   document.querySelectorAll<HTMLElement>('[data-person-link]').forEach((card) => {
-    const slug = card.dataset.personLink as Slug;
+    const slug = card.dataset.personLink!;
     const prepare = () => void load(slug).catch(() => {});
     card.addEventListener('pointerenter', prepare);
     card.addEventListener('focus', prepare);

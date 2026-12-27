@@ -1,13 +1,17 @@
 ---
 import '../people/person.css';
 import Media from './Media.astro';
-import { nextPerson, type Person } from '../content/people.ts';
+import { nextPerson, type City, type Person } from '../content/types.ts';
+import { formatMinute } from '../lib/clock.ts';
 
 interface Props {
   person: Person;
+  city: City;
 }
-const { person } = Astro.props;
-const next = nextPerson(person.slug);
+const { person, city } = Astro.props;
+const next = nextPerson(city.people, person.slug);
+const back = `${city.path || '/'}#${city.peopleChapter}`;
+const backTime = formatMinute(city.chapters.find((chapter) => chapter.id === city.peopleChapter)!.startMinute);
 ---
 
 <article class="person">
@@ -17,14 +21,14 @@ const next = nextPerson(person.slug);
       <h1 tabindex="-1">{person.name}</h1>
       <p>{person.role}</p>
     </div>
-    <a class="press person-close" href="/#0615" data-close>Close</a>
+    <a class="press person-close" href={back} data-close>Close</a>
   </header>
   <div class="person-body">
   <p class="person-text">{person.text}</p>
   <div class="person-media">{person.media.map((media) => <figure><Media media={media} /></figure>)}</div>
   <nav class="person-nav" aria-label="People">
-    <a class="press" href="/#0615" data-close>Back to 06:15</a>
-    <a class="press person-next" href={`/people/${next.slug}`} data-next={next.slug}>{next.name}</a>
+    <a class="press" href={back} data-close>Back to {backTime}</a>
+    <a class="press person-next" href={`${city.path}/people/${next.slug}`} data-next={next.slug}>{next.name}</a>
   </nav>
   </div>
 </article>

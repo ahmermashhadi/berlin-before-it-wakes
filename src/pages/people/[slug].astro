@@ -1,16 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PersonView from '../../components/PersonView.astro';
-import { people, type Person } from '../../content/people.ts';
+import { berlin } from '../../content/berlin/index.ts';
+import type { Person } from '../../content/types.ts';
 
 export function getStaticPaths() {
-  return people.map((person) => ({ params: { slug: person.slug }, props: { person } }));
+  return berlin.people.map((person) => ({ params: { slug: person.slug }, props: { person } }));
 }
 const { person } = Astro.props as { person: Person };
 ---
 
-<Base title={`${person.name} | Berlin before it wakes`} description={person.role}>
-  <main data-person={person.slug}><PersonView person={person} /></main>
+<Base title={`${person.name} | ${berlin.title}`} description={person.role}>
+  <main data-person={person.slug}><PersonView person={person} city={berlin} /></main>
 </Base>
 
 <script>

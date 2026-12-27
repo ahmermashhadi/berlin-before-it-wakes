@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import type { City } from '../content/types.ts';
+import Overlay from '../people/Overlay.astro';
+import Clock from './Clock.astro';
+import Sound from './Sound.astro';
+
+interface Props {
+  city: City;
+}
+const { city } = Astro.props;
+---
+
+<Base title={city.title} description={city.description}>
+  <script is:inline slot="head">
+    // Set before the first paint. If the story never starts, fall back to the plain page.
+    document.documentElement.classList.add('story-on');
+    setTimeout(() => {
+      if (!document.documentElement.dataset.ready) document.documentElement.classList.remove('story-on');
+    }, 6000);
+  </script>
+  <a class="skip" href={`#${city.peopleChapter}`} data-skip>Skip to the people</a>
+  <div class="shade" data-shade="night" aria-hidden="true"></div>
+  <div class="shade shade-day" data-shade="day" aria-hidden="true"></div>
+  <div class="bar">
+    <Sound />
+    <Clock chapters={city.chapters} />
+  </div>
+  <div class="stage-ruler" aria-hidden="true"></div>
+  <main id="story"><slot /></main>
+  <footer class="credits">
+    <p class="credits-heading">{city.credits.heading}</p>
+    <p>{city.credits.text}</p>
+    <a class="press" href="/about">{city.credits.link}</a>
+  </footer>
+  <Overlay />
+  <div class="cover" data-cover aria-hidden="true"></div>
+</Base>
+
+<style>
+  /* Keeps the clock readable over any picture. */
+  .shade { position: fixed; z-index: 15; inset: 0 0 auto; height: 11rem; pointer-events: none; background: linear-gradient(rgb(5 9 20 / 0.78), rgb(5 9 20 / 0.5) 40%, transparent); }
+  .shade-day { opacity: 0; background: linear-gradient(rgb(233 238 243 / 0.92), rgb(233 238 243 / 0.6) 40%, transparent); }
+  :global(html:not(.story-on)) .shade { display: none; }
+  /* Wraps instead of overlapping when text is enlarged. The clock comes first then. */
+  .bar {
+    position: fixed;
+    z-index: 20;
+    inset: calc(var(--pad) * 0.5 + env(safe-area-inset-top, 0px)) calc(var(--pad) - 0.75rem) auto;
+    display: none;
+    flex-wrap: wrap-reverse;
+    align-items: start;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .bar > :global(:is(button, dialog)) { pointer-events: auto; }
+  :global(.story-on) .bar { display: flex; }
+  .skip { position: fixed; z-index: 25; top: 0; left: 0; padding: 0.75rem 1.25rem; background: var(--night); font-size: 1.375rem; }
+  .skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }
+  .cover { position: fixed; inset: 0; z-index: 30; background: #000; opacity: 0; pointer-events: none; }
+  .stage-ruler { position: fixed; top: 0; width: 0; height: 100svh; visibility: hidden; }
+  .credits { position: relative; z-index: 11; min-height: 100svh; display: grid; align-content: end; justify-items: start; gap: 1rem; padding: var(--pad); background: var(--morning); color: var(--dark); font-size: 1.375rem; }
+  .credits-heading { font-size: clamp(3.25rem, 10vw, 10rem); font-weight: 600; line-height: 0.88; letter-spacing: -0.03em; max-width: 9ch; overflow-wrap: anywhere; }
+</style>

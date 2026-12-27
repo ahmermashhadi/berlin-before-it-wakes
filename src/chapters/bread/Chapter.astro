@@ -1,14 +1,19 @@
 ---
 import ChapterShell from '../../components/ChapterShell.astro';
 import Media from '../../components/Media.astro';
-import { bread, chapters } from '../../content/chapters.ts';
+import { bread } from '../../content/berlin/chapters.ts';
+import type { Chapter } from '../../content/types.ts';
 import './style.css';
 
-const chapter = chapters[3]!;
+interface Props {
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
 const frame = (set: typeof bread.desktop, at: number) => `${set.path}/${String(Math.round(at * (set.count - 1))).padStart(3, '0')}.webp`;
 ---
 
-<ChapterShell chapter={chapter}>
+<ChapterShell chapter={chapter} scene="bread" order={order}>
   <div class="plate"><Media media={chapter.media[0]!} /></div>
   <div class="bakery" data-bakery>
     {

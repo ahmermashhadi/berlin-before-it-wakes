@@ -1,14 +1,18 @@
 ---
 import ChapterShell from '../../components/ChapterShell.astro';
 import Media from '../../components/Media.astro';
-import { chapters } from '../../content/chapters.ts';
+import type { Chapter } from '../../content/types.ts';
 import './style.css';
 
-const chapter = chapters[2]!;
+interface Props {
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
 const depths = [0.9, 0.35, 0.7, 0.5, 1, 0.3, 0.8, 0.45, 0.65];
 ---
 
-<ChapterShell chapter={chapter}>
+<ChapterShell chapter={chapter} scene="market" order={order}>
   <div class="stall">
     {chapter.media.map((media, i) => <div class={`crate crate-${i + 1}`} data-item data-depth={depths[i % depths.length]}><div class="lift"><Media media={media} /></div></div>)}
   </div>

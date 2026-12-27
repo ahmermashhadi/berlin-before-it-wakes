@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import { chapters, type ChapterId } from '../content/chapters.ts';
+import type { Chapter } from '../content/types.ts';
 import { chapterAt, clamp, positionAt } from './clock.ts';
 import { prefersReducedMotion } from './env.ts';
 import { lines } from './lines.ts';
@@ -9,11 +9,11 @@ import { loadPosters, observeVideos } from './video.ts';
 
 export type ChapterMotion = { enter?(): void; leave?(): void; update(progress: number): void; destroy(): void };
 export type Story = {
-  register(id: ChapterId, mount: (stage: HTMLElement) => ChapterMotion, options?: { handover: 'fade' | 'none' }): void;
+  register(id: string, mount: (stage: HTMLElement) => ChapterMotion, options?: { handover: 'fade' | 'none' }): void;
   jumpTo(minute: number, how: 'fade' | 'instant'): void;
-  onChapter(callback: (id: ChapterId) => void): () => void;
+  onChapter(callback: (id: string) => void): () => void;
   /** Runs once, as soon as the reader is one chapter away. */
-  onNear(id: ChapterId, callback: () => void): void;
+  onNear(id: string, callback: () => void): void;
   /** Runs whenever the position changes, in screen heights. */
   onPosition(callback: (position: number) => void): void;
   pause(): void;
@@ -24,7 +24,7 @@ export type Story = {
 const HANDOVER = 0.2;
 
 type Act = {
-  id: ChapterId;
+  id: string;
   stage: HTMLElement;
   words: HTMLElement;
   start: number;
@@ -37,7 +37,7 @@ type Act = {
   motion?: ChapterMotion;
 };
 
-export function createStory(): Story {
+export function createStory(chapters: Chapter[]): Story {
   const ruler = document.querySelector<HTMLElement>('.stage-ruler')!;
   const cover = document.querySelector<HTMLElement>('[data-cover]')!;
   let start = 0;
@@ -49,9 +49,9 @@ export function createStory(): Story {
   });
 
   const lenis = prefersReducedMotion() ? null : new Lenis({ autoRaf: false, lerp: 0.12 });
-  const chapterListeners = new Set<(id: ChapterId) => void>();
+  const chapterListeners = new Set<(id: string) => void>();
   const positionListeners = new Set<(position: number) => void>();
-  const nearListeners = new Map<ChapterId, (() => void)[]>();
+  const nearListeners = new Map<string, (() => void)[]>();
 
   let screen = ruler.getBoundingClientRect().height;
   let position = scrollY / screen;

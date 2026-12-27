@@ -1,4 +1,4 @@
-import type { Chapter } from '../content/chapters.ts';
+import type { Chapter } from '../content/types.ts';
 
 /** Positions are measured in screen heights from the top of the story. */
 

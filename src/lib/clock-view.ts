@@ -1,9 +1,9 @@
-import { chapters } from '../content/chapters.ts';
+import type { City } from '../content/types.ts';
 import { chapterAt, formatMinute, minuteAt } from './clock.ts';
 import { prefersReducedMotion } from './env.ts';
 import type { Story } from './story.ts';
 
-export function startClock(story: Story) {
+export function startClock(story: Story, { chapters }: City) {
   const button = document.querySelector<HTMLButtonElement>('[data-clock]')!;
   const digits = [...button.querySelectorAll<HTMLElement>('[data-ink]')];
   const menu = document.querySelector<HTMLDialogElement>('[data-menu]')!;

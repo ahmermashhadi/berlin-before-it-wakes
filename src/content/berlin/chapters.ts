@@ -1,17 +1,4 @@
-export type Media = { kind: 'image' | 'video'; src: string; alt: string; poster?: string };
-export type ChapterId = '0400' | '0420' | '0445' | '0530' | '0615' | '0650' | '0700';
-export type Chapter = {
-  id: ChapterId;
-  slug: string;
-  title: string;
-  startMinute: number;
-  /** Scroll length, in screen heights. */
-  screens: number;
-  lines: string[];
-  media: Media[];
-  /** Street ambience, looped. */
-  sound: string;
-};
+import type { Chapter, Media } from '../types.ts';
 
 const image = (src: string, alt: string): Media => ({ kind: 'image', src: `/media/${src}.webp`, alt });
 
@@ -118,10 +105,4 @@ export const bread = {
   desktop: { count: 120, width: 1600, height: 900, path: '/media/bread/desktop' },
   phone: { count: 60, width: 800, height: 1000, path: '/media/bread/phone' },
   stills: [0, 0.5, 1],
-};
-
-export const credits = {
-  heading: 'Made in Berlin, before breakfast.',
-  text: 'A story told between 04:00 and 07:00.',
-  link: 'About this story',
 };

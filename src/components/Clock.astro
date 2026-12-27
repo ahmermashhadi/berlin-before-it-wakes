@@ -1,11 +1,17 @@
 ---
-import { chapters } from '../content/chapters.ts';
+import type { Chapter } from '../content/types.ts';
 import { formatMinute } from '../lib/clock.ts';
+
+interface Props {
+  chapters: Chapter[];
+}
+const { chapters } = Astro.props;
+const start = formatMinute(chapters[0]!.startMinute);
 ---
 
 <button class="clock press" type="button" aria-label="Chapters" aria-haspopup="dialog" data-clock>
-  <span class="ink" data-ink="light" aria-hidden="true">04:00</span>
-  <span class="ink ink-dark" data-ink="dark" aria-hidden="true">04:00</span>
+  <span class="ink" data-ink="light" aria-hidden="true">{start}</span>
+  <span class="ink ink-dark" data-ink="dark" aria-hidden="true">{start}</span>
 </button>
 
 <dialog class="menu" aria-label="Chapters" data-menu data-lenis-prevent>

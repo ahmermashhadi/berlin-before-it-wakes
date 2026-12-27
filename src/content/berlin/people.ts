@@ -1,13 +1,4 @@
-import type { Media } from './chapters.ts';
-
-export type Person = {
-  slug: 'driver' | 'florist' | 'baker' | 'sweeper';
-  name: string;
-  role: string;
-  text: string;
-  portrait: Media;
-  media: Media[];
-};
+import type { Media, Person } from '../types.ts';
 
 const pictures = (slug: string, alts: string[]): Media[] =>
   alts.map((alt, i) => ({ kind: 'image', src: `/media/people/${slug}-${i + 1}.webp`, alt }));
@@ -49,6 +40,3 @@ export const people: Person[] = [
     media: pictures('sweeper', ['A broom against a wall', 'Wet stones', 'The last corner']),
   },
 ];
-
-export const nextPerson = (slug: Person['slug']): Person =>
-  people[(people.findIndex((p) => p.slug === slug) + 1) % people.length]!;

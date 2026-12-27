@@ -1,4 +1,4 @@
-import { bread as sets } from '../../content/chapters.ts';
+import { bread as sets } from '../../content/berlin/chapters.ts';
 import { clamp } from '../../lib/clock.ts';
 import { prefersReducedMotion } from '../../lib/env.ts';
 import type { ChapterMotion, Story } from '../../lib/story.ts';

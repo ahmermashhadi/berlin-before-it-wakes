@@ -1,7 +1,9 @@
 import { existsSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { chapters } from '../../src/content/chapters.ts';
-import { people } from '../../src/content/people.ts';
+import { berlin } from '../../src/content/berlin/index.ts';
+
+const { chapters, people } = berlin;
+const cities = [berlin];
 
 test('chapters follow the approved times and lengths', () => {
   expect(chapters.map((c) => [c.slug, c.startMinute, c.screens])).toEqual([
@@ -34,4 +36,16 @@ test('every referenced media file exists', () => {
   const media = [...chapters.flatMap((c) => c.media), ...people.flatMap((p) => [p.portrait, ...p.media])];
   const missing = media.map((m) => m.src).filter((src) => !existsSync(`public${src}`));
   expect(missing).toEqual([]);
+});
+
+for (const city of cities) {
+  test(`${city.name}: chapter ids are unique, and the people have a chapter`, () => {
+    expect(new Set(city.chapters.map((c) => c.id)).size).toBe(city.chapters.length);
+    expect(city.chapters.some((c) => c.id === city.peopleChapter)).toBe(true);
+  });
+}
+
+test('Berlin keeps its addresses', () => {
+  expect(berlin.path).toBe('');
+  expect(berlin.peopleChapter).toBe('0615');
 });
