@@ -1,0 +1,24 @@
+.stage-tape-ball { background: #f3d79a; }
+/* Room between the lines, so a word can jump without touching its neighbors. */
+.stage-tape-ball .words p { max-width: 15ch; font-size: clamp(2.25rem, min(10.5vw, 13svh), 8.5rem); line-height: 1.5; }
+/* Dark words on a pale street need little help. More would hide the game. */
+.stage.stage-tape-ball[data-tone='day'] .words { background: linear-gradient(to top, rgb(var(--shade-day) / 0.7), rgb(var(--shade-day) / 0.5) 60%, transparent); }
+.stage.stage-tape-ball .words h2 { color: #4f1f03; }
+/* A phone held sideways: stay below the clock. */
+@media (max-height: 500px) { .stage-tape-ball .words p { font-size: 10.5svh; } }
+.sentence { position: relative; display: block; }
+/* In front of the ball, so it never hides a letter. */
+.word { position: relative; z-index: 1; display: inline-block; line-height: 1; }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ball {
+  position: absolute;
+  left: -0.2em;
+  top: -0.2em;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: linear-gradient(115deg, transparent 42%, #b9c4b2 42% 50%, transparent 50%), radial-gradient(circle at 35% 30%, #fff, #dfe9d6 55%, #a9b8a0);
+  box-shadow: 0 0 0 2px rgb(20 35 31 / 0.55);
+}
+html:not(.story-on) .ball { display: none; }
+@media (prefers-reduced-motion: reduce) { .ball { display: none; } }

@@ -1,0 +1,24 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const sentence = chapter.lines.join(' ');
+---
+
+<ChapterShell chapter={chapter} scene="tape-ball" order={order}>
+  <div class="plate"><Media media={chapter.media[0]!} /></div>
+  <p slot="lines" data-line>
+    <span class="spoken">{sentence}</span>
+    <span class="sentence" data-sentence aria-hidden="true">
+      {sentence.split(' ').map((word) => <Fragment><span class="word" data-word>{word}</span>{' '}</Fragment>)}
+      <span class="ball" data-ball></span>
+    </span>
+  </p>
+</ChapterShell>

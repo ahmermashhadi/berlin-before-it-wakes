@@ -19,7 +19,7 @@ const { chapter, scene, order, linesFrom } = Astro.props;
     <div class="words">
       <slot name="above" />
       <h2 id={`title-${chapter.id}`} tabindex="-1">{chapter.title}</h2>
-      <div class="lines">{chapter.lines.map((line) => <p data-line>{line}</p>)}</div>
+      <div class="lines"><slot name="lines">{chapter.lines.map((line) => <p data-line>{line}</p>)}</slot></div>
     </div>
   </div>
 </section>

@@ -6,9 +6,11 @@ import Empty from '../../chapters/empty/Chapter.astro';
 import Market from '../../chapters/market/Chapter.astro';
 import Plain from '../../chapters/plain/Chapter.astro';
 import Sunrise from '../../chapters/sunrise/Chapter.astro';
+import TapeBall from '../../chapters/tape-ball/Chapter.astro';
 import TheBride from '../../chapters/the-bride/Chapter.astro';
 import TheCall from '../../chapters/the-call/Chapter.astro';
 import TheEarly from '../../chapters/the-early/Chapter.astro';
+import WhiteHeat from '../../chapters/white-heat/Chapter.astro';
 import { karachi } from '../../content/karachi/index.ts';
 
 const at = (order: number) => ({ chapter: karachi.chapters[order]!, order });
@@ -21,8 +23,8 @@ const at = (order: number) => ({ chapter: karachi.chapters[order]!, order });
   <Chai {...at(3)} />
   <Sunrise {...at(4)} />
   <TheBride {...at(5)} />
-  <Plain {...at(6)} />
-  <Plain {...at(7)} />
+  <WhiteHeat {...at(6)} />
+  <TapeBall {...at(7)} />
   <Sunrise {...at(8)} to="night" />
   <Plain {...at(9)} />
   <TheEarly {...at(10)} city={karachi} />
