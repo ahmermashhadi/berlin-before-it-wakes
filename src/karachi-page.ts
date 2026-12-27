@@ -1,5 +1,6 @@
 import { burnsRoad } from './chapters/burns-road/motion.ts';
 import { chai } from './chapters/chai/motion.ts';
+import { beginAgain } from './chapters/empty/again.ts';
 import { emptyStreet } from './chapters/empty/motion.ts';
 import { market } from './chapters/market/motion.ts';
 import { sunrise } from './chapters/sunrise/motion.ts';
@@ -24,4 +25,5 @@ startPage(karachi, (story) => {
   story.register('2100', burnsRoad);
   story.register('0100', theEarly(story, karachi));
   story.register('again', emptyStreet);
+  beginAgain(story, karachi);
 });

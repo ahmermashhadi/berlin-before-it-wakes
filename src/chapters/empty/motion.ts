@@ -10,6 +10,7 @@ const REACH = 160;
 export function emptyStreet(stage: HTMLElement): ChapterMotion {
   const street = stage.querySelector<HTMLElement>('[data-street]')!;
   const opening = stage.querySelector<HTMLElement>('[data-opening]');
+  const now = stage.querySelector<HTMLElement>('[data-now]');
   const fromBlack = street.dataset.street === 'black';
   const windows = [...stage.querySelectorAll<HTMLElement>('[data-window]')];
   const move = parallax(stage);
@@ -45,6 +46,8 @@ export function emptyStreet(stage: HTMLElement): ChapterMotion {
     update(progress) {
       if (!opening) return; // The street has returned: it stands as it did at the very start.
       opening.style.opacity = String(1 - clamp((progress - 0.08) / 0.16));
+      // Once it cannot be seen, it cannot be clicked or reached by keyboard either.
+      if (now) now.style.visibility = progress < 0.24 ? '' : 'hidden';
       if (fromBlack) street.style.opacity = String(clamp((progress - 0.06) / 0.22));
       move(progress);
       if (withCursor) return;

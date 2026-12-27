@@ -14,17 +14,7 @@
 /* The color inside the glass, already close to the horizon that follows. */
 .gold { opacity: 0; background: linear-gradient(#9a6a34, #e2a13f 62%, #a8712f); }
 .hold {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  min-height: 2.75rem;
   margin-bottom: 1.5rem;
-  padding: 0.6rem 1.4rem;
-  border: 2px solid var(--lamp);
-  background: rgb(var(--shade) / 0.8);
-  font-size: 1.375rem;
-  line-height: 1;
-  pointer-events: auto;
   touch-action: none;
   -webkit-touch-callout: none;
 }

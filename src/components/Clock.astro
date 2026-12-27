@@ -1,11 +1,13 @@
 ---
-import type { Chapter } from '../content/types.ts';
+import { homeOf, otherCities } from '../content/cities.ts';
+import type { City } from '../content/types.ts';
 import { formatMinute } from '../lib/clock.ts';
 
 interface Props {
-  chapters: Chapter[];
+  city: City;
 }
-const { chapters } = Astro.props;
+const { city } = Astro.props;
+const { chapters } = city;
 const start = formatMinute(chapters[0]!.startMinute);
 ---
 
@@ -16,7 +18,7 @@ const start = formatMinute(chapters[0]!.startMinute);
 
 <dialog class="menu" aria-label="Chapters" data-menu data-lenis-prevent>
   <button class="menu-close press" type="button" data-menu-close>Close</button>
-  <ol>
+  <ol style={`--entries:${chapters.length}`}>
     {
       chapters.map((chapter) => (
         <li>
@@ -28,6 +30,9 @@ const start = formatMinute(chapters[0]!.startMinute);
       ))
     }
   </ol>
+  <nav aria-label="Other cities">
+    {otherCities(city).map((other) => <a class="city press" href={homeOf(other)}>{other.title}</a>)}
+  </nav>
 </dialog>
 
 <style>
@@ -56,19 +61,19 @@ const start = formatMinute(chapters[0]!.startMinute);
     background: var(--menu);
     color: var(--light);
   }
-  .menu[open] { display: grid; align-content: center; }
+  .menu[open] { display: grid; align-content: safe center; }
   .menu[data-by='pointer'] { transition: opacity 200ms var(--ease-out); }
   @starting-style {
     .menu[data-by='pointer'][open] { opacity: 0; }
   }
   .menu-close { position: absolute; z-index: 1; top: calc(var(--pad) * 0.5 + env(safe-area-inset-top, 0px)); right: calc(var(--pad) - 0.75rem); padding: 0.75rem; font-size: 1.5rem; }
   ol { list-style: none; margin: 0; padding: 0; }
-  a {
+  ol a {
     display: grid;
     grid-template-columns: 5.5ch minmax(0, 1fr);
     gap: 0.35em;
     padding: 0.12em 0;
-    font-size: clamp(1.5rem, min(7vw, 9svh), 5.5rem);
+    font-size: clamp(1.5rem, min(7vw, calc(63svh / var(--entries))), 5.5rem);
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.02em;
@@ -76,8 +81,9 @@ const start = formatMinute(chapters[0]!.startMinute);
     overflow-wrap: anywhere;
   }
   .menu-time { color: var(--lamp); font-variant-numeric: tabular-nums; }
-  a span:last-child { transition: transform 200ms var(--ease-out); }
+  .city { margin-top: 1.5rem; padding: 0.5rem 0; font-size: 1.375rem; }
+  ol a span:last-child { transition: transform 200ms var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    a:hover span:last-child { transform: translateX(0.18em); }
+    ol a:hover span:last-child { transform: translateX(0.18em); }
   }
 </style>

@@ -16,8 +16,12 @@ interface Props {
   from?: 'black' | 'street';
   /** Windows that are always lit, by their place in the list. */
   lit?: number[];
+  /** Room for the time in the city, filled in by startNow. */
+  now?: boolean;
+  /** Offers the way back to the first chapter with this id. */
+  againTo?: string;
 }
-const { chapter, order, windows, title, hint, from = 'black', lit = [] } = Astro.props;
+const { chapter, order, windows, title, hint, from = 'black', lit = [], now = false, againTo } = Astro.props;
 const depths = [0.1, 0.3, 0.6, 1];
 ---
 
@@ -41,7 +45,13 @@ const depths = [0.1, 0.3, 0.6, 1];
       <div class:list={['opening', `opening-${from}`]} data-opening>
         <h1>{title}</h1>
         <p>{hint}</p>
+        {now && (
+          <p class="now" data-now hidden>
+            <span data-now-text></span> <button class="press" type="button">Start here.</button>
+          </p>
+        )}
       </div>
     )
   }
+  {againTo && <a class="outlined press" href={`#${againTo}`} data-again slot="below">Begin again</a>}
 </ChapterShell>

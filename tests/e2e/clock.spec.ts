@@ -80,7 +80,7 @@ test.describe('the chapter menu', () => {
   test('opens by click, lists every chapter and jumps', async ({ page }) => {
     await openStory(page);
     await page.getByRole('button', { name: 'Chapters' }).click();
-    const links = page.getByRole('dialog').getByRole('link');
+    const links = page.getByRole('dialog').locator('ol').getByRole('link');
     await expect(links).toHaveCount(7);
     await links.filter({ hasText: 'Bread' }).click();
     await expect(clock(page)).toHaveText('05:30');

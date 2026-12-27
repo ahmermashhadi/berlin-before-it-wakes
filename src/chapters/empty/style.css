@@ -10,8 +10,17 @@
 .opening { position: absolute; inset: 0; display: grid; place-content: center start; gap: 1.25rem; padding: var(--pad); }
 .opening h1 { font-size: clamp(3.75rem, 13vw, 13rem); max-width: 8ch; line-height: 0.86; letter-spacing: -0.03em; }
 .opening p { font-size: 1.375rem; }
+/* The title lets clicks through to the street, this line does not. */
+.now { pointer-events: auto; justify-self: start; }
+.now button { min-height: 2.75rem; text-decoration: underline; text-decoration-color: var(--lamp); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 /* Dark enough for the title, and gone with it. */
 .opening-street { z-index: 1; pointer-events: none; background: linear-gradient(100deg, rgb(var(--shade) / 0.88), rgb(var(--shade) / 0.62) 45%, transparent 85%); }
 html:not(.story-on) .opening { position: relative; min-height: 100svh; background: rgb(0 0 0 / 0.55); }
 /* Larger than the screen, so moving layers never show an edge. */
 .street .plate { width: max(116vw, 206.2svh); height: max(116svh, 65.25vw); margin-left: calc(max(116vw, 206.2svh) / -2); margin-top: calc(max(116svh, 65.25vw) / -2); }
+.stage-empty .words .outlined { margin-top: 1.75rem; }
+/* A phone held sideways: the title and both lines fit below the clock. */
+@media (max-height: 500px) {
+  .opening-street { gap: 0.5rem; align-content: end; padding-block: 0 1rem; }
+  .opening-street h1 { font-size: min(13vw, 18svh); }
+}
