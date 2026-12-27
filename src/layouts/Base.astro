@@ -4,18 +4,20 @@ import '@fontsource/barlow-condensed/600.css';
 import './global.css';
 
 interface Props {
+  /** Sets the colors. */
+  city?: 'berlin' | 'karachi';
   title: string;
   description: string;
 }
-const { title, description } = Astro.props;
+const { city = 'berlin', title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-city={city}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#070c1a" />
+    <meta name="theme-color" content={city === 'karachi' ? '#06181b' : '#070c1a'} />
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>

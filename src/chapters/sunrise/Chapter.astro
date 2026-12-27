@@ -5,15 +5,17 @@ import type { Chapter } from '../../content/types.ts';
 import './style.css';
 
 interface Props {
+  /** Its first picture is what the light turns from, its second what it turns to. */
   chapter: Chapter;
   order: number;
+  to?: 'day' | 'night';
 }
-const { chapter, order } = Astro.props;
+const { chapter, order, to = 'day' } = Astro.props;
 ---
 
-<ChapterShell chapter={chapter} scene="sunrise" order={order}>
+<ChapterShell chapter={chapter} scene={to === 'day' ? 'sunrise' : 'sunset'} order={order}>
   <div class="plate"><Media media={chapter.media[0]!} /></div>
-  <div class="plate day" data-day><Media media={chapter.media[1]!} /></div>
+  <div class="plate after" data-after data-day={to === 'day' ? '' : undefined} data-night={to === 'night' ? '' : undefined}><Media media={chapter.media[1]!} /></div>
   <div class="wash wash-night" data-wash="night"></div>
   <div class="wash wash-day" data-wash="day"></div>
 </ChapterShell>

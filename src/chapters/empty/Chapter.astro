@@ -9,30 +9,39 @@ interface Props {
   chapter: Chapter;
   order: number;
   windows: WindowBox[];
-  title: string;
-  hint: string;
+  /** Left out where the street returns without its title. */
+  title?: string;
+  hint?: string;
+  /** What the title stands on before the reader scrolls. */
+  from?: 'black' | 'street';
+  /** Windows that are always lit, by their place in the list. */
+  lit?: number[];
 }
-const { chapter, order, windows, title, hint } = Astro.props;
+const { chapter, order, windows, title, hint, from = 'black', lit = [] } = Astro.props;
 const depths = [0.1, 0.3, 0.6, 1];
 ---
 
-<ChapterShell chapter={chapter} scene="empty" order={order} linesFrom={0.3}>
-  <div class="street" data-street>
+<ChapterShell chapter={chapter} scene="empty" order={order} linesFrom={title ? 0.3 : undefined}>
+  <div class="street" data-street={from}>
     {
       chapter.media.map((media, i) => (
         <div class="plate" data-depth={depths[i]}>
           <Media media={media} eager />
           {i === 2 &&
-            windows.map(([left, top, width, height]) => (
-              <span class="window" data-window style={`left:${left}%;top:${top}%;width:${width}%;height:${height}%`} />
+            windows.map(([left, top, width, height], n) => (
+              <span class="window" data-window data-lit={lit.includes(n) ? 'true' : undefined} data-always={lit.includes(n) ? '' : undefined} style={`left:${left}%;top:${top}%;width:${width}%;height:${height}%`} />
             ))}
         </div>
       ))
     }
   </div>
   <Glow />
-  <div class="opening" data-opening>
-    <h1>{title}</h1>
-    <p>{hint}</p>
-  </div>
+  {
+    title && (
+      <div class:list={['opening', `opening-${from}`]} data-opening>
+        <h1>{title}</h1>
+        <p>{hint}</p>
+      </div>
+    )
+  }
 </ChapterShell>

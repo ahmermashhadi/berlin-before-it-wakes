@@ -1,9 +1,9 @@
-.stage-the-early { background: linear-gradient(#0f1d3a, #1f3357); }
+.stage-the-early { background: var(--people); }
 .cards { list-style: none; margin: 0; padding: clamp(5.5rem, 13svh, 9rem) var(--pad) 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 2rem); align-items: start; }
 .cards li:nth-child(even) { margin-top: 7svh; }
 .card { display: block; text-decoration: none; }
 .card { overflow-wrap: anywhere; }
-.card-picture { display: block; background: #1b2c56; height: 42svh; overflow: hidden; }
+.card-picture { display: block; background: var(--card, #1b2c56); height: 42svh; overflow: hidden; }
 .card-name { display: block; margin-top: 0.7rem; font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
 .card-role { display: block; line-height: 1.25; color: #c3cee0; }
 .card-picture img { transition: transform 500ms var(--ease-out); }

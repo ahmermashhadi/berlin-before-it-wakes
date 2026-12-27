@@ -3,7 +3,7 @@
 .story-on .train::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(to top, rgb(242 185 29 / 0.92) 45%, transparent); }
 .story-on .stage-first-train .words { background: none; color: #1c1406; }
 .stage-first-train .words h2 { color: inherit; }
-html:not(.story-on) .stage-first-train .words { background: linear-gradient(to top, rgb(5 9 20 / 0.85), rgb(5 9 20 / 0.75) 70%, transparent); }
+html:not(.story-on) .stage-first-train .words { background: linear-gradient(to top, rgb(var(--shade) / 0.85), rgb(var(--shade) / 0.75) 70%, transparent); }
 
 /* The next chapter shows through once the train has passed. */
 .story-on .stage-first-train { background: none; pointer-events: none; }

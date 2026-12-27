@@ -14,6 +14,6 @@ startPage(berlin, (story) => {
   story.register('0445', market);
   story.register('0530', bread(story));
   story.register('0615', theEarly(story, berlin));
-  story.register('0650', sunrise);
+  story.register('0650', sunrise({ to: 'day' }));
   story.register('0700', awake);
 });

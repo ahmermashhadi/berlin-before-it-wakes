@@ -5,10 +5,14 @@ import { availableParallelism } from 'node:os';
 import { dirname } from 'node:path';
 import sharp from 'sharp';
 import { berlin } from '../src/content/berlin/index.ts';
+import { karachi } from '../src/content/karachi/index.ts';
 import './placeholders/berlin.ts';
+import './placeholders/karachi.ts';
 import { jobs, random } from './placeholders/draw.ts';
 
-const chapters = [berlin].flatMap((city) => city.chapters.map((chapter, n) => ({ sound: chapter.sound, n })));
+const chapters = [berlin, karachi]
+  .flatMap((city) => city.chapters.map((chapter, n) => ({ sound: chapter.sound, n })))
+  .filter(({ sound }, i, all) => all.findIndex((other) => other.sound === sound) === i); // Two chapters may share one.
 
 // Without an argument, only missing files are drawn, so real footage is never replaced.
 // `npm run placeholders market` redraws every file whose path contains "market".
@@ -30,7 +34,7 @@ await Promise.all(
   }),
 );
 // Quiet noise standing in for street ambience: 10 seconds, one channel, 8 kHz.
-await mkdir('public/media/sound', { recursive: true });
+for (const { sound } of chapters) await mkdir(dirname(`public${sound}`), { recursive: true });
 await Promise.all(
   chapters.map(({ sound, n }) => {
     const rate = 8000;

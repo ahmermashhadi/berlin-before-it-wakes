@@ -1,9 +1,15 @@
-.day { opacity: 0; }
+.after { opacity: 0; }
 .wash { position: absolute; inset: 40% 0 0; }
-.wash-night { background: linear-gradient(to top, rgb(5 9 20 / 0.82), rgb(5 9 20 / 0.45) 45%, transparent); }
-.wash-day { opacity: 0; background: linear-gradient(to top, rgb(233 238 243 / 0.92), rgb(233 238 243 / 0.6) 50%, transparent); }
-.story-on .stage-sunrise .words { background: none; }
-.story-on .stage-sunrise .words h2 { color: #c8711f; }
+.wash-night { background: linear-gradient(to top, rgb(var(--shade) / 0.82), rgb(var(--shade) / 0.45) 45%, transparent); }
+.stage-sunrise .wash-day, .stage-sunset .wash-night { opacity: 0; }
+.wash-day { background: linear-gradient(to top, rgb(var(--shade-day) / 0.92), rgb(var(--shade-day) / 0.6) 50%, transparent); }
+.story-on :is(.stage-sunrise, .stage-sunset) .words { background: none; }
+.story-on :is(.stage-sunrise, .stage-sunset) .words h2 { color: #c8711f; }
 /* The second line arrives when the light has turned. */
-.story-on .stage-sunrise .words p:last-child { color: var(--dark); }
+.story-on .stage-sunrise .words p:last-child, .story-on .stage-sunset .words p:first-child { color: var(--dark); }
 html:not(.story-on) .wash { display: none; }
+/* Karachi's gold is too close to one orange for both, so its chapter name changes with the light. */
+.story-on[data-city='karachi'] .stage[data-light='night'] .words h2 { color: var(--lamp); }
+.story-on[data-city='karachi'] .stage[data-light='day'] .words h2 { color: #7f3608; }
+[data-city='karachi'] .wash-day { background: linear-gradient(to top, rgb(var(--shade-day) / 0.94), rgb(var(--shade-day) / 0.74) 55%, transparent); }
+[data-city='karachi'] .wash-night { background: linear-gradient(to top, rgb(var(--shade) / 0.88), rgb(var(--shade) / 0.62) 55%, transparent); }

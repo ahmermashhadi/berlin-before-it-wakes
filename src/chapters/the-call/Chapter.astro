@@ -1,0 +1,22 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** Its first picture is the dark city. The others hold the lit roofs, from near the minaret to far. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [roofs, ...rings] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="the-call" order={order}>
+  <div class="plate">
+    <Media media={roofs!} />
+    <div class="wave" data-wave aria-hidden="true"></div>
+    {rings.map((ring) => <div class="ring" data-ring><Media media={ring} /></div>)}
+  </div>
+</ChapterShell>

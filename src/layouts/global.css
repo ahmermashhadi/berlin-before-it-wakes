@@ -5,9 +5,33 @@
   --morning: #dfe6ec;
   --light: #eef1f6;
   --dark: #101a30;
+  --menu: rgb(7 12 26 / 0.96);
+  --people: linear-gradient(#0f1d3a, #1f3357);
+  --footer: var(--morning);
+  --footer-ink: var(--dark);
+  /* Behind words and clock, as red, green and blue. */
+  --shade: 5 9 20;
+  --shade-day: 233 238 243;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --pad: clamp(1.25rem, 4vw, 3.5rem);
   color-scheme: dark;
+}
+
+/* Deep teal nights and dusty gold days. The story ends at night, and so does its footer. */
+[data-city='karachi'] {
+  --night: #06181b;
+  --blue: #0f3a40;
+  --card: #0f3a40;
+  --lamp: #f5ab45;
+  --morning: #f2e4c6;
+  --light: #f6f0e2;
+  --dark: #17282a;
+  --menu: rgb(5 20 23 / 0.97);
+  --people: linear-gradient(#0a262b, #1a4a4c);
+  --footer: var(--night);
+  --footer-ink: var(--light);
+  --shade: 3 15 17;
+  --shade-day: 247 236 212;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

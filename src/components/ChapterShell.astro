@@ -14,7 +14,7 @@ const { chapter, scene, order, linesFrom } = Astro.props;
 ---
 
 <section id={chapter.id} data-chapter={chapter.id} style={`--screens:${chapter.screens}`} aria-labelledby={`title-${chapter.id}`}>
-  <div class={`stage stage-${scene}`} data-lines-from={linesFrom} style={`z-index:${100 - order}`}>
+  <div class={`stage stage-${scene}`} data-tone={chapter.tone} data-lines-from={linesFrom} style={`z-index:${100 - order}`}>
     <slot />
     <div class="words">
       <h2 id={`title-${chapter.id}`} tabindex="-1">{chapter.title}</h2>
@@ -52,12 +52,19 @@ const { chapter, scene, order, linesFrom } = Astro.props;
     position: absolute;
     inset: auto 0 0;
     padding: 30svh var(--pad) calc(var(--pad) + env(safe-area-inset-bottom, 0px));
-    background: linear-gradient(to top, rgb(5 9 20 / 0.82), rgb(5 9 20 / 0.45) 45%, transparent);
+    background: linear-gradient(to top, rgb(var(--shade) / 0.82), rgb(var(--shade) / 0.45) 45%, transparent);
     pointer-events: none;
   }
   html:not(.story-on) .stage { display: flex; flex-direction: column; justify-content: flex-end; }
   html:not(.story-on) .words { position: relative; }
+  .stage:is([data-tone='day'], [data-tone='noon']) .words { background: linear-gradient(to top, rgb(var(--shade-day) / 0.94), rgb(var(--shade-day) / 0.84) 55%, transparent); }
+  .stage:is([data-tone='day'], [data-tone='noon']) .words p { color: var(--dark); }
+  .stage[data-tone='noon'] { --shade-day: 252 249 242; }
+  .stage[data-tone='bulbs'] { --shade: 10 5 2; background: #0a0502; }
+  /* Karachi's pictures are busier behind the chapter names. */
+  [data-city='karachi'] .stage:not([data-tone]) .words, [data-city='karachi'] .stage[data-tone='bulbs'] .words { background: linear-gradient(to top, rgb(var(--shade) / 0.9), rgb(var(--shade) / 0.74) 55%, transparent); }
   .words h2 { font-size: 1.375rem; letter-spacing: 0; color: var(--lamp); margin-bottom: 0.6rem; }
+  .stage:is([data-tone='day'], [data-tone='noon']) .words h2 { color: #7f3608; }
   .words p {
     max-width: 17ch;
     font-size: clamp(2.75rem, 7.4vw, 7rem);

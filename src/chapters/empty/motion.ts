@@ -9,7 +9,8 @@ const REACH = 160;
 
 export function emptyStreet(stage: HTMLElement): ChapterMotion {
   const street = stage.querySelector<HTMLElement>('[data-street]')!;
-  const opening = stage.querySelector<HTMLElement>('[data-opening]')!;
+  const opening = stage.querySelector<HTMLElement>('[data-opening]');
+  const fromBlack = street.dataset.street === 'black';
   const windows = [...stage.querySelectorAll<HTMLElement>('[data-window]')];
   const move = parallax(stage);
   const withCursor = hasFinePointer() && !prefersReducedMotion();
@@ -33,16 +34,18 @@ export function emptyStreet(stage: HTMLElement): ChapterMotion {
         const box = pane.getBoundingClientRect();
         return Math.hypot(box.x + box.width / 2 - event.clientX, box.y + box.height / 2 - event.clientY) < REACH;
       });
-      windows.forEach((pane, i) => (pane.dataset.lit = String(near[i])));
+      windows.forEach((pane, i) => (pane.dataset.lit = String(near[i] || 'always' in pane.dataset)));
     };
     addEventListener('pointermove', follow, { passive: true });
     stopCursor = () => removeEventListener('pointermove', follow);
   }
 
+  move(0);
   return {
     update(progress) {
+      if (!opening) return; // The street has returned: it stands as it did at the very start.
       opening.style.opacity = String(1 - clamp((progress - 0.08) / 0.16));
-      street.style.opacity = String(clamp((progress - 0.06) / 0.22));
+      if (fromBlack) street.style.opacity = String(clamp((progress - 0.06) / 0.22));
       move(progress);
       if (withCursor) return;
       const lit = Math.floor(clamp((progress - 0.35) / 0.6) * 12);

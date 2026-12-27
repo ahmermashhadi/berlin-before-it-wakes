@@ -1,4 +1,5 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+import sharp from 'sharp';
 
 /** Opens the story and waits until the scroll runtime is running. */
 export async function openStory(page: Page, url = '/') {
@@ -16,3 +17,39 @@ export async function scrollToPosition(page: Page, position: number) {
 }
 
 export const clock = (page: Page) => page.locator('[data-clock] [data-ink="light"]');
+
+export const openKarachi = (page: Page, hash = '') => openStory(page, `/karachi${hash}`);
+
+const luminance = (color: number[]) => {
+  const [r, g, b] = color.map((value) => (value / 255 <= 0.03928 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+};
+
+/**
+ * How well a text stands out, from 1 to 21, measured on the drawn page: its color against the
+ * least favorable tenth of the picture behind it.
+ */
+export async function contrastOf(page: Page, text: Locator): Promise<number> {
+  const color = await text.evaluate((element) => getComputedStyle(element).color.match(/[\d.]+/g)!.slice(0, 3).map(Number));
+  const box = (await text.boundingBox())!;
+  const view = page.viewportSize()!;
+  const x = Math.max(0, box.x);
+  const y = Math.max(0, box.y);
+  const clip = { x, y, width: Math.min(view.width, box.x + box.width) - x, height: Math.min(view.height, box.y + box.height) - y };
+  const cover = await page.addStyleTag({ content: '.words *, [data-opening] *, [data-ink] { color: transparent !important; }' });
+  const { data, info } = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  await cover.evaluate((element) => (element as HTMLElement).remove());
+  const own = luminance(color);
+  const all: number[] = [];
+  for (let i = 0; i < data.length; i += info.channels * 7) {
+    const behind = luminance([data[i]!, data[i + 1]!, data[i + 2]!]);
+    all.push((Math.max(own, behind) + 0.05) / (Math.min(own, behind) + 0.05));
+  }
+  return all.sort((a, b) => a - b)[Math.floor(all.length / 10)]!;
+}
+
+/** The clock's digits in the ink that shows now. */
+export async function inkOf(page: Page): Promise<Locator> {
+  const dark = page.locator('[data-clock] [data-ink="dark"]');
+  return Number(await dark.evaluate((element) => getComputedStyle(element).opacity)) > 0.5 ? dark : clock(page);
+}

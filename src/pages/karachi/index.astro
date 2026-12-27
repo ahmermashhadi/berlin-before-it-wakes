@@ -1,0 +1,31 @@
+---
+// First, because it brings the global styles, which the scenes override.
+import StoryPage from '../../components/StoryPage.astro';
+import Empty from '../../chapters/empty/Chapter.astro';
+import Plain from '../../chapters/plain/Chapter.astro';
+import Sunrise from '../../chapters/sunrise/Chapter.astro';
+import TheCall from '../../chapters/the-call/Chapter.astro';
+import TheEarly from '../../chapters/the-early/Chapter.astro';
+import { karachi } from '../../content/karachi/index.ts';
+
+const at = (order: number) => ({ chapter: karachi.chapters[order]!, order });
+---
+
+<StoryPage city={karachi}>
+  <Empty {...at(0)} windows={karachi.windows} title={karachi.title} hint={karachi.hint} from="street" />
+  <TheCall {...at(1)} />
+  <Plain {...at(2)} />
+  <Plain {...at(3)} />
+  <Sunrise {...at(4)} />
+  <Plain {...at(5)} />
+  <Plain {...at(6)} />
+  <Plain {...at(7)} />
+  <Sunrise {...at(8)} to="night" />
+  <Plain {...at(9)} />
+  <TheEarly {...at(10)} city={karachi} />
+  <Empty {...at(11)} windows={karachi.windows} from="street" lit={[3, 19, 26, 34]} />
+</StoryPage>
+
+<script>
+  import '../../karachi-page.ts';
+</script>

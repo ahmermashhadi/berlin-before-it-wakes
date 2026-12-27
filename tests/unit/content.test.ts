@@ -1,9 +1,10 @@
 import { existsSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { berlin } from '../../src/content/berlin/index.ts';
+import { karachi } from '../../src/content/karachi/index.ts';
 
 const { chapters, people } = berlin;
-const cities = [berlin];
+const cities = [berlin, karachi];
 
 test('chapters follow the approved times and lengths', () => {
   expect(chapters.map((c) => [c.slug, c.startMinute, c.screens])).toEqual([
@@ -32,8 +33,26 @@ test('four people, each with 3 to 5 pieces of media', () => {
   }
 });
 
+test('Karachi follows the approved times and lengths', () => {
+  expect(karachi.chapters.map((c) => [c.id, c.startMinute, c.screens])).toEqual([
+    ['0445', 285, 2.5],
+    ['0508', 308, 2.5],
+    ['0525', 325, 3],
+    ['0542', 342, 2.5],
+    ['0612', 372, 2.5],
+    ['0800', 480, 3],
+    ['1100', 660, 2],
+    ['1630', 990, 2],
+    ['1820', 1100, 2.5],
+    ['2100', 1260, 3],
+    ['0100', 1500, 3],
+    ['again', 1725, 1],
+  ]);
+  expect(karachi.people.map((p) => p.slug)).toEqual(['fisher', 'chai-maker', 'bus-driver', 'grill-cook']);
+});
+
 test('every referenced media file exists', () => {
-  const media = [...chapters.flatMap((c) => c.media), ...people.flatMap((p) => [p.portrait, ...p.media])];
+  const media = cities.flatMap((city) => [...city.chapters.flatMap((c) => c.media), ...city.people.flatMap((p) => [p.portrait, ...p.media])]);
   const missing = media.map((m) => m.src).filter((src) => !existsSync(`public${src}`));
   expect(missing).toEqual([]);
 });

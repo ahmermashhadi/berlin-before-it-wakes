@@ -1,0 +1,16 @@
+---
+// One picture and the words. Stands in for a scene that is not built yet.
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+
+interface Props {
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+---
+
+<ChapterShell chapter={chapter} scene="plain" order={order}>
+  <div class="plate"><Media media={chapter.media[0]!} /></div>
+</ChapterShell>
