@@ -170,7 +170,7 @@ for (const { name, start, over } of [
       }
       const ink = await inkOf(page);
       if (Number(await ink.evaluate((element) => getComputedStyle(element).opacity)) < 0.95) turning++;
-      else if ((await contrastOf(page, ink)) < 4.5) weak.push(`clock at ${at.toFixed(1)}`);
+      else if ((await contrastOf(page, ink)) < 4.5) weak.push(`clock at ${at.toFixed(1)}: ${(await contrastOf(page, ink)).toFixed(2)}`);
       for (const line of shown) if ((await contrastOf(page, line)) < 4.5) weak.push(`words at ${at.toFixed(1)}`);
     }
     expect(weak).toEqual([]);

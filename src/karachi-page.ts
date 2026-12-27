@@ -1,3 +1,4 @@
+import { burnsRoad } from './chapters/burns-road/motion.ts';
 import { chai } from './chapters/chai/motion.ts';
 import { emptyStreet } from './chapters/empty/motion.ts';
 import { market } from './chapters/market/motion.ts';
@@ -20,6 +21,7 @@ startPage(karachi, (story) => {
   story.register('1100', whiteHeat({ from: 660, to: 990 }));
   story.register('1630', tapeBall);
   story.register('1820', sunrise({ to: 'night' }));
+  story.register('2100', burnsRoad);
   story.register('0100', theEarly(story, karachi));
   story.register('again', emptyStreet);
 });

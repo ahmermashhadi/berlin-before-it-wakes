@@ -27,9 +27,11 @@ const luminance = (color: number[]) => {
 
 /**
  * How well a text stands out, from 1 to 21, measured on the drawn page: its color against the
- * least favorable tenth of the picture behind it.
+ * least favorable tenth of the picture behind it. 0 when something covers the text.
  */
 export async function contrastOf(page: Page, text: Locator): Promise<number> {
+  // On a busy computer the pictures of a chapter may still be on their way.
+  await page.evaluate(() => Promise.all([...document.querySelectorAll<HTMLImageElement>('.stage[data-visible="true"] img')].map((image) => image.decode().catch(() => {}))));
   const color = await text.evaluate((element) => getComputedStyle(element).color.match(/[\d.]+/g)!.slice(0, 3).map(Number));
   // The letters themselves, not the box around them, which is often as wide as the page.
   const box = await text.evaluate((element) => {
@@ -42,9 +44,13 @@ export async function contrastOf(page: Page, text: Locator): Promise<number> {
   const x = Math.max(0, box.x);
   const y = Math.max(0, box.y);
   const clip = { x, y, width: Math.min(view.width, box.x + box.width) - x, height: Math.min(view.height, box.y + box.height) - y };
+  const withText = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer();
   const cover = await page.addStyleTag({ content: '.words *, [data-opening] *, [data-ink] { color: transparent !important; }' });
   const { data, info } = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   await cover.evaluate((element) => (element as HTMLElement).remove());
+  let changed = 0;
+  for (let i = 0; i < data.length; i++) if (Math.abs(data[i]! - withText[i]!) > 24) changed++;
+  if (changed < data.length / 50) return 0;
   const own = luminance(color);
   const all: number[] = [];
   for (let i = 0; i < data.length; i += info.channels * 7) {

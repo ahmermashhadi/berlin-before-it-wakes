@@ -1,0 +1,19 @@
+/* Its own layer, so the open dish covers the others but never the words. */
+.dishes {
+  position: absolute;
+  z-index: 0;
+  inset: calc(5.5rem + env(safe-area-inset-top, 0px)) 6vw 28svh;
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 2.5vw;
+}
+.dish { overflow: hidden; }
+.dish img, .dish video { width: 100%; height: 100%; object-fit: cover; }
+.dish-opens { z-index: 1; }
+/* Beside the words where there is room for both. */
+@media (min-width: 700px) {
+  .dishes { inset: 16svh 5vw 9svh 40vw; gap: 1.6vw; }
+  [data-city] .stage.stage-burns-road[data-tone='bulbs'] .words {
+    background: radial-gradient(56% 100% at 0 100%, rgb(var(--shade) / 0.92), rgb(var(--shade) / 0.8) 60%, transparent);
+  }
+}

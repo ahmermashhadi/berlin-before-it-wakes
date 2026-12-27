@@ -1,0 +1,19 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** Nine pictures, row by row. The fifth is the one that opens. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+---
+
+<ChapterShell chapter={chapter} scene="burns-road" order={order}>
+  <div class="dishes" data-dishes>
+    {chapter.media.map((media, i) => <div class:list={['dish', { 'dish-opens': i === 4 }]} data-dish><Media media={media} /></div>)}
+  </div>
+</ChapterShell>

@@ -148,7 +148,17 @@ export const chapters: Chapter[] = [
     startMinute: 1260,
     screens: 3,
     lines: ['Dinner is a street.'],
-    media: [image('burns-road/05', 'Meat and green chilies in a black pan')],
+    media: [
+      image('burns-road/01', 'Skewers over red coals'),
+      image('burns-road/02', 'Flat bread stacked in a cloth'),
+      image('burns-road/03', 'A bowl of slow-cooked beef with ginger on top'),
+      image('burns-road/04', 'A bun kebab cut in half'),
+      image('burns-road/05', 'Meat and green chilies in a black pan'),
+      image('burns-road/06', 'Clay cups of rabri with pistachio'),
+      image('burns-road/07', 'The grill cook in the smoke'),
+      image('burns-road/08', 'Strings of bulbs over the crowd'),
+      image('burns-road/09', 'Glasses of sugar cane juice'),
+    ],
     tone: 'bulbs',
   },
   {

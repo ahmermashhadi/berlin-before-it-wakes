@@ -1,10 +1,10 @@
 ---
 // First, because it brings the global styles, which the scenes override.
 import StoryPage from '../../components/StoryPage.astro';
+import BurnsRoad from '../../chapters/burns-road/Chapter.astro';
 import Chai from '../../chapters/chai/Chapter.astro';
 import Empty from '../../chapters/empty/Chapter.astro';
 import Market from '../../chapters/market/Chapter.astro';
-import Plain from '../../chapters/plain/Chapter.astro';
 import Sunrise from '../../chapters/sunrise/Chapter.astro';
 import TapeBall from '../../chapters/tape-ball/Chapter.astro';
 import TheBride from '../../chapters/the-bride/Chapter.astro';
@@ -26,7 +26,7 @@ const at = (order: number) => ({ chapter: karachi.chapters[order]!, order });
   <WhiteHeat {...at(6)} />
   <TapeBall {...at(7)} />
   <Sunrise {...at(8)} to="night" />
-  <Plain {...at(9)} />
+  <BurnsRoad {...at(9)} />
   <TheEarly {...at(10)} city={karachi} />
   <Empty {...at(11)} windows={karachi.windows} from="street" lit={[3, 19, 26, 34]} />
 </StoryPage>
