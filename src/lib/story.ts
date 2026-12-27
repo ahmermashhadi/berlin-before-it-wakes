@@ -1,0 +1,171 @@
+import gsap from 'gsap';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
+import { chapters, type ChapterId } from '../content/chapters.ts';
+import { chapterAt, clamp, positionAt } from './clock.ts';
+import { prefersReducedMotion } from './env.ts';
+import { lines } from './lines.ts';
+
+export type ChapterMotion = { enter?(): void; leave?(): void; update(progress: number): void; destroy(): void };
+export type Story = {
+  register(id: ChapterId, mount: (stage: HTMLElement) => ChapterMotion, options?: { handover: 'fade' | 'none' }): void;
+  jumpTo(minute: number, how: 'fade' | 'instant'): void;
+  onChapter(callback: (id: ChapterId) => void): () => void;
+  /** Runs once, as soon as the reader is one chapter away. */
+  onNear(id: ChapterId, callback: () => void): void;
+  /** Runs whenever the position changes, in screen heights. */
+  onPosition(callback: (position: number) => void): void;
+  pause(): void;
+  resume(): void;
+};
+
+/** Length of the cross-fade into the next chapter, in screen heights. */
+const HANDOVER = 0.2;
+
+type Act = {
+  id: ChapterId;
+  stage: HTMLElement;
+  start: number;
+  screens: number;
+  fades: boolean;
+  visible: boolean;
+  local: number;
+  showLines: (progress: number) => void;
+  motion?: ChapterMotion;
+};
+
+export function createStory(): Story {
+  const ruler = document.querySelector<HTMLElement>('.stage-ruler')!;
+  const cover = document.querySelector<HTMLElement>('[data-cover]')!;
+  let start = 0;
+  const acts: Act[] = chapters.map((chapter) => {
+    const stage = document.querySelector<HTMLElement>(`[data-chapter="${chapter.id}"] .stage`)!;
+    const act: Act = { id: chapter.id, stage, start, screens: chapter.screens, fades: true, visible: false, local: NaN, showLines: lines(stage) };
+    start += chapter.screens;
+    return act;
+  });
+
+  const lenis = prefersReducedMotion() ? null : new Lenis({ autoRaf: false, lerp: 0.12 });
+  const chapterListeners = new Set<(id: ChapterId) => void>();
+  const positionListeners = new Set<(position: number) => void>();
+  const nearListeners = new Map<ChapterId, (() => void)[]>();
+
+  let screen = ruler.getBoundingClientRect().height;
+  let position = scrollY / screen;
+  let active = -1;
+  let paused = false;
+
+  function setVisible(act: Act, visible: boolean) {
+    if (act.visible === visible) return;
+    act.visible = visible;
+    act.stage.dataset.visible = String(visible);
+    if (visible) act.motion?.enter?.();
+    else act.motion?.leave?.();
+  }
+
+  function render() {
+    const { chapter, progress } = chapterAt(position, chapters);
+    const index = chapters.indexOf(chapter);
+    const current = acts[index]!;
+    const left = (1 - progress) * current.screens;
+    const handover = index === acts.length - 1 ? 0 : current.fades ? clamp(1 - left / HANDOVER) : Number(progress > 0.4);
+
+    acts.forEach((act, i) => {
+      setVisible(act, i === index || (i === index + 1 && handover > 0));
+      const local = clamp((position - act.start) / act.screens);
+      if (local === act.local) return;
+      act.local = local;
+      act.showLines(local);
+      act.motion?.update(local);
+    });
+    current.stage.style.opacity = String(current.fades ? 1 - handover : 1);
+    if (index + 1 < acts.length) acts[index + 1]!.stage.style.opacity = '1';
+
+    if (index !== active) {
+      active = index;
+      acts.forEach((act, i) => (act.stage.dataset.near = String(Math.abs(i - index) <= 1)));
+      for (let i = 0; i <= Math.min(index + 1, acts.length - 1); i++) {
+        const waiting = nearListeners.get(acts[i]!.id);
+        nearListeners.delete(acts[i]!.id);
+        waiting?.forEach((callback) => callback());
+      }
+      chapterListeners.forEach((callback) => callback(current.id));
+    }
+    positionListeners.forEach((callback) => callback(position));
+  }
+
+  function moveTo(target: number) {
+    position = target;
+    const y = target * screen;
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+    else scrollTo({ top: y, behavior: 'instant' });
+    render();
+  }
+
+  gsap.ticker.lagSmoothing(0);
+  gsap.ticker.add((time) => {
+    lenis?.raf(time * 1000);
+    if (paused) return;
+    const now = scrollY / screen;
+    if (now === position) return;
+    position = now;
+    render();
+  });
+
+  addEventListener('resize', () => {
+    const height = ruler.getBoundingClientRect().height;
+    if (height === screen) return;
+    screen = height;
+    lenis?.resize();
+    moveTo(position);
+  });
+
+  render();
+  document.documentElement.dataset.ready = 'true';
+
+  return {
+    register(id, mount, options) {
+      const act = acts.find((candidate) => candidate.id === id)!;
+      act.fades = options?.handover !== 'none';
+      act.motion = mount(act.stage);
+      if (act.visible) act.motion.enter?.();
+      act.motion.update(act.local);
+      render();
+    },
+    jumpTo(minute, how) {
+      const target = positionAt(minute, chapters);
+      gsap.killTweensOf(cover);
+      if (how === 'instant') {
+        gsap.set(cover, { opacity: 0 });
+        moveTo(target);
+        return;
+      }
+      gsap
+        .timeline()
+        .to(cover, { opacity: 1, duration: 0.2, ease: 'power2.out' })
+        .add(() => moveTo(target))
+        .to(cover, { opacity: 0, duration: 0.3, ease: 'power2.out' });
+    },
+    onChapter(callback) {
+      chapterListeners.add(callback);
+      callback(acts[active]!.id);
+      return () => chapterListeners.delete(callback);
+    },
+    onNear(id, callback) {
+      if (acts.findIndex((act) => act.id === id) <= active + 1) callback();
+      else nearListeners.set(id, [...(nearListeners.get(id) ?? []), callback]);
+    },
+    onPosition(callback) {
+      positionListeners.add(callback);
+      callback(position);
+    },
+    pause() {
+      paused = true;
+      lenis?.stop();
+    },
+    resume() {
+      paused = false;
+      lenis?.start();
+    },
+  };
+}

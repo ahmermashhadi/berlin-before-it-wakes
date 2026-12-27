@@ -1,0 +1,81 @@
+---
+import { chapters } from '../content/chapters.ts';
+import { formatMinute } from '../lib/clock.ts';
+---
+
+<button class="clock press" type="button" aria-label="Chapters" aria-haspopup="dialog" data-clock>
+  <span class="ink" data-ink="light" aria-hidden="true">04:00</span>
+  <span class="ink ink-dark" data-ink="dark" aria-hidden="true">04:00</span>
+</button>
+
+<dialog class="menu" aria-label="Chapters" data-menu>
+  <button class="menu-close press" type="button" data-menu-close>Close</button>
+  <ol>
+    {
+      chapters.map((chapter) => (
+        <li>
+          <a href={`#${chapter.id}`} data-minute={chapter.startMinute}>
+            <span class="menu-time">{formatMinute(chapter.startMinute)}</span>
+            <span>{chapter.title}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</dialog>
+
+<style>
+  .clock {
+    position: fixed;
+    z-index: 20;
+    top: calc(var(--pad) * 0.5 + env(safe-area-inset-top, 0px));
+    right: calc(var(--pad) - 0.75rem);
+    display: none;
+    padding: 0.5rem 0.75rem;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  :global(.story-on) .clock { display: grid; }
+  .ink { grid-area: 1 / 1; }
+  .ink-dark { color: var(--dark); opacity: 0; }
+
+  .menu {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: var(--pad);
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgb(7 12 26 / 0.96);
+    color: var(--light);
+  }
+  .menu[open] { display: grid; align-content: center; }
+  .menu[data-by='pointer'] { transition: opacity 200ms var(--ease-out); }
+  @starting-style {
+    .menu[data-by='pointer'][open] { opacity: 0; }
+  }
+  .menu-close { position: absolute; top: calc(var(--pad) * 0.5 + env(safe-area-inset-top, 0px)); right: calc(var(--pad) - 0.75rem); padding: 0.75rem; font-size: 1.5rem; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  a {
+    display: grid;
+    grid-template-columns: 5.5ch 1fr;
+    gap: 0.35em;
+    padding: 0.12em 0;
+    font-size: clamp(2rem, min(7vw, 9svh), 5.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .menu-time { color: var(--lamp); font-variant-numeric: tabular-nums; }
+  a span:last-child { transition: transform 200ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    a:hover span:last-child { transform: translateX(0.18em); }
+  }
+</style>

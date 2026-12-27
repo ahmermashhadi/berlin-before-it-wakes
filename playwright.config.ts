@@ -5,8 +5,9 @@ const port = 4399;
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
-  workers: 4,
+  workers: 6,
   timeout: 20_000,
+  expect: { timeout: 3_000 },
   reporter: 'line',
   use: { baseURL: `http://127.0.0.1:${port}`, viewport: { width: 1280, height: 800 } },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], channel: 'chrome', viewport: { width: 1280, height: 800 } } }],

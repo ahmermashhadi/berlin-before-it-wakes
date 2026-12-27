@@ -1,0 +1,39 @@
+import { chapters } from '../content/chapters.ts';
+import { chapterAt, formatMinute, minuteAt } from './clock.ts';
+import { prefersReducedMotion } from './env.ts';
+import type { Story } from './story.ts';
+
+export function startClock(story: Story) {
+  const button = document.querySelector<HTMLButtonElement>('[data-clock]')!;
+  const digits = [...button.querySelectorAll<HTMLElement>('[data-ink]')];
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]')!;
+  const steps = prefersReducedMotion();
+  let shown = '';
+
+  story.onPosition((position) => {
+    const text = formatMinute(steps ? chapterAt(position, chapters).chapter.startMinute : minuteAt(position, chapters));
+    if (text === shown) return;
+    shown = text;
+    digits.forEach((copy) => (copy.textContent = text));
+  });
+
+  // A click made with the keyboard has no pointer behind it, so event.detail is 0.
+  const byKeyboard = (event: MouseEvent) => event.detail === 0;
+
+  button.addEventListener('click', (event) => {
+    menu.dataset.by = byKeyboard(event) ? 'keyboard' : 'pointer';
+    story.pause();
+    menu.showModal();
+  });
+  menu.addEventListener('close', () => story.resume());
+  menu.querySelector('[data-menu-close]')!.addEventListener('click', () => menu.close());
+  menu.querySelectorAll<HTMLAnchorElement>('a[data-minute]').forEach((link) =>
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      menu.close();
+      history.replaceState(history.state, '', link.hash);
+      story.jumpTo(Number(link.dataset.minute), byKeyboard(event) || steps ? 'instant' : 'fade');
+    }),
+  );
+}

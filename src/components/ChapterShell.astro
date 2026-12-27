@@ -1,14 +1,16 @@
 ---
-import type { Chapter } from '../content/chapters.ts';
+import { chapters, type Chapter } from '../content/chapters.ts';
 
 interface Props {
   chapter: Chapter;
+  /** How far into the chapter its words appear, from 0 to 1. */
+  linesFrom?: number;
 }
-const { chapter } = Astro.props;
+const { chapter, linesFrom } = Astro.props;
 ---
 
 <section id={chapter.id} data-chapter={chapter.id} style={`--screens:${chapter.screens}`} aria-labelledby={`title-${chapter.id}`}>
-  <div class={`stage stage-${chapter.slug}`}>
+  <div class={`stage stage-${chapter.slug}`} data-lines-from={linesFrom} style={`z-index:${10 - chapters.indexOf(chapter)}`}>
     <slot />
     <div class="words">
       <h2 id={`title-${chapter.id}`}>{chapter.title}</h2>
@@ -24,6 +26,13 @@ const { chapter } = Astro.props;
     overflow: hidden;
     background: var(--night);
   }
+  .story-on [data-chapter] { height: calc(var(--screens) * 100svh); }
+  .story-on #story { padding-bottom: 100svh; }
+  .story-on .stage { position: fixed; inset: 0 0 auto; height: 100svh; min-height: 0; visibility: hidden; }
+  .story-on .stage[data-near='false'], .story-on .stage:not([data-near]) { display: none; }
+  .story-on .stage[data-visible='true'] { visibility: visible; }
+  .story-on .lines { display: grid; align-items: end; }
+  .story-on .lines p { grid-area: 1 / 1; margin: 0; }
   .plate {
     position: absolute;
     left: 50%;

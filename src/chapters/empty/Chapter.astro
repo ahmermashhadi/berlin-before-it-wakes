@@ -9,7 +9,7 @@ const chapter = chapters[0]!;
 const depths = [0.1, 0.3, 0.6, 1];
 ---
 
-<ChapterShell chapter={chapter}>
+<ChapterShell chapter={chapter} linesFrom={0.3}>
   <div class="street" data-street>
     {
       chapter.media.map((media, i) => (

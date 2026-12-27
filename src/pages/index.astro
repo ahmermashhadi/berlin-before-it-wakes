@@ -7,10 +7,20 @@ import Bread from '../chapters/bread/Chapter.astro';
 import TheEarly from '../chapters/the-early/Chapter.astro';
 import Sunrise from '../chapters/sunrise/Chapter.astro';
 import Awake from '../chapters/awake/Chapter.astro';
+import Clock from '../components/Clock.astro';
 import { credits } from '../content/chapters.ts';
 ---
 
 <Base title="Berlin before it wakes" description="A scroll story of Berlin from 04:00 to 07:00, and the people who wake it.">
+  <script is:inline slot="head">
+    // Set before the first paint. If the story never starts, fall back to the plain page.
+    document.documentElement.classList.add('story-on');
+    setTimeout(() => {
+      if (!document.documentElement.dataset.ready) document.documentElement.classList.remove('story-on');
+    }, 6000);
+  </script>
+  <Clock />
+  <div class="stage-ruler" aria-hidden="true"></div>
   <main id="story">
     <Empty />
     <FirstTrain />
@@ -25,9 +35,16 @@ import { credits } from '../content/chapters.ts';
     <p>{credits.text}</p>
     <a class="press" href="/about">{credits.link}</a>
   </footer>
+  <div class="cover" data-cover aria-hidden="true"></div>
 </Base>
 
+<script>
+  import '../story-page.ts';
+</script>
+
 <style>
-  .credits { position: relative; min-height: 100svh; display: grid; align-content: end; justify-items: start; gap: 1rem; padding: var(--pad); background: var(--morning); color: var(--dark); font-size: 1.375rem; }
+  .cover { position: fixed; inset: 0; z-index: 30; background: #000; opacity: 0; pointer-events: none; }
+  .stage-ruler { position: fixed; top: 0; width: 0; height: 100svh; visibility: hidden; }
+  .credits { position: relative; z-index: 11; min-height: 100svh; display: grid; align-content: end; justify-items: start; gap: 1rem; padding: var(--pad); background: var(--morning); color: var(--dark); font-size: 1.375rem; }
   .credits-heading { font-size: clamp(3.25rem, 10vw, 10rem); font-weight: 600; line-height: 0.88; letter-spacing: -0.03em; max-width: 9ch; }
 </style>
