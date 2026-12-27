@@ -31,7 +31,13 @@ const luminance = (color: number[]) => {
  */
 export async function contrastOf(page: Page, text: Locator): Promise<number> {
   const color = await text.evaluate((element) => getComputedStyle(element).color.match(/[\d.]+/g)!.slice(0, 3).map(Number));
-  const box = (await text.boundingBox())!;
+  // The letters themselves, not the box around them, which is often as wide as the page.
+  const box = await text.evaluate((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const { x, y, width, height } = range.getBoundingClientRect();
+    return { x, y, width, height };
+  });
   const view = page.viewportSize()!;
   const x = Math.max(0, box.x);
   const y = Math.max(0, box.y);

@@ -1,4 +1,4 @@
-.stage-market { background: #0b1422; }
+.stage-market { background: var(--market, #0b1422); }
 .stall { position: absolute; inset: 0; }
 .crate { position: absolute; }
 .lift { width: 100%; height: 100%; overflow: hidden; }

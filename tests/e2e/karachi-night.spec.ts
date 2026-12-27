@@ -78,6 +78,63 @@ test.describe('the call', () => {
   });
 });
 
+test('harbour pictures drift at different speeds', async ({ page }) => {
+  await openKarachi(page);
+  const offsets = () => page.locator('[data-chapter="0525"] [data-item]').evaluateAll((items) => items.map((item) => new DOMMatrix(getComputedStyle(item).transform).f));
+  await scrollToPosition(page, 5.5);
+  const before = await offsets();
+  await scrollToPosition(page, 7.5);
+  const moved = (await offsets()).map((y, i) => Math.round(before[i]! - y));
+  expect(moved).toHaveLength(9);
+  expect(new Set(moved).size).toBeGreaterThan(5);
+  expect(Math.min(...moved)).toBeGreaterThan(200);
+});
+
+test.describe('chai', () => {
+  const stream = (page: Page) => page.locator('[data-stream]').evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).d);
+
+  test('scrolling pours, and scrolling back lifts the tea again', async ({ page }) => {
+    await openKarachi(page);
+    await scrollToPosition(page, 8);
+    expect(await stream(page)).toBe(0);
+    await scrollToPosition(page, 8.7);
+    expect(await stream(page)).toBeGreaterThan(0.2);
+    expect(await stream(page)).toBeLessThan(0.8);
+    await scrollToPosition(page, 9.3);
+    expect(await stream(page)).toBe(1);
+    await scrollToPosition(page, 8);
+    expect(await stream(page)).toBe(0);
+  });
+
+  for (const { width, height } of [{ width: 1280, height: 800 }, { width: 390, height: 844 }, { width: 1920, height: 700 }]) {
+    test(`at ${width}x${height} the cup fills the screen with gold before the sunrise`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await openKarachi(page);
+      await scrollToPosition(page, 10.25);
+      const cup = (await page.locator('[data-tea]').boundingBox())!;
+      expect(cup.x).toBeLessThan(0);
+      expect(cup.x + cup.width).toBeGreaterThan(width);
+      await scrollToPosition(page, 10.45);
+      expect(await opacity(page, '[data-gold]')).toBe(1);
+    });
+  }
+
+  test.describe('with reduced motion', () => {
+    test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+    test('the finished pour fades in, without a button or a zoom', async ({ page }) => {
+      await openKarachi(page);
+      await scrollToPosition(page, 8.1);
+      expect(await opacity(page, '[data-pour]')).toBe(0);
+      await scrollToPosition(page, 10.3);
+      expect(await opacity(page, '[data-pour]')).toBe(1);
+      expect(await stream(page)).toBe(1);
+      await expect(page.getByRole('button', { name: 'Hold to pour' })).toHaveCount(0);
+      expect(await page.locator('[data-zoom]').evaluate((element) => getComputedStyle(element).transform)).toBe('none');
+    });
+  });
+});
+
 test.describe('again', () => {
   test('shows the first street with four windows lit', async ({ page }) => {
     await openKarachi(page, '#again');

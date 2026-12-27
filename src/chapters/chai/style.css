@@ -1,0 +1,42 @@
+/* Without motion everything stands as it does when the glass is full. */
+.stage-chai { background: #1a1008; }
+.zoom { transform-origin: 50% 63.7%; }
+.pour, .gold { position: absolute; inset: 0; }
+.pan, .glass, .stream, .tea, .steam { position: absolute; }
+.pan { left: 45.83%; top: 2.96%; width: 54.17%; height: 35.56%; }
+.glass { left: 43.33%; top: 55.2%; width: 13.34%; height: 19.7%; }
+.stream { left: 49.72%; top: 22.3%; width: 0.56%; height: 51.4%; transform-origin: top; border-radius: 99px; background: linear-gradient(90deg, #a8652b, #e2a763 40%, #b87233); }
+.tea { left: 43.96%; top: 56.3%; width: 12.08%; height: 17.8%; overflow: hidden; clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
+.tea [data-level] { position: absolute; inset: 14% 0 0; background: linear-gradient(#e6ad66, #c98541 9%, #b06c2f); }
+.steam { left: 45%; top: 36%; width: 10%; height: 20%; opacity: 0.5; background: radial-gradient(closest-side, rgb(255 240 215 / 0.4), transparent); }
+.steam:nth-of-type(6) { left: 47.5%; }
+.steam:nth-of-type(7) { left: 43%; }
+/* The color inside the glass, already close to the horizon that follows. */
+.gold { opacity: 0; background: linear-gradient(#9a6a34, #e2a13f 62%, #a8712f); }
+.hold {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 1.5rem;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--lamp);
+  background: rgb(var(--shade) / 0.8);
+  font-size: 1.375rem;
+  line-height: 1;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.hold[data-held] { transform: scale(0.97); background: var(--lamp); color: var(--dark); }
+.hold[inert] { visibility: hidden; }
+html:not(.story-on) .hold { display: none; }
+@media (prefers-reduced-motion: reduce) { .hold { display: none; } }
+/* Brown instead of teal, and away from the glass where there is room beside it. */
+.stage-chai { --shade: 14 7 2; }
+@media (min-width: 900px) {
+  [data-city] .stage-chai:not([data-tone]) .words {
+    padding-top: 34svh;
+    background: radial-gradient(78% 100% at 0 100%, rgb(var(--shade) / 0.94), rgb(var(--shade) / 0.86) 50%, rgb(var(--shade) / 0.6) 72%, transparent);
+  }
+}

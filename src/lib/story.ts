@@ -16,6 +16,8 @@ export type Story = {
   onNear(id: string, callback: () => void): void;
   /** Runs whenever the position changes, in screen heights. */
   onPosition(callback: (position: number) => void): void;
+  /** Moves forward by itself, in screen heights a second, and never past `until`. A speed of 0 stops it. */
+  glide(speed: number, until: number): void;
   pause(): void;
   resume(): void;
 };
@@ -58,6 +60,7 @@ export function createStory(chapters: Chapter[]): Story {
   let active = -1;
   let paused = false;
   let saving = 0;
+  let gliding: { speed: number; until: number } | null = null;
 
   // The position is kept in the history entry, in screen heights. The browser would restore
   // pixels, which mean another minute once the screen has changed size.
@@ -133,15 +136,24 @@ export function createStory(chapters: Chapter[]): Story {
   }
 
   gsap.ticker.lagSmoothing(0);
-  gsap.ticker.add((time) => {
+  gsap.ticker.add((time, elapsed) => {
     lenis?.raf(time * 1000);
     if (paused) return;
+    if (gliding) {
+      moveTo(Math.min(gliding.until, position + (gliding.speed * Math.min(elapsed, 100)) / 1000));
+      if (position >= gliding.until) gliding = null;
+      saving ||= window.setTimeout(save, 400);
+      return;
+    }
     const now = scrollY / screen;
     if (now === position) return;
     position = now;
     render();
     saving ||= window.setTimeout(save, 400); // Browsers limit how often the history may change.
   });
+
+  // The reader's own scrolling always wins.
+  addEventListener('wheel', () => (gliding = null), { passive: true });
 
   addEventListener('resize', () => {
     const height = ruler.getBoundingClientRect().height;
@@ -173,6 +185,7 @@ export function createStory(chapters: Chapter[]): Story {
       render();
     },
     jumpTo(minute, how) {
+      gliding = null;
       const target = positionAt(minute, chapters);
       gsap.killTweensOf(cover);
       if (how === 'instant') {
@@ -199,7 +212,11 @@ export function createStory(chapters: Chapter[]): Story {
       positionListeners.add(callback);
       callback(position);
     },
+    glide(speed, until) {
+      gliding = speed > 0 && position < until ? { speed, until } : null;
+    },
     pause() {
+      gliding = null;
       if (!paused) save();
       paused = true;
       lenis?.stop();

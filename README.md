@@ -1,6 +1,6 @@
 # Berlin before it wakes
 
-**Goal:** a cinematic scroll story of Berlin from 04:00 to 07:00.
+**Goal:** cinematic scroll stories of cities: Berlin from 04:00 to 07:00 at `/`, and one full day in Karachi at `/karachi`.
 **Status:** active
 **Started:** 2026-12-27
 
@@ -22,7 +22,7 @@ Every picture and sound is a drawn or generated stand-in. To swap one, save your
 
 | Chapter | Files | Notes |
 |---|---|---|
-| Empty | `empty/sky`, `far`, `houses`, `street` | Four layers, 2400x1350. All but `sky` need a transparent background. Window positions are in `src/content/windows.ts` |
+| Empty | `empty/sky`, `far`, `houses`, `street` | Four layers, 2400x1350. All but `sky` need a transparent background. Window positions are in `src/content/berlin/windows.ts` |
 | First train | `first-train/viaduct`, `train` | `train` is one long side view, 4800x1000, filling its frame from top to bottom |
 | Market | `market/01` to `09` | Any proportions; pictures are cropped to fit |
 | Bread | `bread/facade`, `bread/desktop/000` to `119`, `bread/phone/000` to `059` | One locked-off shot, exported as frames: 1600x900 and 800x1000. Both sets can be cropped from the same take |
@@ -46,6 +46,7 @@ Not checked yet: Safari, Firefox and a real phone.
 
 ## Next
 
+- Karachi: the night half (04:45 to sunrise, plus the people) is built on branch `build/karachi`. The later chapters are single pictures. Look at it together, then go on with Task 7 of [its plan](docs/plan-karachi.md)
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
 

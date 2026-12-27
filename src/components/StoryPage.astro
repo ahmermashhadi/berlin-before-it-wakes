@@ -39,8 +39,8 @@ const { city } = Astro.props;
 
 <style>
   /* Keeps the clock readable over any picture. */
-  .shade { position: fixed; z-index: 15; inset: 0 0 auto; height: 11rem; pointer-events: none; background: linear-gradient(rgb(var(--shade) / 0.78), rgb(var(--shade) / 0.5) 40%, transparent); }
-  .shade-day { opacity: 0; background: linear-gradient(rgb(var(--shade-day) / 0.92), rgb(var(--shade-day) / 0.6) 40%, transparent); }
+  .shade { position: fixed; z-index: 15; inset: 0 0 auto; height: 11rem; pointer-events: none; background: linear-gradient(rgb(var(--shade) / 0.78), rgb(var(--shade) / var(--shade-middle, 0.5)) 40%, transparent); }
+  .shade-day { opacity: 0; background: linear-gradient(rgb(var(--shade-day) / 0.92), rgb(var(--shade-day) / var(--shade-middle, 0.6)) 40%, transparent); }
   :global(html:not(.story-on)) .shade { display: none; }
   /* Wraps instead of overlapping when text is enlarged. The clock comes first then. */
   .bar {

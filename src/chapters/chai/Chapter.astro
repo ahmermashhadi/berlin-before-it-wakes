@@ -1,0 +1,29 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The stall, the pan that pours and the empty glass, in this order. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [stall, pan, glass] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="chai" order={order}>
+  <div class="plate zoom" data-zoom>
+    <Media media={stall!} />
+    <div class="pour" data-pour>
+      <div class="pan"><Media media={pan!} /></div>
+      <div class="stream" data-stream></div>
+      <div class="tea" data-tea><div data-level></div></div>
+      <div class="glass"><Media media={glass!} /></div>
+      {[0, 1, 2].map(() => <div class="steam" data-steam></div>)}
+    </div>
+  </div>
+  <div class="gold" data-gold aria-hidden="true"></div>
+  <button class="hold press" type="button" data-hold slot="above">Hold to pour</button>
+</ChapterShell>

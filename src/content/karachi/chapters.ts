@@ -63,7 +63,11 @@ export const chapters: Chapter[] = [
     startMinute: 342,
     screens: 2.5,
     lines: ['Higher. It cools on the way down.'],
-    media: [image('chai/stall', 'A tea stall with a kettle over the flame')],
+    media: [
+      image('chai/stall', 'A tea stall with a kettle over the flame'),
+      image('chai/pan', 'The chai maker pours tea from high up'),
+      image('chai/glass', ''),
+    ],
   },
   {
     id: '0612',
