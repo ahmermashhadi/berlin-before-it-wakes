@@ -2,9 +2,12 @@ import type { City, Turn } from '../content/types.ts';
 import { clamp, minuteAt } from './clock.ts';
 import type { Story } from './story.ts';
 
+/** The light a story opens in: the one its first turn ends. */
+export const beginsBy = (turns: Turn[]): 'day' | 'night' => (turns[0]?.into === 'night' ? 'day' : 'night');
+
 /** 0 at night, 1 by day, and between the two only while the light turns. */
 export function dayAt(minute: number, turns: Turn[]): number {
-  let day = 0;
+  let day = Number(beginsBy(turns) === 'day');
   for (const { from, to, into } of turns) {
     if (minute < from) break;
     const turned = clamp((minute - from) / (to - from));

@@ -139,7 +139,7 @@ test('Berlin and Karachi begin at night', () => {
 
 **Files:** Create `src/chapters/the-lines/{Chapter.astro,motion.ts,style.css}`. Modify the page, script, drawings and `istanbul-evening.spec.ts` as in Task 3.
 
-**Interfaces:** Produces `theLines(stage: HTMLElement): ChapterMotion`. One tall column `[data-depths]` of three screens (railing, lower deck, under water) moves up; nine `[data-line]` stay in place over it; `[data-fish]` turns once.
+**Interfaces:** Produces `theLines(stage: HTMLElement): ChapterMotion`. One tall column `[data-depths]` of three screens (railing, lower deck, under water) moves up; nine `[data-cord]` stay in place over it; `[data-fish]` turns once.
 
 - [ ] **Step 1: Write the failing tests**
   - at progress 0.05, 0.5 and 0.95 the middle of the screen shows the first, second and third part of the column, at 1280x800, 390x844 and 3440x1000, and the column covers the screen's edges at every step of 0.1

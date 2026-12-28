@@ -12,4 +12,6 @@
   }
   .ink { grid-area: 1 / 1; }
   .ink-dark { color: var(--dark); opacity: 0; }
+  :global([data-begins='day']) .ink { opacity: 0; }
+  :global([data-begins='day']) .ink-dark { opacity: 1; }
 </style>

@@ -6,14 +6,16 @@ import './global.css';
 interface Props {
   /** Sets the colors. */
   city?: 'berlin' | 'karachi';
+  /** The light its story opens in. Decides the ink of the clock until the script runs. */
+  begins?: 'day' | 'night';
   title: string;
   description: string;
 }
-const { city = 'berlin', title, description } = Astro.props;
+const { city = 'berlin', begins, title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-city={city}>
+<html lang="en" data-city={city} data-begins={begins}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

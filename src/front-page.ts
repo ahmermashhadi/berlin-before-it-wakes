@@ -3,6 +3,7 @@ import { bandsFor } from './lib/bands.ts';
 import { formatMinute } from './lib/clock.ts';
 import { dayIn } from './lib/daylight.ts';
 import { prefersReducedMotion } from './lib/env.ts';
+import { beginsBy } from './lib/light.ts';
 import { everyMinute, minuteNow } from './lib/now.ts';
 
 const OPENING = 1000;
@@ -47,7 +48,7 @@ function leave(band: Band) {
   location.assign(band.element.href);
 }
 
-/** The band grows to the whole screen, its light turns to night, and its clock runs on to where the story begins. */
+/** The band grows to the whole screen, its light turns to that of the story's beginning, and its clock runs on to where the story begins. */
 function open(band: Band) {
   opening = true;
   const from = band.time.getBoundingClientRect();
@@ -62,7 +63,7 @@ function open(band: Band) {
     if (i === chosen) place(element, { at: 0, size: 1 });
     else if (i > chosen) element.style.setProperty('--at', '1');
   });
-  band.day.style.opacity = '0';
+  band.day.style.opacity = beginsBy(band.city.turns) === 'day' ? '1' : '0';
 
   corner.textContent = formatMinute(now);
   corner.hidden = false;
@@ -87,7 +88,10 @@ function open(band: Band) {
 function fade(band: Band) {
   opening = true;
   const copy = band.element.cloneNode(true) as HTMLElement;
-  copy.querySelectorAll('[data-day], .label').forEach((element) => element.remove());
+  copy.querySelector('.label')!.remove();
+  const day = copy.querySelector<HTMLElement>('[data-day]')!;
+  if (beginsBy(band.city.turns) === 'day') day.style.opacity = '1';
+  else day.remove();
   copy.dataset.copy = '';
   copy.inert = true;
   place(copy, { at: 0, size: 1 });

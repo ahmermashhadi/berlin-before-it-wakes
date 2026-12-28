@@ -8,7 +8,7 @@ export default defineConfig({
       rolldownOptions: {
         output: {
           // One file for what all pages share. Split up, a story would wait for one more round of downloads.
-          codeSplitting: { groups: [{ name: 'shared', test: /src\/lib\/(clock|env|now|video)\.ts$/ }] },
+          codeSplitting: { groups: [{ name: 'shared', test: /src\/lib\/(clock|env|light|now|video)\.ts$/ }] },
         },
       },
     },
