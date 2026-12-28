@@ -130,7 +130,7 @@ Not checked yet: Safari, Firefox and a real phone.
 - Let someone who reads Japanese check the signs in Tokyo, and someone who lives in each city read the words
 - Have the two new cities reviewed independently, as the others were
 - Before filming the lamplighter in Prague, ask the city for the dates: in 2026 the rounds moved from Advent to January
-- Look at [Paris](docs/design-paris.md) at `/paris`. It is built on the branch `build/paris-mexico-city`, but no page leads there yet and search engines are told to leave it out. Then build [Mexico City](docs/design-mexico-city.md) and the front page for seven, tasks 7 to 13 of the [plan](docs/plan-paris-mexico-city.md). After them Reykjavík
+- [Paris](docs/design-paris.md) is built and independently reviewed, at `/paris`. No page leads there yet and search engines are told to leave it out. Decide whether phones should show more than the middle window of each floor before its real pictures are made. Next, build [Mexico City](docs/design-mexico-city.md) and the front page for seven, tasks 7 to 13 of the [plan](docs/plan-paris-mexico-city.md). After them Reykjavík
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
 
