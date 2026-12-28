@@ -1,0 +1,31 @@
+.stage-the-crossing { background: #0c2731; }
+.stage-the-crossing .late, .stage-the-crossing .ground-night { opacity: 0; }
+/* The pictures have their horizon at 46 % of their height, and the shores stand on it. */
+.dusk { position: absolute; inset: 0; opacity: 0; background: linear-gradient(#26344f, #7d4f66 28%, #d9805a calc(50% - max(100svh, 56.25vw) * 0.04), #8a5262 calc(50% - max(100svh, 56.25vw) * 0.04), #2c3148 85%); }
+.shore { --wide: max(100vw, 125svh); position: absolute; left: calc(50vw - var(--wide) / 2); bottom: calc(50% + max(100svh, 56.25vw) * 0.04); width: var(--wide); aspect-ratio: 1600 / 440; transform-origin: 50% 100%; }
+.shore .late, .rail .late { position: absolute; inset: 0; }
+.rail { position: absolute; left: 50%; bottom: -2svh; width: max(104vw, 150svh); margin-left: calc(max(104vw, 150svh) / -2); aspect-ratio: 16 / 9; }
+.dim { filter: brightness(0.3) saturate(0.8); }
+.gull { position: absolute; fill: #f6f3ea; overflow: visible; }
+.gull-near { left: 62%; top: 24%; width: clamp(4.5rem, 8vw, 8rem); }
+.gull-middle { left: 26%; top: 30%; width: clamp(2.5rem, 4vw, 4rem); }
+.gull-far { left: 78%; top: 17%; width: clamp(1.5rem, 2.4vw, 2.5rem); }
+.ground { position: absolute; inset: 35% 0 0; }
+.ground-day { background: linear-gradient(to top, rgb(var(--shade-day) / 0.95), rgb(var(--shade-day) / 0.88) 64%, transparent); }
+.ground-night { background: linear-gradient(to top, rgb(var(--shade) / 0.9), rgb(var(--shade) / 0.64) 55%, transparent); }
+.story-on .stage-the-crossing .words { background: none; }
+.story-on .stage-the-crossing[data-light='day'] .words h2 { color: #7f3608; }
+.story-on .stage-the-crossing[data-light='day'] .words p { color: var(--dark); }
+/* On a phone held sideways the words stay below the skyline. */
+@media (max-height: 500px) {
+  .story-on .stage-the-crossing .words p { font-size: min(2.25rem, 10.5svh); max-width: 24ch; }
+}
+html:not(.story-on) :is(.ground, .dusk, .gulls, .stage-the-crossing [data-ahead]) { display: none; }
+html:not(.story-on) .stage-the-crossing .words { background: linear-gradient(to top, rgb(var(--shade) / 0.92), rgb(var(--shade) / 0.84) 55%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .wings { animation: beat 1.5s ease-in-out infinite alternate; }
+  .gull-middle .wings { animation-duration: 1.2s; animation-delay: -0.4s; }
+  .gull-far .wings { animation-duration: 1s; animation-delay: -0.8s; }
+  .stage:not([data-visible='true']) .wings { animation-play-state: paused; }
+  @keyframes beat { to { transform: scaleY(0.35); } }
+}

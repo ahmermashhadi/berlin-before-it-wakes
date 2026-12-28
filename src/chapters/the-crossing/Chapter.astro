@@ -1,0 +1,42 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** Evening, night, the shore behind, the shore ahead, the same with its lights on, the railing. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [evening, night, behind, ahead, lit, rail] = chapter.media;
+const gulls = ['near', 'middle', 'far'];
+---
+
+<ChapterShell chapter={chapter} scene="the-crossing" order={order}>
+  <div class="plate"><Media media={evening!} /></div>
+  <div class="plate late" data-after><Media media={night!} /></div>
+  <div class="dusk" data-dusk></div>
+  <div class="shore" data-behind><Media media={behind!} /></div>
+  <div class="shore" data-ahead>
+    <Media media={ahead!} />
+    <div class="late" data-ahead-lit><Media media={lit!} /></div>
+  </div>
+  <div class="gulls" aria-hidden="true">
+    {
+      gulls.map((name) => (
+        <svg class={`gull gull-${name}`} data-gull={name} viewBox="-60 -30 120 60">
+          <g class="wings"><path d="M0 2 Q-22 -26 -56 -12 Q-28 -10 0 10 Q28 -10 56 -12 Q22 -26 0 2z" /></g>
+          <path d="M-7 4 Q0 -4 8 4 L4 22 Q0 26 -4 22z" />
+        </svg>
+      ))
+    }
+  </div>
+  <div class="rail" data-rail>
+    <Media media={rail!} />
+    <div class="late dim" data-dim><Media media={{ ...rail!, alt: '' }} /></div>
+  </div>
+  <div class="ground ground-night" data-wash="night"></div>
+  <div class="ground ground-day" data-wash="day"></div>
+</ChapterShell>
