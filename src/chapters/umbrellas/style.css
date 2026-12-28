@@ -1,0 +1,12 @@
+.stage-umbrellas { background: #a9a6b4; }
+.crowd { position: absolute; inset: 0; }
+/* Nine lanes, 1.08 umbrellas apart. */
+.umbrella { position: absolute; left: 0; top: 0; width: calc(100svh / 9.72); height: calc(100svh / 9.72); }
+.dome { display: block; width: 100%; height: 100%; overflow: visible; transition: transform 450ms var(--ease-out); }
+.puddle { fill: rgb(40 36 58 / 0.28); }
+.head { fill: #231d2b; }
+.ribs { fill: none; stroke: rgb(255 255 255 / 0.34); stroke-width: 1.4; }
+.tip { fill: #f4f1f6; }
+.clear .cloth-top { fill: rgb(244 246 252 / 0.5); stroke: rgb(255 255 255 / 0.95); stroke-width: 1.8; }
+.clear .ribs { stroke: rgb(255 255 255 / 0.8); }
+html:not(.story-on) .crowd { display: none; }

@@ -1,0 +1,24 @@
+---
+/**
+ * The ground under the words where the light turns inside a chapter. The scene sets `data-light` on its stage.
+ * It changes in one short moment, because halfway between dark and light no ink could be read on it.
+ */
+---
+
+<div class="footing footing-night" aria-hidden="true"></div>
+<div class="footing footing-day" aria-hidden="true"></div>
+
+<style is:global>
+  .footing { position: absolute; inset: 35% 0 0; opacity: 0; transition: opacity 250ms linear; }
+  .footing-night { background: linear-gradient(to top, rgb(var(--shade) / 0.92), rgb(var(--shade) / 0.76) 58%, transparent); }
+  .footing-day { background: linear-gradient(to top, rgb(var(--shade-day) / 0.96), rgb(var(--shade-day) / 0.88) 62%, transparent); }
+  .stage[data-light='night'] .footing-night, .stage[data-light='day'] .footing-day { opacity: 1; }
+  .story-on[data-city] .stage .footing ~ .words { background: none; }
+  .story-on .stage[data-light='day'] .footing ~ .words h2 { color: #7f3608; }
+  .story-on .stage[data-light='day'] .footing ~ .words p { color: var(--dark); }
+  @media (orientation: landscape) {
+    [data-city='tokyo'] .footing-day { background: radial-gradient(80% 125% at 0 100%, rgb(var(--shade-day) / 0.96), rgb(var(--shade-day) / 0.9) 64%, transparent); }
+  }
+  html:not(.story-on) .footing { display: none; }
+  html:not(.story-on)[data-city] .stage .footing ~ .words { background: linear-gradient(to top, rgb(var(--shade) / 0.94), rgb(var(--shade) / 0.86) 60%, transparent); }
+</style>

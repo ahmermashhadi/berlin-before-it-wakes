@@ -1,0 +1,23 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The platform, and the lights of the city. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [platform, city] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="last-train" order={order}>
+  <div class="ride" data-ride>
+    <div class="city-lights" data-city-lights><Media media={city!} /><Media media={{ ...city!, alt: '' }} /></div>
+    <div class="plate" data-platform><Media media={platform!} /></div>
+    <div class="door door-left" data-door="left" aria-hidden="true"><div class="pane-of-door"></div></div>
+    <div class="door door-right" data-door="right" aria-hidden="true"><div class="pane-of-door"></div></div>
+  </div>
+</ChapterShell>

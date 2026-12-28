@@ -1,0 +1,34 @@
+---
+// First, because it brings the global styles, which the scenes override.
+import StoryPage from '../../components/StoryPage.astro';
+import Almost from '../../chapters/almost/Chapter.astro';
+import Empty from '../../chapters/empty/Chapter.astro';
+import FirstBoat from '../../chapters/first-boat/Chapter.astro';
+import LastTrain from '../../chapters/last-train/Chapter.astro';
+import OneLight from '../../chapters/one-light/Chapter.astro';
+import Signs from '../../chapters/signs/Chapter.astro';
+import SixSeats from '../../chapters/six-seats/Chapter.astro';
+import TheFlashlight from '../../chapters/the-flashlight/Chapter.astro';
+import Umbrellas from '../../chapters/umbrellas/Chapter.astro';
+import { front } from '../../content/front.ts';
+import { tokyo } from '../../content/tokyo/index.ts';
+
+const at = (order: number) => ({ chapter: tokyo.chapters[order]!, order });
+---
+
+<StoryPage city={tokyo}>
+  <Empty {...at(0)} windows={tokyo.windows} title={tokyo.title} hint={tokyo.hint} until={front.streets.tokyo.day} />
+  <Umbrellas {...at(1)} />
+  <Signs {...at(2)} />
+  <SixSeats {...at(3)} />
+  <Almost {...at(4)} />
+  <LastTrain {...at(5)} />
+  <OneLight {...at(6)} />
+  <TheFlashlight {...at(7)} />
+  <FirstBoat {...at(8)} city={tokyo} />
+  <Empty {...at(9)} windows={tokyo.windows} />
+</StoryPage>
+
+<script>
+  import '../../tokyo-page.ts';
+</script>

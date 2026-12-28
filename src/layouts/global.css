@@ -52,6 +52,42 @@
   --shade-middle: 0.72;
 }
 
+/* Rain gray and rose by day. At night violet, and the colors of the signs. */
+[data-city='tokyo'] {
+  --night: #0d0a16;
+  --blue: #262040;
+  --card: #2b2447;
+  --person: #1c1730;
+  --market: linear-gradient(#0d0a16, #1c1730);
+  --lamp: #ff9d85;
+  --morning: #e9e6ec;
+  --light: #f4f1f6;
+  --dark: #1e192c;
+  --menu: rgb(13 10 22 / 0.97);
+  --people: linear-gradient(#17122a, #2f274d);
+  --shade: 9 6 17;
+  --shade-day: 238 233 239;
+  --shade-middle: 0.72;
+}
+
+/* Slate nights, yellow gaslight, and a day the color of snow. */
+[data-city='prague'] {
+  --night: #0b1220;
+  --blue: #1c2a42;
+  --card: #2a2019;
+  --person: #1d140e;
+  --market: linear-gradient(#0b1220, #1c2a42);
+  --lamp: #f3c567;
+  --morning: #e6eaef;
+  --light: #f2f3f1;
+  --dark: #1a2230;
+  --menu: rgb(11 18 32 / 0.97);
+  --people: linear-gradient(#1d140e, #3a291c);
+  --shade: 6 11 21;
+  --shade-day: 236 239 243;
+  --shade-middle: 0.72;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html {
   background: var(--night);

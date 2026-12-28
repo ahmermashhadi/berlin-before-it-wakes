@@ -1,0 +1,18 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The hall in the dark, and the same hall in the light. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+---
+
+<ChapterShell chapter={chapter} scene="the-flashlight" order={order}>
+  <div class="plate" data-dark><Media media={chapter.media[0]!} /></div>
+  <div class="beam" data-beam><div class="lit-hall" data-lit-hall><Media media={chapter.media[1]!} /></div></div>
+</ChapterShell>

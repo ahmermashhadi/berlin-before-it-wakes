@@ -1,0 +1,18 @@
+.stage-last-train { background: #0b0813; }
+.ride { position: absolute; inset: 0; }
+/* The same picture twice, side by side. */
+.city-lights { --one: max(100vw, 177.78svh); position: absolute; left: 0; top: 0; display: flex; width: calc(var(--one) * 2); height: 100%; }
+.city-lights img { flex: none; width: var(--one); height: 100%; }
+/* Each half is a frame around its window. */
+.door { --metal: #2b2738; position: absolute; top: 0; bottom: 0; width: 50.05%; border: solid var(--metal); border-width: 13svh 3.4vw 34svh; }
+.door-left { left: 0; border-right-width: 1.6vw; }
+.door-right { right: 0; border-left-width: 1.6vw; }
+/* A thin bright line around the glass, and the rubber where the halves meet. */
+.pane-of-door { position: absolute; inset: -2px; border: 0.5rem solid #57506b; background: linear-gradient(115deg, rgb(255 255 255 / 0.1), transparent 26%); }
+.door::after { content: ''; position: absolute; top: -13svh; bottom: -34svh; width: 0.35rem; background: #08060d; }
+.door-left::after { right: -1.6vw; }
+.door-right::after { left: -1.6vw; }
+@media (max-height: 500px) {
+  .story-on .stage-last-train .words p { font-size: min(2.25rem, 10.5svh); }
+}
+html:not(.story-on) :is(.door, .city-lights) { display: none; }

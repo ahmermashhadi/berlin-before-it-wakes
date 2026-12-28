@@ -1,0 +1,40 @@
+.stage-signs { background: #14101f; }
+.after-dark { opacity: 0; }
+/* The box ends where the houses meet the street, at 70 % of the picture. */
+.signs { position: absolute; inset: 0 0 calc(50% - max(100svh, 56.25vw) * 0.2); }
+/* The wet street shows every sign once more, shorter and softer. */
+.mirror { transform: scaleY(-0.55); transform-origin: 50% 100%; opacity: 0.55; filter: blur(5px); }
+.sign { position: absolute; height: calc(var(--high) * 1svh); }
+.sign img { width: 100%; height: 100%; object-fit: contain; }
+.off { height: 100%; filter: grayscale(0.75) brightness(0.62); }
+.on { position: absolute; inset: 0; opacity: 0; transition: opacity 200ms linear; }
+.mirror .on { position: static; height: 100%; }
+.sign[data-lit='true'] .on { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .sign[data-lit='true'] .on { animation: come-on 700ms linear; }
+  /* One dip only, so nothing flashes. */
+  @keyframes come-on { 0% { opacity: 0; } 20% { opacity: 0.8; } 45% { opacity: 0.25; } 100% { opacity: 1; } }
+}
+.sign-1 { --high: 34; aspect-ratio: 1 / 3; left: 6vw; top: 12svh; }
+.sign-2 { --high: 36; aspect-ratio: 3 / 10; left: 21vw; top: 7svh; }
+.sign-3 { --high: 20; aspect-ratio: 3 / 4; left: 37vw; top: 18svh; }
+.sign-4 { --high: 19; aspect-ratio: 1; left: 68vw; top: 17svh; }
+.sign-5 { --high: 12; aspect-ratio: 2; left: 63vw; top: 44svh; }
+.sign-6 { --high: 10; aspect-ratio: 12 / 5; left: 83vw; top: 32svh; }
+@media (orientation: portrait) {
+  .sign-1 { --high: 26; left: 5vw; top: 13svh; }
+  .sign-2 { --high: 27; left: 29vw; top: 17svh; }
+  .sign-3 { --high: 15; left: 51vw; top: 14svh; }
+  .sign-4 { --high: 8; left: 79vw; top: 15svh; }
+  .sign-5 { --high: 8; left: 52vw; top: 32svh; }
+  .sign-6 { --high: 6.5; left: 55vw; top: 43svh; }
+}
+/* Beside the words, the wet street stays in the light. */
+@media (orientation: landscape) {
+  .stage-signs .footing-night { background: radial-gradient(74% 120% at 0 100%, rgb(var(--shade) / 0.94), rgb(var(--shade) / 0.84) 62%, transparent); }
+}
+@media (max-height: 500px) {
+  .sign-1 { top: 17svh; }
+  .story-on .stage-signs .words p { font-size: min(2.25rem, 10.5svh); max-width: 26ch; }
+}
+html:not(.story-on) :is(.signs, .after-dark) { display: none; }

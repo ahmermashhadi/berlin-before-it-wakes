@@ -1,0 +1,42 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import { crowd } from './crowd.ts';
+import './style.css';
+
+interface Props {
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+/** Most umbrellas are clear plastic, a few are not. */
+const colors = ['clear', '#f2705c', 'clear', '#27305c', 'clear', '#f0c14b', 'clear', '#1d1b26', 'clear', '#6fb7a4', '#c9c4d2'];
+const corner = (i: number, r: number) => `${Math.cos((i * Math.PI) / 4) * r} ${Math.sin((i * Math.PI) / 4) * r}`;
+const edge = `M${corner(0, 50)} ${Array.from({ length: 8 }, (_, i) => `Q${corner(i + 0.5, 47)} ${corner(i + 1, 50)}`).join(' ')}z`;
+const ribs = Array.from({ length: 8 }, (_, i) => `M0 0 L${corner(i, 50)}`).join(' ');
+---
+
+<ChapterShell chapter={chapter} scene="umbrellas" order={order}>
+  <div class="plate"><Media media={chapter.media[0]!} /></div>
+  <div class="crowd" data-crowd aria-hidden="true">
+    {
+      crowd().map((_, i) => {
+        const color = colors[(i * 7) % colors.length]!;
+        return (
+          <div class="umbrella" data-umbrella>
+            <svg class:list={['dome', { clear: color === 'clear' }]} data-dome viewBox="-52 -52 104 104">
+              <ellipse class="puddle" cx="7" cy="10" rx="46" ry="44" />
+              <g transform={`rotate(${(i * 53) % 45}) scale(${0.88 + ((i * 5) % 7) * 0.02})`}>
+                {color === 'clear' && <circle class="head" r="13" />}
+                <path class="cloth-top" d={edge} fill={color === 'clear' ? undefined : color} />
+                <path class="ribs" d={ribs} />
+                <circle class="tip" r="2.6" />
+              </g>
+            </svg>
+          </div>
+        );
+      })
+    }
+  </div>
+</ChapterShell>

@@ -1,11 +1,11 @@
 import { clamp } from '../../lib/clock.ts';
 import type { ChapterMotion } from '../../lib/story.ts';
 
-/** The share of the chapter at which the sun is up. The clock shows 07:16 then. */
+/** The share of the chapter at which the sun is up. The clock shows 07:16 in Istanbul then, and 04:25 in Tokyo. */
 const SUNRISE = 0.6;
 
 /**
- * The deck gets lighter with the scroll. The ground under the words changes in one short moment instead,
+ * The people of a city at sunrise, on a deck or a platform. The picture gets lighter with the scroll. The ground under the words changes in one short moment instead,
  * because halfway between dark and light no ink could be read on it.
  */
 export function firstBoat(stage: HTMLElement): ChapterMotion {

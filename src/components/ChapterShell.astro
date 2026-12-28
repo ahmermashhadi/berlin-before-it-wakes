@@ -65,10 +65,14 @@ const { chapter, scene, order, linesFrom } = Astro.props;
   .stage:is([data-tone='day'], [data-tone='noon']) .words p { color: var(--dark); }
   .stage[data-tone='noon'] { --shade-day: 252 249 242; }
   .stage[data-tone='bulbs'] { --shade: 10 5 2; background: #0a0502; }
-  /* Karachi's pictures are busier behind the chapter names. */
-  :is([data-city='karachi'], [data-city='istanbul']) .stage:not([data-tone]) .words, :is([data-city='karachi'], [data-city='istanbul']) .stage[data-tone='bulbs'] .words { background: linear-gradient(to top, rgb(var(--shade) / 0.9), rgb(var(--shade) / 0.74) 55%, transparent); }
+  /* All later cities have busier pictures behind the chapter names than Berlin. */
+  :where([data-city]):not([data-city='berlin']) .stage:not([data-tone]) .words, :where([data-city]):not([data-city='berlin']) .stage[data-tone='bulbs'] .words { background: linear-gradient(to top, rgb(var(--shade) / 0.9), rgb(var(--shade) / 0.74) 55%, transparent); }
   /* Istanbul's evening keeps its copper. */
   [data-city='istanbul'] .stage[data-tone='day'] .words { background: linear-gradient(to top, rgb(var(--shade-day) / 0.92), rgb(var(--shade-day) / 0.78) 60%, transparent); }
+  /* Tokyo's days are pale already, so its words clear only their own corner. */
+  @media (orientation: landscape) {
+    [data-city='tokyo'] .stage[data-tone='day'] .words { background: radial-gradient(78% 125% at 0 100%, rgb(var(--shade-day) / 0.95), rgb(var(--shade-day) / 0.88) 62%, transparent); }
+  }
   .words h2 { font-size: 1.375rem; letter-spacing: 0; color: var(--lamp); margin-bottom: 0.6rem; }
   .stage:is([data-tone='day'], [data-tone='noon']) .words h2 { color: #7f3608; }
   .words p {

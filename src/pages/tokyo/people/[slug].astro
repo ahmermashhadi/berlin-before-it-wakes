@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PersonView from '../../../components/PersonView.astro';
+import { tokyo } from '../../../content/tokyo/index.ts';
+import type { Person } from '../../../content/types.ts';
+
+export function getStaticPaths() {
+  return tokyo.people.map((person) => ({ params: { slug: person.slug }, props: { person } }));
+}
+const { person } = Astro.props as { person: Person };
+---
+
+<Base city={tokyo.id} title={`${person.name} | ${tokyo.title}`} description={person.role}>
+  <main data-person={person.slug}><PersonView person={person} city={tokyo} /></main>
+</Base>
+
+<script>
+  import { observeVideos } from '../../../lib/video.ts';
+
+  observeVideos(document.body);
+
+  // Reloading a person opened from the story leaves the story one step back in the same history.
+  addEventListener('popstate', () => location.reload());
+</script>

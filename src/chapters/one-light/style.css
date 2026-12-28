@@ -1,0 +1,10 @@
+.stage-one-light { background: #07050d; }
+/* Every picture has the lane at the same point. */
+.view { transform-origin: 50% 45%; }
+@media (prefers-reduced-motion: no-preference) {
+  .story-on .view + .view { opacity: 0; mask-image: radial-gradient(closest-side, #000 55%, transparent 97%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-on .view + .view { opacity: 0; }
+}
+html:not(.story-on) .view:not(:nth-child(4)) { display: none; }

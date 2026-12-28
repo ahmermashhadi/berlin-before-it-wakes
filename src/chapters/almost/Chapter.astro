@@ -1,0 +1,27 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The inside of the machine, and the cat. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+---
+
+<ChapterShell chapter={chapter} scene="almost" order={order}>
+  <div class="plate"><Media media={chapter.media[0]!} /></div>
+  <div class="prize" data-prize>
+    <div class="cat" data-cat><Media media={chapter.media[1]!} /></div>
+    <svg class="claw" data-claw viewBox="-100 -60 200 220" aria-hidden="true">
+      <rect class="cable" x="-4" y="-2000" width="8" height="1960" />
+      <path class="hood" d="M-44 -30 q0 -26 44 -26 q44 0 44 26 v34 q-44 18 -88 0z" />
+      <path class="shine" d="M-30 -34 q6 -12 26 -13" />
+      {['left', 'right'].map((side) => <g data-finger={side}><path class="finger" d={side === 'left' ? 'M-30 2 Q-86 44 -70 104 Q-62 128 -36 134' : 'M30 2 Q86 44 70 104 Q62 128 36 134'} /></g>)}
+    </svg>
+  </div>
+  <div class="pane" aria-hidden="true"></div>
+</ChapterShell>

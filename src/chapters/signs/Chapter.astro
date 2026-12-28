@@ -1,0 +1,33 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Footing from '../../components/Footing.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The street by day and at night, then six signs. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [day, night, ...signs] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="signs" order={order}>
+  <div class="plate"><Media media={day!} /></div>
+  <div class="plate after-dark" data-after><Media media={night!} /></div>
+  {
+    [false, true].map((mirror) => (
+      <div class:list={['signs', { mirror }]} aria-hidden={mirror ? 'true' : undefined}>
+        {signs.map((sign, i) => (
+          <div class={`sign sign-${i + 1}`} data-sign={i}>
+            {!mirror && <div class="off"><Media media={sign} /></div>}
+            <div class="on"><Media media={{ ...sign, alt: '' }} /></div>
+          </div>
+        ))}
+      </div>
+    ))
+  }
+  <Footing />
+</ChapterShell>

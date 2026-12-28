@@ -10,6 +10,8 @@ export const front = {
     berlin: { day: '/media/front/berlin-day.webp', night: '/media/front/berlin-night.webp' },
     karachi: { day: '/media/front/karachi-day.webp', night: '/media/front/karachi-night.webp' },
     istanbul: { day: '/media/front/istanbul-day.webp', night: '/media/front/istanbul-night.webp' },
+    tokyo: { day: '/media/front/tokyo-day.webp', night: '/media/front/tokyo-night.webp' },
+    prague: { day: '/media/front/prague-day.webp', night: '/media/front/prague-night.webp' },
   },
 };
 
