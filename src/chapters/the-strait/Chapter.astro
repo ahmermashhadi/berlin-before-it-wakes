@@ -1,0 +1,28 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+/** Lamps on the ship: how far along its hull and how high, in percent. The last are the windows of its crew. */
+const lights: [number, number][] = [[4, 24], [15, 24], [26, 24], [32, 47], [37, 24], [43, 47], [48, 24], [54, 47], [59, 24], [65, 47], [70, 24], [81, 24]];
+const crew = [84, 86.4, 88.8, 91.2, 93.6].flatMap((x) => [34, 41, 48].map((y): [number, number] => [x, y])).filter((_, i) => i % 4 !== 2);
+---
+
+<ChapterShell chapter={chapter} scene="the-strait" order={order}>
+  <div class="plate"><Media media={chapter.media[0]!} /></div>
+  <div class="ship" data-ship aria-hidden="true">
+    <svg class="bow" viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M100.5 0 H0 Q34 60 52 200 H100.5z" /></svg>
+    <div class="hull" data-hull>
+      <span class="deck"></span>
+      {lights.map(([x, y]) => <span class="lamp" data-light style={`left:${x}%;top:${y}%`} />)}
+      {crew.map(([x, y]) => <span class="cabin" data-light style={`left:${x}%;top:${y}%`} />)}
+    </div>
+    <svg class="stern" viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M-0.5 0 H86 Q88 90 56 200 H-0.5z" /></svg>
+  </div>
+</ChapterShell>

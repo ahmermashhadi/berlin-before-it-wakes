@@ -1,0 +1,9 @@
+.glass { position: absolute; inset: 0; display: grid; grid-template: repeat(7, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr)); }
+.glass span { position: relative; }
+/* Twice as large as its place, so neighbors melt into each other. */
+.glass i { position: absolute; inset: -50%; background: radial-gradient(closest-side, #7d5c3d 38%, rgb(125 92 61 / 0.75) 58%, transparent); }
+@media (orientation: portrait) { .glass { grid-template: repeat(12, minmax(0, 1fr)) / repeat(7, minmax(0, 1fr)); } }
+/* The wooden window: a bar across, and one down on a wide screen. */
+.frame { position: absolute; inset: 0; background: linear-gradient(#1b0f07, #1b0f07) 0 24% / 100% 0.9rem no-repeat, linear-gradient(#1b0f07, #1b0f07) 66% 0 / 0.9rem 100% no-repeat; }
+@media (orientation: portrait) { .frame { background: linear-gradient(#1b0f07, #1b0f07) 0 18% / 100% 0.7rem no-repeat; } }
+html:not(.story-on) :is(.glass, .frame) { display: none; }

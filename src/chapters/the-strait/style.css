@@ -1,0 +1,19 @@
+.stage-the-strait { --hull: #020608; }
+.ship { position: absolute; left: 0; top: -10svh; height: 120svh; width: calc(170vw + 120svh); display: flex; transform: translateX(100vw); }
+.bow, .stern { flex: none; width: 60svh; height: 100%; fill: var(--hull); }
+/* One pixel over its neighbors, so no line of light is left between them. */
+.hull { position: relative; flex: none; width: calc(170vw + 2px); margin: 0 -1px; height: 100%; background: var(--hull); }
+.deck { position: absolute; inset: 15% 0 auto; height: 2px; background: #1d3038; }
+.lamp { position: absolute; width: 0.6rem; height: 0.6rem; margin: -0.3rem; border-radius: 50%; background: #ffe2b0; }
+.lamp::after { content: ''; position: absolute; inset: -2.6rem; background: radial-gradient(closest-side, rgb(242 166 90 / 0.4), transparent); }
+.cabin { position: absolute; width: clamp(0.9rem, 1.5vw, 1.6rem); height: clamp(0.7rem, 1.1vw, 1.2rem); background: #f7c481; }
+@media (prefers-reduced-motion: reduce) {
+  .ship { transform: translateX(calc(50vw - 50%)); opacity: 0; }
+}
+/* The houses are bright, so their lower half lies in deeper shade. */
+.story-on[data-city] .stage-the-strait .words { background: linear-gradient(to top, rgb(var(--shade) / 0.94), rgb(var(--shade) / 0.84) 62%, transparent); }
+@media (max-height: 500px) {
+  .story-on .stage-the-strait .words { padding-top: 24svh; }
+  .story-on .stage-the-strait .words p { font-size: min(2.25rem, 10.5svh); max-width: 26ch; }
+}
+html:not(.story-on) .ship { display: none; }

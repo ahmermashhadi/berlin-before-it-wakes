@@ -4,15 +4,19 @@ import StoryPage from '../../components/StoryPage.astro';
 import ChapterShell from '../../components/ChapterShell.astro';
 import Media from '../../components/Media.astro';
 import Empty from '../../chapters/empty/Chapter.astro';
+import LastBoat from '../../chapters/last-boat/Chapter.astro';
+import Soup from '../../chapters/soup/Chapter.astro';
 import TheCrossing from '../../chapters/the-crossing/Chapter.astro';
 import TheEarly from '../../chapters/the-early/Chapter.astro';
 import TheLines from '../../chapters/the-lines/Chapter.astro';
+import TheStrait from '../../chapters/the-strait/Chapter.astro';
+import TheTable from '../../chapters/the-table/Chapter.astro';
 import { front } from '../../content/front.ts';
 import { istanbul } from '../../content/istanbul/index.ts';
 
 const at = (order: number) => ({ chapter: istanbul.chapters[order]!, order });
 /** Chapters whose scenes are not built yet show their first picture. */
-const plain = [3, 4, 5, 6, 7];
+const plain = [7];
 ---
 
 <StoryPage city={istanbul}>
@@ -21,6 +25,10 @@ const plain = [3, 4, 5, 6, 7];
   <Empty {...at(0)} windows={istanbul.windows} title={istanbul.title} hint={istanbul.hint} until={front.streets.istanbul.day} />
   <TheCrossing {...at(1)} />
   <TheLines {...at(2)} />
+  <TheTable {...at(3)} />
+  <LastBoat {...at(4)} />
+  <TheStrait {...at(5)} />
+  <Soup {...at(6)} />
   {
     plain.map((order) => (
       <ChapterShell {...at(order)} scene="plain">

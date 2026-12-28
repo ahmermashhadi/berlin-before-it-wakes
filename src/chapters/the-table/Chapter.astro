@@ -1,0 +1,19 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The table, then eleven plates in the order they arrive. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [table, ...plates] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="the-table" order={order}>
+  <div class="plate"><Media media={table!} /></div>
+  <div class="small-plates">{plates.map((media) => <div class="small-plate" data-plate><Media media={media} /></div>)}</div>
+</ChapterShell>

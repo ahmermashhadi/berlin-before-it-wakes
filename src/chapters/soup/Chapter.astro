@@ -1,0 +1,19 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+---
+
+<ChapterShell chapter={chapter} scene="soup" order={order}>
+  <div class="plate"><Media media={chapter.media[0]!} /></div>
+  <!-- 12 x 7 patches of fog, or 7 x 12 on an upright screen. -->
+  <div class="glass" data-glass aria-hidden="true">{Array.from({ length: 84 }, () => <span><i data-fog /></span>)}</div>
+  <div class="frame" aria-hidden="true"></div>
+</ChapterShell>

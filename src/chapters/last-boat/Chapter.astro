@@ -1,0 +1,22 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The water, and the boat that leaves. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [water, boat] = chapter.media;
+/** One sentence in two halves, cut after its comma. */
+const [, west, east] = chapter.lines[0]!.match(/^(.*?,)\s*(.*)$/)!;
+---
+
+<ChapterShell chapter={chapter} scene="last-boat" order={order}>
+  <div class="plate"><Media media={water!} /></div>
+  <div class="boat" data-boat><Media media={boat!} /></div>
+  <p class="apart" data-line slot="lines"><span data-west>{west}</span>{' '}<span data-east>{east}</span></p>
+</ChapterShell>

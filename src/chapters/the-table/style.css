@@ -1,0 +1,43 @@
+.stage-the-table { background: #1a0f0b; }
+/* Two free areas: a row above the words, and the right side beside them. */
+.small-plates { position: absolute; inset: calc(max(11svh, 4.2rem) + env(safe-area-inset-top, 0px)) 3vw 3svh; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr)); }
+.small-plate { --size: min(14.6vw, (97svh - 5.2rem) / 3.1); width: var(--size); height: var(--size); place-self: center; }
+.small-plate img { width: 100%; height: 100%; }
+/* From the left, the far places first, so no plate passes over another. */
+.small-plate:nth-child(1) { grid-area: 1 / 6; }
+.small-plate:nth-child(3) { grid-area: 1 / 5; margin-top: 2svh; }
+.small-plate:nth-child(5) { grid-area: 1 / 4; }
+.small-plate:nth-child(7) { grid-area: 1 / 3; margin-top: 2svh; }
+.small-plate:nth-child(9) { grid-area: 1 / 2; }
+.small-plate:nth-child(11) { grid-area: 1 / 1; margin-top: 2svh; }
+.small-plate:nth-child(2) { grid-area: 2 / 5; margin-top: 2svh; }
+.small-plate:nth-child(4) { grid-area: 3 / 5; }
+.small-plate:nth-child(6) { grid-area: 2 / 6; }
+.small-plate:nth-child(8) { grid-area: 3 / 6; }
+.small-plate:nth-child(10) { grid-area: 2 / 4; margin-left: 1.5vw; }
+@media (orientation: portrait) {
+  .small-plates { inset: calc(5.5rem + env(safe-area-inset-top, 0px)) 3vw calc(15rem + env(safe-area-inset-bottom, 0px)); grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); }
+  .small-plate { --size: min(30vw, (100svh - 20.5rem) / 4); }
+  .small-plate:nth-child(n) { margin: 0; }
+  .small-plate:nth-child(1) { grid-area: 1 / 3; }
+  .small-plate:nth-child(3) { grid-area: 1 / 2; }
+  .small-plate:nth-child(5) { grid-area: 1 / 1; }
+  .small-plate:nth-child(2) { grid-area: 2 / 1; }
+  .small-plate:nth-child(4) { grid-area: 2 / 2; }
+  .small-plate:nth-child(6) { grid-area: 2 / 3; }
+  .small-plate:nth-child(7) { grid-area: 3 / 3; }
+  .small-plate:nth-child(9) { grid-area: 3 / 2; }
+  .small-plate:nth-child(11) { grid-area: 3 / 1; }
+  .small-plate:nth-child(8) { grid-area: 4 / 1; }
+  .small-plate:nth-child(10) { grid-area: 4 / 2; }
+}
+/* Beside the words, the table stays in the light. */
+@media (orientation: landscape) {
+  .story-on[data-city] .stage-the-table .words { background: radial-gradient(62% 100% at 0 100%, rgb(var(--shade) / 0.88), rgb(var(--shade) / 0.66) 55%, transparent); }
+}
+@media (max-height: 500px) {
+  .story-on .stage-the-table .words p { font-size: min(2.25rem, 10.5svh); }
+  .small-plate:nth-child(n) { margin: 0; }
+}
+html:not(.story-on) .small-plates { position: relative; inset: auto; margin: 6rem 3vw 0; }
+html:not(.story-on) .stage-the-table .words { background: none; }
