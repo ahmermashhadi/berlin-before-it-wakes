@@ -1,0 +1,33 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The railing, the deck below it, the water below that, and a fish. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const parts = ['railing', 'deck', 'water'];
+const fish = chapter.media[3]!;
+/** Where the lines hang, in percent of the screen. */
+const cords = [6, 17, 26, 39, 52, 61, 73, 84, 95];
+---
+
+<ChapterShell chapter={chapter} scene="the-lines" order={order}>
+  <div class="depths" data-depths>
+    {
+      parts.map((part, i) => (
+        <div class={`depth depth-${part}`} data-part={part}>
+          <Media media={chapter.media[i]!} />
+        </div>
+      ))
+    }
+    <div class="slab"></div>
+    <div class="surface"></div>
+  </div>
+  <div class="fish" data-fish><Media media={fish} /></div>
+  <div class="cords" aria-hidden="true">{cords.map((x, i) => <span class="cord" data-cord={i} style={`left:${x}%`} />)}</div>
+</ChapterShell>

@@ -52,6 +52,7 @@ export const chapters: Chapter[] = [
       image('the-lines/railing', 'Anglers side by side at the railing of a bridge'),
       image('the-lines/deck', 'Restaurants below them, right above the water'),
       image('the-lines/water', 'Green dark water with the lights of the bridge far above'),
+      image('the-lines/fish', 'A bluefish, turning away'),
     ],
   },
   {

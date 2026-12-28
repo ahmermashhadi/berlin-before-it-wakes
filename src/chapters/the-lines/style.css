@@ -1,0 +1,20 @@
+.stage-the-lines { background: #04181a; }
+.depths { position: absolute; inset: 0 0 auto; height: 300svh; }
+.depth { position: absolute; inset: 0 0 auto; height: 100.2svh; }
+.depth-deck { top: 100svh; }
+.depth-water { top: 200svh; }
+.depth img { width: 100%; height: 100%; object-fit: cover; }
+/* The road between the railing and the restaurants, and the surface between the restaurants and the deep. */
+.slab { position: absolute; inset: 95svh 0 auto; height: 10svh; background: linear-gradient(#13242a, #0a171c 30%, #060e12); }
+.surface { position: absolute; inset: 196svh 0 auto; height: 8svh; background: linear-gradient(transparent, #2b6a66 44%, #cfe6c9 49%, #2f756f 54%, transparent); }
+.cords { position: absolute; inset: 0; }
+.cord { position: absolute; top: 0; width: 2px; height: 100%; margin-left: -1px; background: rgb(236 230 208 / 0.62); transform-origin: 50% 0; }
+.fish { position: absolute; left: 54%; top: 34%; width: clamp(7rem, 17vw, 17rem); aspect-ratio: 480 / 200; }
+html:not(.story-on) .stage-the-lines .fish, html:not(.story-on) .cords, html:not(.story-on) :is(.slab, .surface) { display: none; }
+html:not(.story-on) .depths { height: 100%; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .story-on .depths { height: 100%; }
+  .story-on .depth { top: 0; }
+  .story-on :is(.depth-deck, .depth-water, .fish) { opacity: 0; }
+  .story-on :is(.slab, .surface) { display: none; }
+}
