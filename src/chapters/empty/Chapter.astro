@@ -2,9 +2,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import ChapterShell from '../../components/ChapterShell.astro';
+import Footing from '../../components/Footing.astro';
 import Glow from '../../components/Glow.astro';
 import Media from '../../components/Media.astro';
-import type { Chapter, WindowBox } from '../../content/types.ts';
+import type { Chapter, Media as Picture, WindowBox } from '../../content/types.ts';
 import './style.css';
 
 interface Props {
@@ -20,10 +21,12 @@ interface Props {
   until?: string;
   /** Room for the time in the city, filled in by startNow. */
   now?: boolean;
+  /** The same layers in the light that comes during the chapter. See src/lib/dawn.ts. */
+  after?: Picture[];
   /** Offers the way back to the first chapter with this id. */
   againTo?: string;
 }
-const { chapter, order, windows, title, hint, until, lit = [], now = false, againTo } = Astro.props;
+const { chapter, order, windows, title, hint, until, lit = [], now = false, after, againTo } = Astro.props;
 const depths = [0.1, 0.3, 0.6, 1];
 // Part of the page itself: even a kept file can arrive after the first paint, because browsers ask whether it is still current.
 const drawn = until && `data:image/webp;base64,${readFileSync(join(process.cwd(), 'public', until)).toString('base64')}`;
@@ -41,11 +44,14 @@ const drawn = until && `data:image/webp;base64,${readFileSync(join(process.cwd()
             windows.map(([left, top, width, height], n) => (
               <span class="window" data-window data-lit={lit.includes(n) ? 'true' : undefined} data-always={lit.includes(n) ? '' : undefined} style={`left:${left}%;top:${top}%;width:${width}%;height:${height}%`} />
             ))}
+          {after && <div class="after" data-after><Media media={after[i]!} /></div>}
         </div>
       ))
     }
   </div>
   <Glow />
+  <slot name="over" />
+  {after && <Footing />}
   {
     title && (
       <div class="opening" data-opening>

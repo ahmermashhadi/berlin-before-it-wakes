@@ -12,6 +12,8 @@
   .footing { position: absolute; inset: 35% 0 0; opacity: 0; transition: opacity 250ms linear; }
   .footing-night { background: linear-gradient(to top, rgb(var(--shade) / 0.92), rgb(var(--shade) / 0.76) 58%, transparent); }
   .footing-day { background: linear-gradient(to top, rgb(var(--shade-day) / 0.96), rgb(var(--shade-day) / 0.88) 62%, transparent); }
+  /* Paris has dark roofs right behind the chapter's name. */
+  [data-city='paris'] .footing-day { background: linear-gradient(to top, rgb(var(--shade-day) / 0.96), rgb(var(--shade-day) / 0.92) 76%, transparent); }
   .stage[data-light='night'] .footing-night, .stage[data-light='day'] .footing-day { opacity: 1; }
   .story-on[data-city] .stage .footing ~ .words { background: none; }
   .story-on .stage[data-light='day'] .footing ~ .words h2 { color: #7f3608; }

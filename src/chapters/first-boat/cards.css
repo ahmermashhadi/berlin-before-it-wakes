@@ -1,21 +1,21 @@
 /* The people of a city on a picture instead of a plain ground. */
-:is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague']) .stage-the-early .cards { position: relative; }
+:is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague'], [data-city='paris']) .stage-the-early .cards { position: relative; }
 /* Each person brings their own ground, so names stay readable in any light. */
-:is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague']) .stage-the-early .card { background: var(--person, #0d2830); padding-bottom: 0.7rem; }
-:is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague']) .stage-the-early :is(.card-name, .card-role) { padding: 0 0.8rem; }
+:is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague'], [data-city='paris']) .stage-the-early .card { background: var(--person, #0d2830); padding-bottom: 0.7rem; }
+:is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague'], [data-city='paris']) .stage-the-early :is(.card-name, .card-role) { padding: 0 0.8rem; }
 /* By day the words are dark, and so are the cards: they must never meet. */
 @media (min-height: 501px) and (max-height: 720px) and (min-width: 641px) {
   /* The last one stays below the clock. */
-  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague']).story-on .stage-the-early .cards li:nth-child(even) { margin-top: 2.25rem; }
-  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague']).story-on .stage-the-early .card-picture { height: 31svh; }
-  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague']).story-on .stage-the-early .words p { font-size: min(clamp(1.75rem, 4.6vw, 4.25rem), 9svh); }
+  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague'], [data-city='paris']).story-on .stage-the-early .cards li:nth-child(even) { margin-top: 2.25rem; }
+  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague'], [data-city='paris']).story-on .stage-the-early .card-picture { height: 31svh; }
+  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague'], [data-city='paris']).story-on .stage-the-early .words p { font-size: min(clamp(1.75rem, 4.6vw, 4.25rem), 9svh); }
 }
 @media (min-height: 501px) and (max-height: 570px) and (min-width: 641px) {
-  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague']).story-on .stage-the-early .card-picture { height: 23svh; }
+  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague'], [data-city='paris']).story-on .stage-the-early .card-picture { height: 23svh; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague']).story-on .stage-the-early .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 5rem; }
-  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague']).story-on .stage-the-early .card-picture { height: 28svh; }
-  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague']).story-on .stage-the-early .card-name { font-size: 1rem; }
-  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague']).story-on .stage-the-early .words p { font-size: min(1.75rem, 8.5svh); }
+  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague'], [data-city='paris']).story-on .stage-the-early .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 5rem; }
+  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague'], [data-city='paris']).story-on .stage-the-early .card-picture { height: 28svh; }
+  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague'], [data-city='paris']).story-on .stage-the-early .card-name { font-size: 1rem; }
+  :is([data-city='istanbul'], [data-city='tokyo'], [data-city='prague'], [data-city='paris']).story-on .stage-the-early .words p { font-size: min(1.75rem, 8.5svh); }
 }

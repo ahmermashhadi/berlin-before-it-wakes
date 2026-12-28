@@ -18,6 +18,8 @@ export type Chapter = {
   sound: string;
   /** 'night' when left out. */
   tone?: Tone;
+  /** Where in the house the chapter plays. Shown below the clock. */
+  level?: string;
   /** Where the clock is at which share of the chapter. Even when left out. */
   pace?: [progress: number, minute: number][];
 };
@@ -34,10 +36,10 @@ export type Turn = { from: number; to: number; into: 'day' | 'night' };
 export type Place = { latitude: number; longitude: number };
 
 export type City = {
-  id: 'berlin' | 'karachi' | 'istanbul' | 'tokyo' | 'prague';
+  id: 'berlin' | 'karachi' | 'istanbul' | 'tokyo' | 'prague' | 'paris';
   name: string;
   /** Address of the city's story, and the beginning of its people's. */
-  path: '/berlin' | '/karachi' | '/istanbul' | '/tokyo' | '/prague';
+  path: '/berlin' | '/karachi' | '/istanbul' | '/tokyo' | '/prague' | '/paris';
   title: string;
   description: string;
   /** Shown under the title. */

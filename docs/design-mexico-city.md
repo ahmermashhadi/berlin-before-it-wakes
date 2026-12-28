@@ -40,9 +40,9 @@ Calculated for 15 July 2027: sunrise 06:06, sunset 19:18. July has the most days
 | 18:10 | The organ | 2.5 | An organ grinder on the wet square | The crank follows the scroll, or the cursor in a circle |
 | 19:10 | The whistle | 3 | The sweet potato cart lets off steam | The steam fills the screen, and when it clears it is night |
 | 20:40 | The corner | 4 | Four people at one street corner | Portraits open their pages; the rings of all four cross each other |
-| 22:40 | The last call | 2 | A tamale bicycle rides through the empty streets | The view rises until its ring is one of many over the city, then returns to the first street |
+| 22:40 | The last call | 2.5 | A tamale bicycle rides through the empty streets | The view rises until its ring is one of many over the city, then returns to the first street |
 
-Ten chapters and 29 screens, as long as the others.
+Ten chapters and 29.5 screens, as long as the others.
 
 ### How a sound looks
 

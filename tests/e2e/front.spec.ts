@@ -412,10 +412,9 @@ test('a city opens from where it is on a page that has been scrolled', async ({ 
   });
   await page.route('**/{berlin,prague,istanbul,karachi,tokyo}', () => {});
   await band.locator('h2').click({ noWaitAfter: true });
-  await page.waitForTimeout(400);
+  await expect.poll(() => band.evaluate((one) => one.getBoundingClientRect().top)).toBeLessThan(before - 5); // On its way.
   const seen = await page.evaluate(() => (window as unknown as { seen: number[] }).seen);
   expect(Math.abs(seen[0]! - before)).toBeLessThan(2);
-  expect(seen.at(-1)!).toBeLessThan(before - 5); // On its way.
   const end = await band.evaluate((one) => {
     one.getAnimations().forEach((animation) => animation.finish());
     return one.getBoundingClientRect().top;

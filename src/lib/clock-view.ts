@@ -8,10 +8,13 @@ export function startClock(story: Story, { chapters }: City) {
   const digits = [...button.querySelectorAll<HTMLElement>('[data-ink]')];
   const menu = document.querySelector<HTMLDialogElement>('[data-menu]')!;
   const steps = prefersReducedMotion();
+  const levels = [...button.querySelectorAll<HTMLElement>('[data-level]')];
   let shown = '';
 
   story.onPosition((position) => {
-    const text = formatMinute(steps ? chapterAt(position, chapters).chapter.startMinute : minuteAt(position, chapters));
+    const { chapter } = chapterAt(position, chapters);
+    if (levels[0] && levels[0].textContent !== chapter.level) levels.forEach((copy) => (copy.textContent = chapter.level!));
+    const text = formatMinute(steps ? chapter.startMinute : minuteAt(position, chapters));
     if (text === shown) return;
     shown = text;
     digits.forEach((copy) => (copy.textContent = text));

@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
+import { paris } from '../../src/content/paris/index.ts';
 import { prague } from '../../src/content/prague/index.ts';
 import { tokyo } from '../../src/content/tokyo/index.ts';
 
-const urls = ['/', '/berlin', '/karachi', '/istanbul', '/tokyo', '/prague', ...[...tokyo.people.map(({ slug }) => `/tokyo/people/${slug}`), ...prague.people.map(({ slug }) => `/prague/people/${slug}`)], '/istanbul/people/deckhand', '/istanbul/people/angler', '/istanbul/people/soup-cook', '/istanbul/people/simit-seller', '/berlin/people/driver', '/berlin/people/florist', '/berlin/people/baker', '/berlin/people/sweeper', '/about'];
+const urls = ['/', '/berlin', '/karachi', '/istanbul', '/tokyo', '/prague', '/paris', ...[...paris.people.map(({ slug }) => `/paris/people/${slug}`), ...tokyo.people.map(({ slug }) => `/tokyo/people/${slug}`), ...prague.people.map(({ slug }) => `/prague/people/${slug}`)], '/istanbul/people/deckhand', '/istanbul/people/angler', '/istanbul/people/soup-cook', '/istanbul/people/simit-seller', '/berlin/people/driver', '/berlin/people/florist', '/berlin/people/baker', '/berlin/people/sweeper', '/about'];
 
 for (const url of urls) {
   test(`${url} loads with one main heading`, async ({ page }) => {

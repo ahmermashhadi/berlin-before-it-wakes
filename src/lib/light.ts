@@ -18,8 +18,8 @@ export function dayAt(minute: number, turns: Turn[]): number {
 
 /** Keeps the clock and its shade readable: light on dark at night, dark on light by day. */
 export function startLight(story: Story, { chapters, turns }: City) {
-  const night = document.querySelectorAll<HTMLElement>('[data-ink="light"], [data-shade="night"]');
-  const day = document.querySelectorAll<HTMLElement>('[data-ink="dark"], [data-shade="day"]');
+  const night = document.querySelectorAll<HTMLElement>('[data-ink="light"], [data-level="light"], [data-shade="night"]');
+  const day = document.querySelectorAll<HTMLElement>('[data-ink="dark"], [data-level="dark"], [data-shade="day"]');
   let shown = NaN;
 
   story.onPosition((position) => {

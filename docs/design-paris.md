@@ -40,9 +40,9 @@ Calculated for 21 June 2027: sunrise 05:47, sunset 21:58. Length is in screen he
 | 19:30 | The terrace | 2.5 | The café on the ground floor fills up | Chairs unfold one after another, all facing the street |
 | 21:40 | The longest evening | 4 | Four people in front of the house. The sun goes down at last and the music starts | Portraits open their pages; day turns to night |
 | 00:30 | Below | 3 | Pavement, cellar, pipes, platform | The ground passes upward like a cut through the earth, and a lit train crosses it |
-| 01:30 | The whole house | 2 | One picture from metro to roof, every window lit | The view goes all the way back up, and ends on the first picture at night |
+| 01:30 | The whole house | 2.5 | One picture from metro to roof, every window lit | The view goes all the way back up, and ends on the first picture at night |
 
-Ten chapters and 29 screens, as long as the others.
+Ten chapters and 29.5 screens, as long as the others.
 
 ### One house
 

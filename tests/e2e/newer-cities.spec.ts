@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { paris } from '../../src/content/paris/index.ts';
 import { prague } from '../../src/content/prague/index.ts';
 import { tokyo } from '../../src/content/tokyo/index.ts';
 import { contrastOf, inkOf, openStory, scrollToPosition } from './helpers.ts';
@@ -7,6 +8,7 @@ import { contrastOf, inkOf, openStory, scrollToPosition } from './helpers.ts';
 const cities = [
   { city: tokyo, starts: 'day', times: [[0, '15:20'], [6, '18:50'], [9.5, '20:10'], [16.5, '01:20'], [26.4, '04:25'], [28, '04:50'], [0, '15:20']] },
   { city: prague, starts: 'night', times: [[0, '06:40'], [7.25, '07:58'], [10.25, '09:00'], [16.25, '14:37'], [19.25, '16:02'], [27.5, '23:30'], [0, '06:40']] },
+  { city: paris, starts: 'night', times: [[0, '05:10'], [1.8, '05:47'], [5.5, '10:00'], [11.5, '15:00'], [22, '21:58'], [24, '00:30'], [28, '01:30'], [0, '05:10']] },
 ] as const;
 const sizes = [[1280, 800], [390, 844], [844, 390]] as const;
 const opacityOf = (page: Page, selector: string) => page.locator(selector).evaluate((element) => Number(getComputedStyle(element).opacity));

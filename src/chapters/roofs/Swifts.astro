@@ -1,0 +1,10 @@
+---
+import './swifts.css';
+
+/** Where each swift starts, in percent of the screen, and how large it is, in rem. */
+const swifts = [[66, 26, 3.4], [78, 34, 2.4], [55, 17, 2], [88, 22, 1.7], [47, 31, 1.4]];
+---
+
+<div class="swifts" aria-hidden="true">
+  {swifts.map(([left, top, size]) => <svg class="swift" data-swift viewBox="-50 -22 100 44" style={`left:${left}%;top:${top}%;width:${size}rem`}><path d="M-3 -4 Q-24 -20 -50 -14 Q-26 -8 -9 7 L-4 20 L0 11 L4 20 L9 7 Q26 -8 50 -14 Q24 -20 3 -4 Q0 -10 -3 -4z" /></svg>)}
+</div>

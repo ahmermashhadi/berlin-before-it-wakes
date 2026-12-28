@@ -5,7 +5,7 @@
 .haze-day { background: linear-gradient(to top, rgb(var(--shade-day) / 0.96), rgb(var(--shade-day) / 0.86) 60%, transparent); opacity: 0; }
 .stage[data-light='day'] > .deck-ground .haze-day { opacity: 1; }
 .stage[data-light='day'] > .deck-ground .haze-night { opacity: 0; }
-:is([data-city='istanbul'], [data-city='tokyo']).story-on .stage-the-early .words { background: none; }
-:is([data-city='istanbul'], [data-city='tokyo']).story-on .stage-the-early[data-light='day'] .words h2 { color: #7f3608; }
-:is([data-city='istanbul'], [data-city='tokyo']).story-on .stage-the-early[data-light='day'] .words p { color: var(--dark); }
+:is([data-city='istanbul'], [data-city='tokyo'], [data-city='paris']).story-on .stage-the-early .words { background: none; }
+:is([data-city='istanbul'], [data-city='tokyo'], [data-city='paris']).story-on .stage-the-early[data-light='day'] .words h2 { color: #7f3608; }
+:is([data-city='istanbul'], [data-city='tokyo'], [data-city='paris']).story-on .stage-the-early[data-light='day'] .words p { color: var(--dark); }
 html:not(.story-on) :is(.haze, .sunlit) { display: none; }

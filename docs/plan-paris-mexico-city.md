@@ -51,7 +51,7 @@ Hint: "Scroll down. The house goes with you." Turns: `{ from: 346.9, to: 347.1, 
 | `1930` | terrace | The terrace | 1170 | 17.5 | 2.5 | day | Ground floor |
 | `2140` | longest-evening | The longest evening | 1300 | 20 | 4 | turning | Ground floor |
 | `0030` | below | Below | 1470 | 24 | 3 | night | Below |
-| `0130` | whole-house | The whole house | 1530 | 27 | 2 | night | The whole house |
+| `0130` | whole-house | The whole house | 1530 | 27 | 2.5 | night | The whole house |
 
 Pace: `0510`: `[0, 310] [0.72, 347] [1, 450]`. `2140`: `[0, 1300] [0.5, 1318] [1, 1470]`. All others run evenly.
 
@@ -90,7 +90,7 @@ Hint: "Scroll, and look for the sound." Turns: `{ from: 365.9, to: 366.1, into: 
 | `1810` | the-organ | The organ | 1090 | 17.5 | 2.5 | day |
 | `1910` | the-whistle | The whistle | 1150 | 20 | 3 | turning |
 | `2040` | the-corner | The corner | 1240 | 23 | 4 | bulbs |
-| `2240` | last-call | The last call | 1360 | 27 | 2 | night |
+| `2240` | last-call | The last call | 1360 | 27 | 2.5 | night |
 
 Pace: `0540`: `[0, 340] [0.5, 366] [1, 480]`. `1910`: `[0, 1150] [0.5, 1158] [1, 1240]`. All others run evenly.
 

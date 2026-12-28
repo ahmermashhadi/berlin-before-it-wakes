@@ -3,11 +3,12 @@ import { expect, test } from 'vitest';
 import { berlin } from '../../src/content/berlin/index.ts';
 import { istanbul } from '../../src/content/istanbul/index.ts';
 import { karachi } from '../../src/content/karachi/index.ts';
+import { paris } from '../../src/content/paris/index.ts';
 import { prague } from '../../src/content/prague/index.ts';
 import { tokyo } from '../../src/content/tokyo/index.ts';
 
 const { chapters, people } = berlin;
-const cities = [berlin, karachi, istanbul, tokyo, prague];
+const cities = [berlin, karachi, istanbul, tokyo, prague, paris];
 
 test('chapters follow the approved times and lengths', () => {
   expect(chapters.map((c) => [c.slug, c.startMinute, c.screens])).toEqual([
@@ -129,6 +130,22 @@ test('Prague follows the times and lengths of its design', () => {
     ['2330', 1410, 2],
   ]);
   expect(prague.people.map((p) => p.slug)).toEqual(['keeper', 'puppet-maker', 'lamplighter', 'carp-seller']);
+});
+
+test('Paris follows the times and lengths of its design', () => {
+  expect(paris.chapters.map((c) => [c.id, c.startMinute, c.screens])).toEqual([
+    ['0510', 310, 2.5],
+    ['0730', 450, 3],
+    ['1000', 600, 2.5],
+    ['1230', 750, 3.5],
+    ['1500', 900, 3],
+    ['1730', 1050, 3],
+    ['1930', 1170, 2.5],
+    ['2140', 1300, 4],
+    ['0030', 1470, 3],
+    ['0130', 1530, 2.5],
+  ]);
+  expect(paris.people.map((p) => p.slug)).toEqual(['roofer', 'piano-teacher', 'caretaker', 'metro-driver']);
 });
 
 test('the typeface has every letter of the stories', () => {

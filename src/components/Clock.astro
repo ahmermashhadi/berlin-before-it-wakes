@@ -13,6 +13,14 @@ const start = formatMinute(chapters[0]!.startMinute);
 <button class="clock press" type="button" aria-label="Chapters" aria-haspopup="dialog" data-clock>
   <span class="ink" data-ink="light" aria-hidden="true">{start}</span>
   <span class="ink ink-dark" data-ink="dark" aria-hidden="true">{start}</span>
+  {
+    chapters[0]!.level && (
+      <>
+        <span class="ink level" data-level="light" aria-hidden="true">{chapters[0]!.level}</span>
+        <span class="ink level ink-dark" data-level="dark" aria-hidden="true">{chapters[0]!.level}</span>
+      </>
+    )
+  }
 </button>
 
 <dialog class="menu" aria-label="Chapters" data-menu data-lenis-prevent>
@@ -42,7 +50,8 @@ const start = formatMinute(chapters[0]!.startMinute);
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
-  .ink { grid-area: 1 / 1; }
+  .ink { grid-area: 1 / 1; justify-self: end; }
+  .level { grid-area: 2 / 1; justify-self: end; margin-top: 0.2em; font-size: 1.375rem; letter-spacing: 0; }
   .ink-dark { color: var(--dark); opacity: 0; }
   :global([data-begins='day']) .ink { opacity: 0; }
   :global([data-begins='day']) .ink-dark { opacity: 1; }

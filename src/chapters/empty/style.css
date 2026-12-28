@@ -2,6 +2,8 @@
 .street { position: absolute; inset: 0; }
 html:not(.story-on) .until { display: none; }
 .story-on .until ~ .street { visibility: hidden; }
+.after { position: absolute; inset: 0; opacity: 0; }
+html:not(.story-on) .after { display: none; }
 .window { position: absolute; }
 .window::before,
 .window::after { content: ''; position: absolute; opacity: 0; transition: opacity 700ms var(--ease-out); }

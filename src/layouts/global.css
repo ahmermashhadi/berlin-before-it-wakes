@@ -88,6 +88,24 @@
   --shade-middle: 0.72;
 }
 
+/* Zinc blue nights, and days the color of limestone. */
+[data-city='paris'] {
+  --night: #10162c;
+  --blue: #26305a;
+  --card: #2c2748;
+  --person: #241f3e;
+  --market: linear-gradient(#10162c, #26305a);
+  --lamp: #ffc27a;
+  --morning: #eee6d6;
+  --light: #f7f2e8;
+  --dark: #1d2436;
+  --menu: rgb(16 22 44 / 0.97);
+  --people: linear-gradient(#1a1836, #3a2f58);
+  --shade: 10 14 32;
+  --shade-day: 246 239 225;
+  --shade-middle: 0.72;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html {
   background: var(--night);

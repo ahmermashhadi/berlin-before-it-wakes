@@ -22,6 +22,7 @@ for (const { name, folders, megabytes } of [
   { name: 'Istanbul', folders: ['istanbul'], megabytes: 6 },
   { name: 'Tokyo', folders: ['tokyo'], megabytes: 6 },
   { name: 'Prague', folders: ['prague'], megabytes: 6 },
+  { name: 'Paris', folders: ['paris'], megabytes: 6 },
   { name: 'Berlin after 07:00', folders: ['courtyards', 'the-field', 'spaeti', 'lamps-on'], megabytes: 3 },
 ]) {
   const files = folders.flatMap((folder) => readdirSync(join('public', 'media', folder), { recursive: true, encoding: 'utf8' }).map((file) => join('public', 'media', folder, file))).filter((file) => /\.(webp|jpe?g|png|avif|mp4|webm)$/.test(file));
