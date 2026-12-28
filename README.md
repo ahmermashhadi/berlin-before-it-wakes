@@ -77,6 +77,7 @@ Not checked yet: Safari, Firefox and a real phone.
 
 ## Next
 
+- Decide about the [Istanbul design](docs/design-istanbul.md), then build it
 - Next cities, in this order: Istanbul, Tokyo, Prague, Paris, Mexico City, Reykjavík
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
