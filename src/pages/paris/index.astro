@@ -20,7 +20,6 @@ const at = (order: number) => ({ chapter: paris.chapters[order]!, order });
 ---
 
 <StoryPage city={paris}>
-  <meta slot="head" name="robots" content="noindex" />
   <Empty {...at(0)} windows={paris.windows} title={paris.title} hint={paris.hint} until={front.streets.paris.night} after={morning}><Swifts slot="over" /></Empty>
   <Zinc {...at(1)} />
   <SixthFloor {...at(2)} />

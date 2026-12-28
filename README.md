@@ -2,11 +2,11 @@
 
 The folder and package still carry the first title, Berlin before it wakes.
 
-**Goal:** cinematic scroll stories of cities: one day in Berlin from 04:00 to 22:00 at `/berlin`, the shortest day in Prague from 06:40 to 23:30 at `/prague`, one night in Istanbul from 17:50 to 07:40 at `/istanbul`, one full day in Karachi at `/karachi`, and one night in Tokyo from 15:20 to 04:50 at `/tokyo`. The front page at `/` shows every city in the time and light it has right now.
+**Goal:** cinematic scroll stories of cities: one day in Berlin from 04:00 to 22:00 at `/berlin`, the shortest day in Prague from 06:40 to 23:30 at `/prague`, one night in Istanbul from 17:50 to 07:40 at `/istanbul`, one full day in Karachi at `/karachi`, one night in Tokyo from 15:20 to 04:50 at `/tokyo`, and the longest day in one house in Paris from 05:10 to 01:30 at `/paris`. The front page at `/` shows every city in the time and light it has right now.
 **Status:** active
 **Started:** 2026-12-27
 
-See [the design](docs/design.md), [the story and shoot plan](docs/story.md), [the build plan](docs/plan.md), [Berlin's day after 07:00](docs/design-berlin-day.md), [the front page](docs/design-arrivals.md), [Istanbul](docs/design-istanbul.md), [Tokyo](docs/design-tokyo.md) and [Prague](docs/design-prague.md).
+See [the design](docs/design.md), [the story and shoot plan](docs/story.md), [the build plan](docs/plan.md), [Berlin's day after 07:00](docs/design-berlin-day.md), [the front page](docs/design-arrivals.md), [Istanbul](docs/design-istanbul.md), [Tokyo](docs/design-tokyo.md), [Prague](docs/design-prague.md) and [Paris](docs/design-paris.md).
 
 ## Run it
 
@@ -103,6 +103,22 @@ Prague's files are in `public/media/prague/`:
 | One table | `one-table/pub` | |
 | The four | `people/<name>`, `people/<name>-1` and so on | As in Berlin |
 
+Paris's files are in `public/media/paris/`:
+
+| Chapter | Files | Notes |
+|---|---|---|
+| Roofs, The whole house | `roofs/sky`, `far`, `houses`, `roof`; the same four in `roofs-by-day` | As in Berlin. Both sets from the same tripod position. The swifts are drawn in `src/chapters/roofs` |
+| Zinc | `zinc/boards`, `roofer` | `roofer` is transparent. The sheets are drawn in `src/chapters/zinc` |
+| Sixth floor | `sixth-floor/room` | The sun from the skylight is drawn in `src/chapters/sixth-floor` |
+| Shutters | `shutters/fifth`, `fourth`, `third` | Three windows each. They are stacked, so upper and lower edges must match. The shutters are drawn in `src/chapters/shutters` |
+| Second floor | `second-floor/room` | The keys are drawn in `src/chapters/second-floor`. Phones show the part with the teacher |
+| The stairs | `stairs/flight`, `hall`, `caretaker` | `flight` is one turn of the stairs from straight above, with a transparent middle |
+| The terrace | `terrace/cafe` | Without chairs, which are drawn in `src/chapters/terrace` |
+| The longest evening | `longest-evening/gold`, `violet` | Same tripod position |
+| Below | `below/pavement`, `cellar`, `pipes`, `platform`, `train` | The first four are stacked, so upper and lower edges must match. `train` is transparent |
+| The whole house | `whole-house/house` | The house cut open, 2000x4400, transparent around it |
+| The four | `people/<name>`, `people/<name>-1` and so on | As in Berlin |
+
 To use a clip instead of a picture, change its entry in `src/content/` to `{ kind: 'video', src: '...mp4', poster: '...webp', alt: '...' }`. To use another file type, change the path there too. All text is in `src/content/`.
 
 `npm run placeholders` draws only stand-ins that are missing, so it never replaces your footage. Naming part of a path, such as `npm run placeholders market`, redraws every matching picture **even if you have replaced it**.
@@ -130,7 +146,7 @@ Not checked yet: Safari, Firefox and a real phone.
 - Let someone who reads Japanese check the signs in Tokyo, and someone who lives in each city read the words
 - Have the two new cities reviewed independently, as the others were
 - Before filming the lamplighter in Prague, ask the city for the dates: in 2026 the rounds moved from Advent to January
-- [Paris](docs/design-paris.md) is built and independently reviewed, at `/paris`. No page leads there yet and search engines are told to leave it out. Decide whether phones should show more than the middle window of each floor before its real pictures are made. Next, build [Mexico City](docs/design-mexico-city.md) and the front page for seven, tasks 7 to 13 of the [plan](docs/plan-paris-mexico-city.md). After them Reykjavík
+- [Paris](docs/design-paris.md) is built, independently reviewed and on the front page. Decide whether phones should show more than the middle window of each floor before its real pictures are made. Next, build [Mexico City](docs/design-mexico-city.md) and the front page for seven, tasks 7 to 13 of the [plan](docs/plan-paris-mexico-city.md). After them Reykjavík
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
 

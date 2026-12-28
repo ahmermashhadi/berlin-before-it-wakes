@@ -30,11 +30,14 @@ test.describe('without JavaScript', () => {
 test('every city is found from the front page and from About, by people and search engines', async ({ page }) => {
   for (const from of ['/', '/about']) {
     await page.goto(from);
-    for (const city of ['/berlin', '/prague', '/istanbul', '/karachi', '/tokyo']) await expect(page.locator(`main a[href="${city}"]`)).toHaveCount(1);
+    for (const city of ['/berlin', '/prague', '/istanbul', '/karachi', '/tokyo', '/paris']) await expect(page.locator(`main a[href="${city}"]`)).toHaveCount(1);
   }
   await expect(page.locator('main')).toContainText('Istanbul, shore to shore follows one night');
-  await page.goto('/istanbul');
-  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('main')).toContainText('Paris, top to bottom follows one house');
+  for (const city of ['/istanbul', '/paris']) {
+    await page.goto(city);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  }
 });
 
 test.describe('without JavaScript, the opening', () => {

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { clock, openStory, scrollToPosition } from './helpers.ts';
 
-for (const { from, start, chapters } of [{ from: '/berlin', start: '04:00', chapters: 12 }, { from: '/karachi', start: '04:45', chapters: 12 }, { from: '/istanbul', start: '17:50', chapters: 10 }, { from: '/tokyo', start: '15:20', chapters: 10 }, { from: '/prague', start: '06:40', chapters: 10 }]) {
+for (const { from, start, chapters } of [{ from: '/berlin', start: '04:00', chapters: 12 }, { from: '/karachi', start: '04:45', chapters: 12 }, { from: '/istanbul', start: '17:50', chapters: 10 }, { from: '/tokyo', start: '15:20', chapters: 10 }, { from: '/prague', start: '06:40', chapters: 10 }, { from: '/paris', start: '05:10', chapters: 10 }]) {
   test(`the menu of ${from} leads to all cities`, async ({ page }) => {
     await openStory(page, from);
     await expect(clock(page)).toHaveText(start);

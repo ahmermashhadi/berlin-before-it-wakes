@@ -6,8 +6,8 @@ const bands = (page: Page) => page.locator('[data-band]');
 const begins = (page: Page) => bands(page).evaluateAll((all) => all.map((band) => band.getBoundingClientRect()).map(({ x, y }) => ({ x: Math.round(x), y: Math.round(y) })));
 const light = (page: Page) => page.locator('[data-day]').evaluateAll((all) => all.map((day) => Number(getComputedStyle(day).opacity)));
 
-/** Berlin, Prague, Istanbul, Karachi, Tokyo: from west to east. */
-const sideBySide = [0, 256, 512, 768, 1024].map((x) => ({ x, y: 0 }));
+/** Paris, Berlin, Prague, Istanbul, Karachi, Tokyo: from west to east. */
+const sideBySide = [0, 213, 427, 640, 853, 1067].map((x) => ({ x, y: 0 }));
 
 async function openFront(page: Page, moment = '2027-12-28T10:00:00Z') {
   await page.clock.install({ time: new Date(moment) });
@@ -18,37 +18,39 @@ async function openFront(page: Page, moment = '2027-12-28T10:00:00Z') {
 
 test('every city shows its own time and light, and both go on', async ({ page }) => {
   await openFront(page, '2027-12-28T03:30:20Z');
-  await expect(page.locator('[data-time]')).toHaveText(['04:30', '04:30', '06:30', '08:30', '12:30']);
-  await expect.poll(() => light(page)).toEqual([0, 0, 0, 1, 1]);
+  await expect(page.locator('[data-band] h2')).toHaveText(['Paris', 'Berlin', 'Prague', 'Istanbul', 'Karachi', 'Tokyo']);
+  await expect(page.locator('[data-time]')).toHaveText(['04:30', '04:30', '04:30', '06:30', '08:30', '12:30']);
+  await expect.poll(() => light(page)).toEqual([0, 0, 0, 0, 1, 1]);
   await page.clock.runFor(60_000);
-  await expect(page.locator('[data-time]')).toHaveText(['04:31', '04:31', '06:31', '08:31', '12:31']);
+  await expect(page.locator('[data-time]')).toHaveText(['04:31', '04:31', '04:31', '06:31', '08:31', '12:31']);
   await page.clock.fastForward('10:30:00');
-  await expect(page.locator('[data-time]')).toHaveText(['15:01', '15:01', '17:01', '19:01', '23:01']);
-  await expect.poll(async () => (await light(page)).slice(2)).toEqual([1, 0, 0]);
+  await expect(page.locator('[data-time]')).toHaveText(['15:01', '15:01', '15:01', '17:01', '19:01', '23:01']);
+  await expect.poll(async () => (await light(page)).slice(3)).toEqual([1, 0, 0]);
 });
 
 test('bands stand side by side on a wide screen and on top of each other on a phone', async ({ page }) => {
   await openFront(page);
   expect(await begins(page)).toEqual(sideBySide);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect.poll(() => begins(page)).toEqual([0, 169, 338, 506, 675].map((y) => ({ x: 0, y })));
+  await expect.poll(() => begins(page)).toEqual([0, 141, 281, 422, 563, 703].map((y) => ({ x: 0, y })));
 });
 
 test('a band widens under the cursor, and gives way again', async ({ page }) => {
   await page.goto('/');
   await page.mouse.move(200, 400);
-  await expect.poll(async () => (await begins(page))[1]!.x).toBeGreaterThan(320);
+  await expect.poll(async () => (await begins(page))[1]!.x).toBeGreaterThan(270);
   await page.mouse.move(1200, 400);
-  await expect.poll(async () => (await begins(page))[1]!.x).toBeLessThan(245);
+  await expect.poll(async () => (await begins(page))[1]!.x).toBeLessThan(205);
 });
 
 // Each is opened in the light its story does not begin in, so that light has to turn.
 for (const [name, index, path, start, moment, begins] of [
-  ['Berlin', 0, '/berlin', '04:00', '2027-12-28T11:00:00Z', '0'],
-  ['Prague', 1, '/prague', '06:40', '2027-12-28T11:00:00Z', '0'],
-  ['Istanbul', 2, '/istanbul', '17:50', '2027-12-28T22:00:00Z', '1'],
-  ['Karachi', 3, '/karachi', '04:45', '2027-12-28T08:00:00Z', '0'],
-  ['Tokyo', 4, '/tokyo', '15:20', '2027-12-28T15:00:00Z', '1'],
+  ['Paris', 0, '/paris', '05:10', '2027-12-28T11:00:00Z', '0'],
+  ['Berlin', 1, '/berlin', '04:00', '2027-12-28T11:00:00Z', '0'],
+  ['Prague', 2, '/prague', '06:40', '2027-12-28T11:00:00Z', '0'],
+  ['Istanbul', 3, '/istanbul', '17:50', '2027-12-28T22:00:00Z', '1'],
+  ['Karachi', 4, '/karachi', '04:45', '2027-12-28T08:00:00Z', '0'],
+  ['Tokyo', 5, '/tokyo', '15:20', '2027-12-28T15:00:00Z', '1'],
 ] as const) {
   test(`${name} opens to the whole screen, and its clock runs to the start of the story`, async ({ page }) => {
     await page.clock.setFixedTime(new Date(moment));
@@ -92,7 +94,8 @@ for (const [name, index, path, start, moment, begins] of [
         return sharp(await page.screenshot()).removeAlpha().raw().toBuffer();
       };
       await openStory(page, path);
-      await page.addStyleTag({ content: '[data-opening], .bar, .shade, .words { visibility: hidden !important; }' });
+      // The ground under the words is part of them, except in Paris, where it stands on its own.
+      await page.addStyleTag({ content: '[data-opening], .bar, .shade, .words, .footing { visibility: hidden !important; }' });
       await page.waitForLoadState('networkidle');
       const story = await picture();
       await page.goto('/', { waitUntil: 'networkidle' });
@@ -150,14 +153,18 @@ for (const [width, height] of [[1280, 800], [390, 844], [844, 390], [320, 568], 
       await page.setViewportSize({ width, height });
       await openFront(page, moment);
       const words = await page.locator('h1, header a, h2, [data-time]').all();
-      expect(words).toHaveLength(12);
+      expect(words).toHaveLength(14);
+      // The smallest phone scrolls a little. Places are measured on the page, not on the screen.
+      const tall = await page.evaluate(() => document.documentElement.scrollHeight);
       const boxes: { x: number; y: number; width: number; height: number }[] = [];
       for (const word of words) {
+        await word.scrollIntoViewIfNeeded();
         expect(await contrastOf(page, word)).toBeGreaterThan(4.5);
         const box = (await word.boundingBox())!;
+        box.y += await page.evaluate(() => scrollY);
         expect(box.x).toBeGreaterThanOrEqual(0);
         expect(box.x + box.width).toBeLessThanOrEqual(width);
-        expect(box.y + box.height).toBeLessThanOrEqual(height);
+        expect(box.y + box.height).toBeLessThanOrEqual(tall);
         boxes.push(box);
       }
       boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => expect(a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height - 1 && b.y < a.y + a.height - 1).toBe(false)));
@@ -171,9 +178,10 @@ test('nothing is cut off or overlaps with text twice as large', async ({ page })
     await page.goto('/');
     await page.addStyleTag({ content: 'html { font-size: 200% }' });
     await page.waitForTimeout(700);
+    const tall = await page.evaluate(() => document.documentElement.scrollHeight);
     const boxes = await page.locator('h1, header a, h2, [data-time]').evaluateAll((all) => all.map((word) => { const { x, y, right, bottom } = word.getBoundingClientRect(); return { x, y, right, bottom }; }));
     boxes.forEach((a, i) => {
-      expect(a.x >= 0 && a.right <= width && a.bottom <= height).toBe(true);
+      expect(a.x >= 0 && a.right <= width && a.bottom <= tall).toBe(true);
       boxes.slice(i + 1).forEach((b) => expect(a.x < b.right && b.x < a.right && a.y < b.bottom - 1 && b.y < a.bottom - 1).toBe(false));
     });
   }
@@ -181,7 +189,7 @@ test('nothing is cut off or overlaps with text twice as large', async ({ page })
 
 test.describe('with reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
-  for (const city of ['karachi', 'istanbul']) test(`${city} fades in without anything moving`, async ({ page }) => {
+  for (const city of ['karachi', 'istanbul', 'paris']) test(`${city} fades in without anything moving`, async ({ page }) => {
     await page.clock.setFixedTime(new Date('2027-12-28T22:00:00Z'));
     await page.goto('/');
     await page.evaluate(() => {
@@ -204,7 +212,7 @@ test.describe('with reduced motion', () => {
     });
     await page.locator(`[data-band="${city}"] h2`).dispatchEvent('click', { detail: 1 });
     await expect(page).toHaveURL(new RegExp(`/${city}$`));
-    expect(await page.evaluate(() => sessionStorage.getItem('seen'))).toBe('5');
+    expect(await page.evaluate(() => sessionStorage.getItem('seen'))).toBe('6');
     expect(await page.evaluate(() => sessionStorage.getItem('day'))).toBe(city === 'istanbul' ? '1' : 'none');
     expect(Number(await page.evaluate(() => sessionStorage.getItem('between')))).toBeGreaterThan(3);
   });
@@ -274,8 +282,8 @@ test.describe('when the story does not come', () => {
   });
 });
 
-// A place in each street that is bright in every frame, also under the shade of the title: Berlin's right lamp, Istanbul's evening sky, Prague's lamp and Tokyo's gray sky.
-for (const [city, left, top, bright] of [['berlin', 1170, 458, 110], ['istanbul', 905, 270, 110], ['prague', 893, 452, 45], ['tokyo', 700, 300, 110]] as const) test(`on a slow first visit to ${city} the street stays in view until the story has drawn its own`, async ({ page }) => {
+// A place in each street that is bright in every frame, also under the shade of the title: Berlin's right lamp, Istanbul's evening sky, Prague's lamp, Tokyo's gray sky and a chimney in Paris.
+for (const [city, left, top, bright] of [['berlin', 1170, 458, 110], ['istanbul', 905, 270, 110], ['prague', 893, 452, 45], ['tokyo', 700, 300, 110], ['paris', 904, 288, 45]] as const) test(`on a slow first visit to ${city} the street stays in view until the story has drawn its own`, async ({ page }) => {
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(500);
@@ -410,7 +418,7 @@ test('a city opens from where it is on a page that has been scrolled', async ({ 
     const look = () => { seen.push(band.getBoundingClientRect().top); requestAnimationFrame(look); };
     document.addEventListener('click', look, { once: true, capture: true });
   });
-  await page.route('**/{berlin,prague,istanbul,karachi,tokyo}', () => {});
+  await page.route('**/{paris,berlin,prague,istanbul,karachi,tokyo}', () => {});
   await band.locator('h2').click({ noWaitAfter: true });
   await expect.poll(() => band.evaluate((one) => one.getBoundingClientRect().top)).toBeLessThan(before - 5); // On its way.
   const seen = await page.evaluate(() => (window as unknown as { seen: number[] }).seen);

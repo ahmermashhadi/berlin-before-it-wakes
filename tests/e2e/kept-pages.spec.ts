@@ -4,7 +4,7 @@ import { clock } from './helpers.ts';
 // Playwright turns off the browser's memory for left pages. Readers have it on.
 test.use({ launchOptions: { ignoreDefaultArgs: ['--disable-back-forward-cache'] } });
 
-for (const [city, start] of [['karachi', '04:45'], ['istanbul', '17:50'], ['tokyo', '15:20'], ['prague', '06:40']] as const) test(`a front page the browser has kept shows all cities again after ${city}`, async ({ page }) => {
+for (const [city, start] of [['karachi', '04:45'], ['istanbul', '17:50'], ['tokyo', '15:20'], ['prague', '06:40'], ['paris', '05:10']] as const) test(`a front page the browser has kept shows all cities again after ${city}`, async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => addEventListener('pageshow', (event) => (document.documentElement.dataset.kept = String(event.persisted))));
   await page.locator(`[data-band="${city}"] h2`).click();
