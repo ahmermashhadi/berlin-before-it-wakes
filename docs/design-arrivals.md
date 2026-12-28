@@ -1,6 +1,6 @@
 # The page between the cities
 
-**Status:** approach A at `/` was chosen by the user on 2026-12-28 and built on branch `build/front-door`.
+**Status:** approach A at `/` was chosen by the user on 2026-12-28 and merged the same day.
 
 ## Intent
 
