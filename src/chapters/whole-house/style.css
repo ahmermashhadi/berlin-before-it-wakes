@@ -8,4 +8,7 @@
 @media (orientation: landscape) {
   [data-city='paris'] :is([data-chapter='0030'], [data-chapter='0130']) .stage .words { background: radial-gradient(72% 100% at 0 100%, rgb(var(--shade) / 0.92), rgb(var(--shade) / 0.8) 62%, transparent); }
 }
-html:not(.story-on) .whole { display: none; }
+/* Without JavaScript the whole house simply stands there. */
+html:not(.story-on) .house { height: 58svh; bottom: 30svh; }
+html:not(.story-on) .earth { border-top-width: 1svh; }
+@media (orientation: landscape) { html:not(.story-on) .house { left: 66%; height: 90svh; bottom: 5svh; } }

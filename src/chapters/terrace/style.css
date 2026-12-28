@@ -1,3 +1,5 @@
+/* Keeps the order of the two rows to themselves, below the words. */
+.chairs { position: absolute; inset: 0; isolation: isolate; }
 /* The words have the left side of a wide screen, and the lower part of an upright one. The chairs keep to the rest. */
 .chair {
   --left: calc(51vw + var(--column) * 7.7vw + var(--row) * 2.6vw);
@@ -5,7 +7,7 @@
   position: absolute; z-index: var(--row); left: var(--left); bottom: calc(23svh - var(--row) * 13svh); width: min(7.2vw, 17svh); aspect-ratio: 100 / 130; overflow: visible; opacity: 0;
 }
 @media (orientation: portrait) {
-  .chair { --left: calc(2vw + var(--column) * 14.4vw + var(--row) * 5vw); bottom: calc(38svh - var(--row) * 7svh); width: 17vw; }
+  .chair { --left: calc(2vw + var(--column) * 14.4vw + var(--row) * 5vw); bottom: calc(35.5svh - var(--row) * 7svh); width: 17vw; }
 }
 @media (orientation: landscape) {
   .stage.stage-terrace[data-tone='day'] .words { background: radial-gradient(74% 100% at 0 100%, rgb(var(--shade-day) / 0.95), rgb(var(--shade-day) / 0.88) 66%, transparent); }

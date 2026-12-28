@@ -70,6 +70,7 @@ for (const { city, starts, times } of cities) {
             await scrollToPosition(page, startOf(chapter.id) + chapter.screens * progress);
             await page.waitForTimeout(chapter.id === city.peopleChapter ? 700 : 300); // The ground has changed, and the cards have arrived.
             expect(await contrastOf(page, await inkOf(page)), `clock at ${progress}`).toBeGreaterThan(4.5);
+            if (chapter.level) expect(await contrastOf(page, page.locator(`[data-level="${await (await inkOf(page)).getAttribute('data-ink')}"]`)), `level at ${progress}`).toBeGreaterThan(4.5);
             for (const text of await page.locator(`[data-chapter="${chapter.id}"] :is(.words h2, [data-line], .card-name, .card-role)`).all()) {
               const shown = await text.evaluate((element) => Number(getComputedStyle(element).opacity));
               if (shown > 0.95 && (await text.isVisible())) expect(await contrastOf(page, text), `${await text.textContent()} at ${progress}`).toBeGreaterThan(4.5);

@@ -18,7 +18,7 @@ const { chapter, scene, order, linesFrom } = Astro.props;
     <slot />
     <div class="words">
       <slot name="above" />
-      {chapter.level && <p class="chapter-level">{chapter.level}</p>}
+      {chapter.level && chapter.level !== chapter.title && <p class="chapter-level">{chapter.level}</p>}
       <h2 id={`title-${chapter.id}`} tabindex="-1">{chapter.title}</h2>
       <div class="lines"><slot name="lines">{chapter.lines.map((line) => <p data-line>{line}</p>)}</slot></div>
       <slot name="below" />

@@ -48,6 +48,9 @@ const { city } = Astro.props;
   /* Keeps the clock readable over any picture. */
   .shade { position: fixed; z-index: 15; inset: 0 0 auto; height: 11rem; pointer-events: none; background: linear-gradient(rgb(var(--shade) / 0.78), rgb(var(--shade) / var(--shade-middle, 0.5)) 40%, transparent); }
   .shade-day { opacity: 0; background: linear-gradient(rgb(var(--shade-day) / 0.92), rgb(var(--shade-day) / var(--shade-middle, 0.6)) 40%, transparent); }
+  /* In Paris a second line stands under the clock. */
+  :global([data-city='paris']) .shade { height: 13rem; background: linear-gradient(rgb(var(--shade) / 0.8), rgb(var(--shade) / 0.76) 52%, transparent); }
+  :global([data-city='paris']) .shade-day { background: linear-gradient(rgb(var(--shade-day) / 0.92), rgb(var(--shade-day) / 0.8) 52%, transparent); }
   :global([data-begins='day']) .shade { opacity: 0; }
   :global([data-begins='day']) .shade-day { opacity: 1; }
   :global(html:not(.story-on)) .shade { display: none; }

@@ -1,2 +1,11 @@
 .evening { opacity: 0; }
 html:not(.story-on) .evening { display: none; }
+/* Two of the names are long, and a level stands under the clock. */
+@media (max-width: 640px) and (max-height: 620px) and (orientation: portrait) {
+  [data-city='paris'].story-on .stage-the-early .card-picture { height: 14svh; }
+  [data-city='paris'].story-on .stage-the-early .cards { padding-top: 6.25rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  [data-city='paris'].story-on .stage-the-early .cards { padding-top: 7.25rem; }
+  [data-city='paris'].story-on .stage-the-early .card-picture { height: 23svh; }
+}

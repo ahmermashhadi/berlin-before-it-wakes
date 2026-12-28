@@ -237,6 +237,41 @@ test.describe('Second floor', () => {
     }
   });
 
+  test('no key stays down once the cursor is gone', async ({ page }) => {
+    await openStory(page, '/paris');
+    await at(page, 0);
+    const box = (await boxes(page, '[data-key]'))[12]!;
+    const key = [box.left + box.width / 2, box.top + 60] as const;
+    await page.mouse.move(...key);
+    expect(await down(page)).toEqual([12]);
+    // The chapter leaves, the cursor moves, and the chapter comes back.
+    await scrollToPosition(page, 15.5);
+    await page.mouse.move(600, 200);
+    await at(page, 0);
+    expect(await down(page)).toEqual([]);
+    // The cursor leaves the window.
+    await page.mouse.move(...key);
+    await page.evaluate(() => document.documentElement.dispatchEvent(new PointerEvent('pointerleave')));
+    expect(await down(page)).toEqual([]);
+    // The menu lies over the piano.
+    await page.mouse.move(600, 200);
+    await page.locator('[data-clock]').click();
+    await page.mouse.move(...key);
+    expect(await down(page)).toEqual([]);
+  });
+
+  test('the teacher can be seen on an upright phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openStory(page, '/paris');
+    await at(page, 0.5);
+    const [room] = await boxes(page, '[data-chapter="1500"] .plate');
+    const teacher = room!.left + room!.width * (1700 / 2400);
+    expect(teacher).toBeGreaterThan(60);
+    expect(teacher).toBeLessThan(330);
+    expect(room!.left).toBeLessThanOrEqual(0);
+    expect(room!.right).toBeGreaterThanOrEqual(390);
+  });
+
   test.describe('with reduced motion', () => {
     still();
     test('a key changes its color and does not move', async ({ page }) => {
@@ -509,4 +544,62 @@ test.describe('The whole house', () => {
       expect(sizes.size).toBe(1);
     });
   });
+});
+
+test('a turned or narrowed screen gets its own layout at once', async ({ page }) => {
+  for (const [position, selector, from, to] of [
+    [28.5, '[data-house]', [390, 844], [844, 390]],
+    [28.5, '[data-house]', [1280, 800], [600, 800]],
+    [14.6, '[data-flight]', [3440, 1000], [1000, 1000]],
+  ] as const) {
+    await page.setViewportSize({ width: from[0], height: from[1] });
+    await openStory(page, '/paris');
+    await scrollToPosition(page, position);
+    await page.setViewportSize({ width: to[0], height: to[1] });
+    await page.waitForTimeout(400);
+    const look = async () => (await boxes(page, selector)).map(({ left, top, width }) => [left, top, width].map(Math.round));
+    const turned = await look();
+    await scrollToPosition(page, position + 0.3);
+    await scrollToPosition(page, position);
+    const scrolled = await look();
+    turned.flat().forEach((value, i) => expect(Math.abs(value - scrolled.flat()[i]!), `${from} to ${to}`).toBeLessThanOrEqual(3));
+  }
+});
+
+test('the four leave room for the words and the level on the smallest screens', async ({ page }) => {
+  for (const [width, height] of [[320, 568], [844, 390]] as const) {
+    await page.setViewportSize({ width, height });
+    await openStory(page, '/paris');
+    for (const progress of [0.05, 0.3, 0.6, 0.95]) {
+      await scrollToPosition(page, 20 + 4 * progress);
+      await page.waitForTimeout(700);
+      const title = await page.locator('[data-chapter="2140"] h2').evaluate((element) => element.getBoundingClientRect().top);
+      const [level] = await boxes(page, '[data-level="light"]');
+      for (const card of await boxes(page, '.card')) {
+        expect(card.bottom, `${width}x${height} at ${progress}`).toBeLessThanOrEqual(title);
+        expect(card.right <= level!.left || card.top >= level!.bottom, `level at ${width}x${height}, ${progress}`).toBe(true);
+      }
+    }
+  }
+});
+
+test('enlarged words are never behind the chairs, and the chairs stand on the pavement', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openStory(page, '/paris');
+  await scrollToPosition(page, 19.5);
+  const pavement = await page.locator('[data-chapter="1930"] .plate').evaluate((plate) => { const { top, height } = plate.getBoundingClientRect(); return top + height * (848 / 1350); });
+  for (const chair of await boxes(page, '[data-chair]')) expect(chair.bottom).toBeGreaterThanOrEqual(pavement);
+  expect(await page.locator('.chairs').evaluate((chairs) => getComputedStyle(chairs).isolation)).toBe('isolate');
+});
+
+test('without JavaScript every chapter says its level once, and the whole house is shown', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/paris');
+  for (const words of await page.locator('.words').all()) {
+    const said = await words.locator('.chapter-level, h2').allTextContents();
+    expect(new Set(said).size).toBe(said.length);
+  }
+  await expect(page.locator('[data-house] img')).toBeVisible();
+  await context.close();
 });

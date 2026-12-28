@@ -168,9 +168,14 @@ export function createStory(chapters: Chapter[]): Story {
   // The reader's own scrolling always wins.
   addEventListener('wheel', () => (gliding = null), { passive: true });
 
+  let width = innerWidth;
   addEventListener('resize', () => {
     const height = ruler.getBoundingClientRect().height;
-    if (height === screen) return;
+    if (height === screen && innerWidth === width) return;
+    width = innerWidth;
+    // Scenes may measure the screen, so each one draws itself again although the position is the same.
+    acts.forEach((act) => (act.local = NaN));
+    if (height === screen) return render();
     screen = height;
     lenis?.resize();
     moveTo(position);

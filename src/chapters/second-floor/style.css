@@ -5,3 +5,5 @@
 .sharp { position: absolute; z-index: 1; top: 0; width: 4%; height: 38%; margin-left: -2%; border-radius: 0 0 0.3rem 0.3rem; background: linear-gradient(90deg, #3a3a44, #22222a 30% 80%, #15151b); }
 @media (prefers-reduced-motion: reduce) { .key[data-down='true'] { transform: none; } }
 html:not(.story-on) .keyboard { display: none; }
+/* An upright screen shows the teacher too, not only the sheet music. */
+@media (orientation: portrait) { .stage-second-floor .plate { translate: -12% 0; } }

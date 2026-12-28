@@ -17,18 +17,27 @@ export function secondFloor(stage: HTMLElement): ChapterMotion {
     touched = now;
     draw();
   };
-  const move = (event: PointerEvent) => event.pointerType !== 'touch' && play(event);
-  const lift = (event: PointerEvent) => {
-    if (event.pointerType !== 'touch') return;
+  const letGo = () => {
     touched = null;
     draw();
   };
+  const move = (event: PointerEvent) => {
+    if (event.pointerType === 'touch') return;
+    // The menu and the people open over the piano.
+    if (event.target instanceof Element && event.target.closest('dialog')) letGo();
+    else play(event);
+  };
+  const lift = (event: PointerEvent) => {
+    if (event.pointerType === 'touch') letGo();
+  };
+  document.documentElement.addEventListener('pointerleave', letGo);
   addEventListener('pointermove', move, { passive: true });
   stage.addEventListener('pointerdown', play, { passive: true });
   addEventListener('pointerup', lift);
   addEventListener('pointercancel', lift);
 
   return {
+    leave: letGo,
     update(progress) {
       const now = keyAt(progress);
       if (now === played && keys[0]!.dataset.down) return;
@@ -36,6 +45,7 @@ export function secondFloor(stage: HTMLElement): ChapterMotion {
       draw();
     },
     destroy() {
+      document.documentElement.removeEventListener('pointerleave', letGo);
       removeEventListener('pointermove', move);
       removeEventListener('pointerup', lift);
       removeEventListener('pointercancel', lift);
