@@ -13,6 +13,7 @@ const { city } = Astro.props;
 ---
 
 <Base city={city.id} begins={beginsBy(city.turns)} title={city.title} description={city.description}>
+  <slot name="head" slot="head" />
   <script is:inline slot="head">
     // Set before the first paint. If the story never starts, fall back to the plain page.
     document.documentElement.classList.add('story-on');

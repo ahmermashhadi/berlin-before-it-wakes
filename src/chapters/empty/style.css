@@ -18,7 +18,7 @@ html:not(.story-on) .until { display: none; }
 .opening { z-index: 1; pointer-events: none; background: linear-gradient(100deg, rgb(var(--shade) / 0.88), rgb(var(--shade) / 0.62) 45%, transparent 85%); }
 /* A street by day: dark words on light. */
 .stage-empty[data-tone='day'] { background: var(--morning); }
-.stage-empty[data-tone='day'] .opening { color: var(--dark); background: linear-gradient(100deg, rgb(var(--shade-day) / 0.92), rgb(var(--shade-day) / 0.74) 45%, transparent 85%); }
+.stage-empty[data-tone='day'] .opening { color: var(--dark); background: linear-gradient(100deg, rgb(var(--shade-day) / 0.88), rgb(var(--shade-day) / 0.6) 40%, transparent 75%); }
 html:not(.story-on) .opening { position: relative; min-height: 100svh; background: rgb(0 0 0 / 0.55); }
 /* Larger than the screen, so moving layers never show an edge. */
 .street .plate { width: max(116vw, 206.2svh); height: max(116svh, 65.25vw); margin-left: calc(max(116vw, 206.2svh) / -2); margin-top: calc(max(116svh, 65.25vw) / -2); }

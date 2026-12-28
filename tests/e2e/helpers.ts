@@ -20,6 +20,8 @@ export const clock = (page: Page) => page.locator('[data-clock] [data-ink="light
 
 export const openKarachi = (page: Page, hash = '') => openStory(page, `/karachi${hash}`);
 
+export const openIstanbul = (page: Page, hash = '') => openStory(page, `/istanbul${hash}`);
+
 const luminance = (color: number[]) => {
   const [r, g, b] = color.map((value) => (value / 255 <= 0.03928 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;

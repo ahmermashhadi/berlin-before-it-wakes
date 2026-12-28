@@ -35,6 +35,23 @@
   --shade-middle: 0.72;
 }
 
+/* Blue-black water, copper evenings and silver mornings. */
+[data-city='istanbul'] {
+  --night: #071318;
+  --blue: #14333c;
+  --card: #14333c;
+  --market: linear-gradient(#071318, #0e2830);
+  --lamp: #f2a65a;
+  --morning: #dfe6e8;
+  --light: #f1f3ee;
+  --dark: #14252b;
+  --menu: rgb(6 17 21 / 0.97);
+  --people: linear-gradient(#0c2229, #1c4550);
+  --shade: 3 12 16;
+  --shade-day: 248 226 205;
+  --shade-middle: 0.72;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html {
   background: var(--night);

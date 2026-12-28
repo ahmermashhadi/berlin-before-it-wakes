@@ -1,0 +1,33 @@
+---
+// First, because it brings the global styles, which the scenes override.
+import StoryPage from '../../components/StoryPage.astro';
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import Empty from '../../chapters/empty/Chapter.astro';
+import TheEarly from '../../chapters/the-early/Chapter.astro';
+import { front } from '../../content/front.ts';
+import { istanbul } from '../../content/istanbul/index.ts';
+
+const at = (order: number) => ({ chapter: istanbul.chapters[order]!, order });
+/** Chapters whose scenes are not built yet show their first picture. */
+const plain = [1, 2, 3, 4, 5, 6, 7];
+---
+
+<StoryPage city={istanbul}>
+  <!-- Not linked from anywhere until the story is complete. -->
+  <meta slot="head" name="robots" content="noindex" />
+  <Empty {...at(0)} windows={istanbul.windows} title={istanbul.title} hint={istanbul.hint} until={front.streets.istanbul.day} />
+  {
+    plain.map((order) => (
+      <ChapterShell {...at(order)} scene="plain">
+        <div class="plate"><Media media={istanbul.chapters[order]!.media[0]!} /></div>
+      </ChapterShell>
+    ))
+  }
+  <TheEarly {...at(8)} city={istanbul} />
+  <Empty {...at(9)} windows={istanbul.windows} />
+</StoryPage>
+
+<script>
+  import '../../istanbul-page.ts';
+</script>

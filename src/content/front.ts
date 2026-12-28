@@ -1,6 +1,6 @@
 import type { Media } from './types.ts';
 
-/** Words and pictures of the front page. The street of each city, from the same place at noon and at night. */
+/** Words and pictures of the front page. The street of each city, from the same place by day and at night. One of the two is the first view of its story. */
 export const front = {
   title: 'Two cities, right now',
   description: 'Scroll stories of cities, through one day each. This is what time it is in them.',
@@ -9,6 +9,7 @@ export const front = {
   streets: {
     berlin: { day: '/media/front/berlin-day.webp', night: '/media/front/berlin-night.webp' },
     karachi: { day: '/media/front/karachi-day.webp', night: '/media/front/karachi-night.webp' },
+    istanbul: { day: '/media/front/istanbul-day.webp', night: '/media/front/istanbul-night.webp' },
   },
 };
 

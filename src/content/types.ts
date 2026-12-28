@@ -34,10 +34,10 @@ export type Turn = { from: number; to: number; into: 'day' | 'night' };
 export type Place = { latitude: number; longitude: number };
 
 export type City = {
-  id: 'berlin' | 'karachi';
+  id: 'berlin' | 'karachi' | 'istanbul';
   name: string;
   /** Address of the city's story, and the beginning of its people's. */
-  path: '/berlin' | '/karachi';
+  path: '/berlin' | '/karachi' | '/istanbul';
   title: string;
   description: string;
   /** Shown under the title. */

@@ -2,15 +2,18 @@
 import '@fontsource/barlow-condensed/500.css';
 import '@fontsource/barlow-condensed/600.css';
 import './global.css';
+import type { City } from '../content/types.ts';
 
 interface Props {
   /** Sets the colors. */
-  city?: 'berlin' | 'karachi';
+  city?: City['id'];
   /** The light its story opens in. Decides the ink of the clock until the script runs. */
   begins?: 'day' | 'night';
   title: string;
   description: string;
 }
+/** The color of --night. */
+const theme = { berlin: '#070c1a', karachi: '#06181b', istanbul: '#071318' };
 const { city = 'berlin', begins, title, description } = Astro.props;
 ---
 
@@ -19,7 +22,7 @@ const { city = 'berlin', begins, title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content={city === 'karachi' ? '#06181b' : '#070c1a'} />
+    <meta name="theme-color" content={theme[city]} />
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>

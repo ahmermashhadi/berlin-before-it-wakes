@@ -1,10 +1,11 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { berlin } from '../../src/content/berlin/index.ts';
+import { istanbul } from '../../src/content/istanbul/index.ts';
 import { karachi } from '../../src/content/karachi/index.ts';
 
 const { chapters, people } = berlin;
-const cities = [berlin, karachi];
+const cities = [berlin, karachi, istanbul];
 
 test('chapters follow the approved times and lengths', () => {
   expect(chapters.map((c) => [c.slug, c.startMinute, c.screens])).toEqual([
@@ -69,12 +70,39 @@ for (const city of cities) {
   });
 }
 
-test('Berlin and Karachi are equally long', () => {
+test('all stories are equally long', () => {
   const length = (city: (typeof cities)[number]) => city.chapters.reduce((sum, chapter) => sum + chapter.screens, 0);
-  expect(length(berlin)).toBe(length(karachi));
+  expect(cities.map(length)).toEqual([29.5, 29.5, 29.5]);
 });
 
 test('Berlin lives next to the other cities', () => {
   expect(berlin.path).toBe('/berlin');
   expect(berlin.peopleChapter).toBe('0615');
+});
+
+test('Istanbul follows the approved times and lengths', () => {
+  expect(istanbul.chapters.map((c) => [c.id, c.slug, c.startMinute, c.screens])).toEqual([
+    ['1750', 'last-light', 1070, 2.5],
+    ['1820', 'the-crossing', 1100, 4],
+    ['1945', 'the-lines', 1185, 3.5],
+    ['2115', 'the-table', 1275, 3],
+    ['2330', 'last-boat', 1410, 2],
+    ['0200', 'the-strait', 1560, 3],
+    ['0340', 'soup', 1660, 3],
+    ['0520', 'rings', 1760, 2.5],
+    ['0700', 'first-boat', 1860, 4],
+    ['0740', 'the-same-street', 1900, 2],
+  ]);
+  expect(istanbul.people.map((p) => p.slug)).toEqual(['deckhand', 'angler', 'soup-cook', 'simit-seller']);
+  expect(istanbul.peopleChapter).toBe('0700');
+});
+
+test('the typeface has every letter of the stories', () => {
+  const ranges = [...readFileSync('node_modules/@fontsource/barlow-condensed/500.css', 'utf8').matchAll(/unicode-range:\s*([^;]+);/g)]
+    .flatMap(([, list]) => list!.split(','))
+    .map((range) => range.trim().replace('U+', '').split('-').map((code) => parseInt(code, 16)))
+    .map(([from, to]) => [from!, to ?? from!] as const);
+  const texts = cities.flatMap((city) => [city.name, city.title, ...city.chapters.flatMap((c) => [c.title, ...c.lines]), ...city.people.flatMap((p) => [p.name, p.role, p.text])]).join('') + 'ğĞıİşŞçÇöÖüÜ';
+  const missing = [...new Set(texts)].filter((letter) => !ranges.some(([from, to]) => letter.codePointAt(0)! >= from && letter.codePointAt(0)! <= to));
+  expect(missing).toEqual([]);
 });

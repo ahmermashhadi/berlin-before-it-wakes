@@ -67,6 +67,8 @@ const { chapter, scene, order, linesFrom } = Astro.props;
   .stage[data-tone='bulbs'] { --shade: 10 5 2; background: #0a0502; }
   /* Karachi's pictures are busier behind the chapter names. */
   [data-city='karachi'] .stage:not([data-tone]) .words, [data-city='karachi'] .stage[data-tone='bulbs'] .words { background: linear-gradient(to top, rgb(var(--shade) / 0.9), rgb(var(--shade) / 0.74) 55%, transparent); }
+  /* Istanbul's evening keeps its copper. */
+  [data-city='istanbul'] .stage[data-tone='day'] .words { background: linear-gradient(to top, rgb(var(--shade-day) / 0.92), rgb(var(--shade-day) / 0.78) 60%, transparent); }
   .words h2 { font-size: 1.375rem; letter-spacing: 0; color: var(--lamp); margin-bottom: 0.6rem; }
   .stage:is([data-tone='day'], [data-tone='noon']) .words h2 { color: #7f3608; }
   .words p {
