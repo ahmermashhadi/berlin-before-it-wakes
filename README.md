@@ -2,11 +2,11 @@
 
 The folder and package still carry the first title, Berlin before it wakes.
 
-**Goal:** cinematic scroll stories of cities: one day in Berlin from 04:00 to 22:00 at `/berlin`, one night in Istanbul from 17:50 to 07:40 at `/istanbul`, and one full day in Karachi at `/karachi`. The front page at `/` shows every city in the time and light it has right now.
+**Goal:** cinematic scroll stories of cities: one day in Berlin from 04:00 to 22:00 at `/berlin`, the shortest day in Prague from 06:40 to 23:30 at `/prague`, one night in Istanbul from 17:50 to 07:40 at `/istanbul`, one full day in Karachi at `/karachi`, and one night in Tokyo from 15:20 to 04:50 at `/tokyo`. The front page at `/` shows every city in the time and light it has right now.
 **Status:** active
 **Started:** 2026-12-27
 
-See [the design](docs/design.md), [the story and shoot plan](docs/story.md), [the build plan](docs/plan.md), [Berlin's day after 07:00](docs/design-berlin-day.md) [the front page](docs/design-arrivals.md) and [Istanbul](docs/design-istanbul.md).
+See [the design](docs/design.md), [the story and shoot plan](docs/story.md), [the build plan](docs/plan.md), [Berlin's day after 07:00](docs/design-berlin-day.md), [the front page](docs/design-arrivals.md), [Istanbul](docs/design-istanbul.md), [Tokyo](docs/design-tokyo.md) and [Prague](docs/design-prague.md).
 
 ## Run it
 
@@ -24,7 +24,7 @@ Every picture and sound is a drawn or generated stand-in. To swap one, save your
 
 | Chapter | Files | Notes |
 |---|---|---|
-| Front page | `front/<city>-day`, `<city>-night` | 2400x1350, same tripod position. The picture the story begins with (day for Istanbul, night for the others) must match its first view, or the street jumps when the story takes over |
+| Front page | `front/<city>-day`, `<city>-night` | 2400x1350, same tripod position. The picture the story begins with (day for Istanbul and Tokyo, night for the others) must match its first view, or the street jumps when the story takes over |
 | Empty | `empty/sky`, `far`, `houses`, `street` | Four layers, 2400x1350. All but `sky` need a transparent background. Window positions are in `src/content/berlin/windows.ts` |
 | First train | `first-train/viaduct`, `train` | `train` is one long side view, 4800x1000, filling its frame from top to bottom |
 | Market | `market/01` to `09` | Any proportions; pictures are cropped to fit |
@@ -69,11 +69,41 @@ Istanbul's files are in `public/media/istanbul/`:
 | First boat | `first-boat/night`, `day` | Same tripod position |
 | The four | `people/<name>`, `people/<name>-1` and so on | As in Berlin |
 
+Tokyo's files are in `public/media/tokyo/`:
+
+| Chapter | Files | Notes |
+|---|---|---|
+| Rain, After the rain | `rain/sky`, `far`, `houses`, `street`; the same four in `after-the-rain` | As in Berlin. Both sets from the same tripod position. The rain is part of the picture |
+| Umbrellas | `umbrellas/road` | A crossing from straight above, without people. The umbrellas are drawn in `src/chapters/umbrellas` |
+| Signs | `signs/day`, `night`; `noodles`, `karaoke`, `sake`, `medicine`, `coffee`, `open` | Same tripod position for the first two, without the six signs. Signs are transparent around their edge |
+| Six seats | `six-seats/bar` | Seen from the door. The cloth is drawn in `src/chapters/six-seats` |
+| Almost | `almost/machine`, `cat` | `cat` is square and transparent. The claw is drawn in `src/chapters/almost` |
+| Last train | `last-train/platform`, `city` | `city` repeats sideways, so its edges must match |
+| One light | `one-light/city`, `block`, `lane`, `machine` | Each shows the middle fifth of the one before it, around 50 percent of the width and 45 percent of the height |
+| The flashlight | `the-flashlight/dark`, `lit` | Same tripod position |
+| First train | `first-train/night`, `day` | Same tripod position |
+| The four | `people/<name>`, `people/<name>-1` and so on | As in Berlin |
+
+Prague's files are in `public/media/prague/`:
+
+| Chapter | Files | Notes |
+|---|---|---|
+| Dark, Dark again | `dark/sky`, `far`, `houses`, `street`; the same four in `dark-again` | As in Berlin. Both sets from the same tripod position |
+| The bridge | `the-bridge/fog`, `saint`, `scholar`, `knight`, `angel` | The bridge ends at 50 percent of the width and 44 percent of the height. Statues are transparent, 800x1600 |
+| Late sun | `late-sun/night`, `day` | Same tripod position |
+| The hour | `the-hour/wall`, `dial`, `ring`, `figures` | `dial` and `ring` are square and transparent. `figures` shows twelve in one row, 3600x450. The hands are drawn in `src/chapters/the-hour` |
+| Strings | `strings/workshop` | The puppet is drawn in `src/chapters/strings`, because it moves in parts |
+| Snow | `snow/red`, `white` | Same tripod position |
+| Lamps by hand | `lamps-by-hand/day`, `night`, `lamplighter` | Same tripod position, without the lamps, which are drawn in the page. The top of the wall lies at 68 percent of the height. `lamplighter` is transparent, 600x1200 |
+| Carp | `carp/tub`, `fish` | Seen from straight above. The middle of the tub lies at 50 percent of the width and 42 percent of the height. `fish` is transparent and looks to the right |
+| One table | `one-table/pub` | |
+| The four | `people/<name>`, `people/<name>-1` and so on | As in Berlin |
+
 To use a clip instead of a picture, change its entry in `src/content/` to `{ kind: 'video', src: '...mp4', poster: '...webp', alt: '...' }`. To use another file type, change the path there too. All text is in `src/content/`.
 
 `npm run placeholders` draws only stand-ins that are missing, so it never replaces your footage. Naming part of a path, such as `npm run placeholders market`, redraws every matching picture **even if you have replaced it**.
 
-Karachi's pictures and clips may weigh 6 MB together, and so may Istanbul's. The drawn ones weigh under 2 MB. Real footage will need small files, made for phones, to stay below that.
+The pictures and clips of each city after Berlin may weigh 6 MB together. The drawn ones weigh under 3 MB. Real footage will need small files, made for phones, to stay below that.
 
 Size limits: 1.5 MB before the first view on desktop, 800 KB on phones, 8 MB and 3 MB for the bread frames. `npm run verify` checks them.
 
@@ -93,7 +123,10 @@ Not checked yet: Safari, Firefox and a real phone.
 ## Next
 
 - Check the open facts in Istanbul's design, above all whether large ships pass the strait at night, and let someone who lives there read the words
-- Next cities, in this order: Tokyo, Prague, Paris, Mexico City, Reykjavík
+- Let someone who reads Japanese check the signs in Tokyo, and someone who lives in each city read the words
+- Have the two new cities reviewed independently, as the others were
+- Before filming the lamplighter in Prague, ask the city for the dates: in 2026 the rounds moved from Advent to January
+- Next cities, in this order: Paris, Mexico City, Reykjavík
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
 
@@ -125,6 +158,9 @@ Not checked yet: Safari, Firefox and a real phone.
 - The front page is at `/`, and Berlin moved to `/berlin`. Old links to chapters and people lead on. A link to a chapter needs JavaScript for that
 - The night picture of the front page is also part of each story's page. It stands there until the four layers of the street have loaded, so a slow first visit never goes dark
 - Escape calls off a city that is opening. If its story does not come within eight seconds, the front page returns by itself
+- A story's first paint waits for its second chapter to arrive (`rel="expect"`), and the picture kept from the front page stands before the street in the page. Browsers without this may show a dark moment on a slow connection
+- Tokyo returns to its first street before sunrise, dry and without its umbrellas. Prague returns to its own under deeper snow
+- Prague's snow and carp move by themselves, but only while they are seen. With reduced motion they rest
 - Menus and footers lead to the front page instead of naming every other city
 - Berlin's title stands on its street, not on black, so the street that opens on the front page stays in view
 - A story may begin by day. Istanbul's words then stand on a warm haze, so its evening keeps its copper color
