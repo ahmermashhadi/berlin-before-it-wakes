@@ -2,17 +2,16 @@ import gsap from 'gsap';
 import { clamp } from '../../lib/clock.ts';
 import { hasFinePointer, prefersReducedMotion } from '../../lib/env.ts';
 import type { ChapterMotion } from '../../lib/story.ts';
+import { FLYERS, HANDS } from './flyers.ts';
 
-/** For each kite: who holds it, where it flies (in shares of the screen), how far it leans and how fast it follows. */
+/** For each kite: where it flies (in shares of the screen), how far it leans and how fast it follows. */
 const KITES = [
-  { from: 0.2, x: 0.13, y: 0.34, reach: 0.05, pace: 5 },
-  { from: 0.36, x: 0.36, y: 0.22, reach: 0.09, pace: 2.6 },
-  { from: 0.6, x: 0.56, y: 0.42, reach: 0.06, pace: 4 },
-  { from: 0.7, x: 0.74, y: 0.2, reach: 0.11, pace: 1.8 },
-  { from: 0.84, x: 0.88, y: 0.36, reach: 0.07, pace: 3.2 },
+  { x: 0.13, y: 0.34, reach: 0.05, pace: 5 },
+  { x: 0.36, y: 0.22, reach: 0.09, pace: 2.6 },
+  { x: 0.56, y: 0.42, reach: 0.06, pace: 4 },
+  { x: 0.74, y: 0.2, reach: 0.11, pace: 1.8 },
+  { x: 0.88, y: 0.36, reach: 0.07, pace: 3.2 },
 ];
-/** The people stand this far below the middle, in shares of the picture's height. */
-const GROUND = 0.17;
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
@@ -25,16 +24,16 @@ export function theField(stage: HTMLElement): ChapterMotion {
   /** From -0.5 to 0.5, across the screen and down. */
   const cursor = { x: 0, y: 0 };
   const lean = KITES.map(() => ({ x: 0, y: 0 }));
-  let size = { width: 0, height: 0, ground: 0, kites: [] as number[] };
+  let size = { width: 0, height: 0, field: { width: 0, height: 0 }, kites: [] as number[] };
   let progress = 0;
 
   function draw() {
-    const { width, height } = size;
+    const { width, height, field } = size;
     if (!width) return;
     KITES.forEach((kite, i) => {
       const risen = still ? 1 : 0.25 + 0.75 * easeOut(clamp((progress - i * 0.05) / 0.4));
       const drift = still ? 0 : Math.sin(progress * 9 + i * 2);
-      const hand = { x: kite.from * width, y: size.ground };
+      const hand = { x: width / 2 + (FLYERS[i]! - 0.5) * field.width, y: height / 2 + (HANDS - 0.5) * field.height };
       const x = hand.x + (kite.x * width - hand.x) * risen + (drift * 0.012 + lean[i]!.x * kite.reach * 2) * width;
       const y = hand.y + (kite.y * height - hand.y) * risen + (drift * 0.015 + lean[i]!.y * kite.reach) * height;
       const half = size.kites[i]! / 2;
@@ -61,15 +60,20 @@ export function theField(stage: HTMLElement): ChapterMotion {
     });
     if (moved) draw();
   };
-  const rest = () => {
-    removeEventListener('pointermove', point);
-    gsap.ticker.remove(follow);
+  const forget = () => {
+    cursor.x = 0;
+    cursor.y = 0;
   };
+  // Also while other chapters show, so the kites know where the cursor is when theirs begins.
+  if (withCursor) {
+    addEventListener('pointermove', point, { passive: true });
+    document.documentElement.addEventListener('pointerleave', forget);
+  }
 
   // Also runs when the scene appears.
   const sizes = new ResizeObserver(() => {
     if (!stage.offsetWidth) return;
-    size = { width: stage.offsetWidth, height: stage.offsetHeight, ground: stage.offsetHeight / 2 + ground.offsetHeight * GROUND, kites: kites.map((kite) => kite.offsetWidth) };
+    size = { width: stage.offsetWidth, height: stage.offsetHeight, field: { width: ground.offsetWidth, height: ground.offsetHeight }, kites: kites.map((kite) => kite.offsetWidth) };
     draw();
   });
   sizes.observe(stage);
@@ -77,16 +81,19 @@ export function theField(stage: HTMLElement): ChapterMotion {
   return {
     enter() {
       if (!withCursor) return;
-      addEventListener('pointermove', point, { passive: true });
+      lean.forEach((own) => Object.assign(own, cursor));
+      draw();
       gsap.ticker.add(follow);
     },
-    leave: rest,
+    leave: () => gsap.ticker.remove(follow),
     update(now) {
       progress = now;
       draw();
     },
     destroy() {
-      rest();
+      gsap.ticker.remove(follow);
+      removeEventListener('pointermove', point);
+      document.documentElement.removeEventListener('pointerleave', forget);
       sizes.disconnect();
     },
   };

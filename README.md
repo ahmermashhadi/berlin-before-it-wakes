@@ -32,9 +32,9 @@ Every picture and sound is a drawn or generated stand-in. To swap one, save your
 | Sunrise | `sunrise/night`, `day` | Same tripod position, so one fades into the other |
 | Awake | `awake/01` to `04` | Shown as quick cuts |
 | Courtyards | `courtyards/gate-1` to `3`, `yard` | 1600x900. The hole in a gate is transparent, in the exact middle, 30 percent wide and 36 percent high |
-| The field | `the-field/field`, `kite-1` to `5` | Kites are square with a transparent background |
+| The field | `the-field/field`, `kite-1` to `5` | Kites are square with a transparent background. The places of the five people who hold them are in `src/chapters/the-field/flyers.ts` |
 | Späti | `spaeti/shop`, `shelf-1` to `3`, `door` | Shelves and door are 480x837. Their places in `shop` are set in `src/chapters/spaeti` |
-| Lamps on | `lamps-on/day`, `night` | Same tripod position, the street of Empty |
+| Lamps on | `lamps-on/day`, `night` | Same tripod position, the street of Empty, framed the same |
 | Lights out | the files of Empty | |
 | Sound | `sound/<chapter>` | About 10 seconds, made to loop |
 

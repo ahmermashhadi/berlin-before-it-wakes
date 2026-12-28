@@ -15,7 +15,11 @@ html:not(.story-on) .wash { display: none; }
 .story-on[data-city='karachi'] .stage-sunrise[data-light='day'] .words h2 { color: #7f3608; }
 :is([data-city='karachi'] .stage, .stage-sunset) .wash-day { background: linear-gradient(to top, rgb(var(--shade-day) / 0.94), rgb(var(--shade-day) / 0.74) 55%, transparent); }
 :is([data-city='karachi'] .stage, .stage-sunset) .wash-night { background: linear-gradient(to top, rgb(var(--shade) / 0.88), rgb(var(--shade) / 0.62) 55%, transparent); }
-/* On a phone held sideways the words reach far up. */
+/* On a phone held sideways the words reach far up. Karachi's sky needs the room more. */
 @media (max-height: 500px) {
-  .stage-sunset .wash { inset: 0; }
+  [data-city='berlin'] .stage-sunset .wash { inset: 0; }
 }
+/* As large as in Empty, so the street stands still when Lights out takes over. */
+[data-city='berlin'] .stage-sunset .plate { width: max(116vw, 206.2svh); height: max(116svh, 65.25vw); margin-left: calc(max(116vw, 206.2svh) / -2); margin-top: calc(max(116svh, 65.25vw) / -2); }
+/* The plain page shows both sentences on the first picture. */
+html:not(.story-on) .stage-sunset .words { background: linear-gradient(to top, rgb(var(--shade) / 0.92), rgb(var(--shade) / 0.84) 55%, transparent); }

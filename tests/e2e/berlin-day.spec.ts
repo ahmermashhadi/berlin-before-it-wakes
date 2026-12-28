@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import sharp from 'sharp';
+import { FLYERS } from '../../src/chapters/the-field/flyers.ts';
 import { clock, contrastOf, inkOf, openStory, scrollToPosition } from './helpers.ts';
 
 const opacity = (page: Page, selector: string) => page.locator(selector).evaluateAll((all) => all.map((element) => Number(getComputedStyle(element).opacity)));
@@ -31,14 +33,20 @@ test.describe('courtyards', () => {
     expect(await page.locator('[data-yard]').evaluateAll((all) => all.map((yard) => getComputedStyle(yard).visibility))).toEqual(Array(4).fill('visible'));
   });
 
-  test('each gate fits inside the one before', async ({ page }) => {
+  test('the hole in each gate is open, and what lies behind fills it', async ({ page }) => {
     await openStory(page);
     for (const at of [18.4, 18.8, 19.3]) {
       await scrollToPosition(page, at);
       const widths = await page.locator('[data-yard]').evaluateAll((all) => all.filter((yard) => getComputedStyle(yard).visibility !== 'hidden').map((yard) => yard.getBoundingClientRect().width));
       expect(widths.length).toBeGreaterThan(1);
-      // The hole is 30 percent wide and 36 percent high. What lies behind has to fill it.
       for (let i = 1; i < widths.length; i++) expect(widths[i]! / widths[i - 1]!).toBeGreaterThan(0.36);
+    }
+    // The pictures themselves: open in the middle, closed outside 36 percent of either side.
+    for (const gate of [1, 2, 3]) {
+      const { data, info } = await sharp(`public/media/courtyards/gate-${gate}.webp`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      const alpha = (x: number, y: number) => data[(Math.round(y * info.height) * info.width + Math.round(x * info.width)) * 4 + 3]!;
+      expect(alpha(0.5, 0.5)).toBe(0);
+      for (const [x, y] of [[0.31, 0.5], [0.69, 0.5], [0.5, 0.31], [0.5, 0.69]] as const) expect(alpha(x, y)).toBe(255);
     }
   });
 });
@@ -67,6 +75,39 @@ test.describe('the field', () => {
     const early = (await kites(page)).map((kite, i) => kite.x - before[i]!.x);
     await expect.poll(async () => Math.min(...(await kites(page)).map((kite, i) => kite.x - before[i]!.x))).toBeGreaterThan(15);
     expect(new Set(early.map(Math.round)).size).toBeGreaterThan(2);
+  });
+
+  test('the strings begin at the people in the picture', async ({ page }) => {
+    for (const [width, height] of [...sizes, [1920, 700]] as const) {
+      await page.setViewportSize({ width, height });
+      await openStory(page);
+      await scrollToPosition(page, 22);
+      const hands = await page.evaluate(() => {
+        const field = document.querySelector('[data-ground]')!.getBoundingClientRect();
+        return [...document.querySelectorAll('[data-string]')].map((string) => {
+          const { e, f } = new DOMMatrix(getComputedStyle(string).transform);
+          return { x: (e - field.x) / field.width, y: (f - field.y) / field.height, seen: e > 0 && e < innerWidth };
+        });
+      });
+      hands.forEach((hand, i) => {
+        expect(hand.x).toBeCloseTo(FLYERS[i]!, 2);
+        expect(hand.y).toBeCloseTo(0.66, 2);
+        expect(hand.seen).toBe(true);
+      });
+    }
+  });
+
+  test('the kites know where the cursor is on arrival, and rest when it leaves the window', async ({ page }) => {
+    await openStory(page);
+    await scrollToPosition(page, 22);
+    const middle = await kites(page);
+    await scrollToPosition(page, 10);
+    await page.mouse.move(1270, 300);
+    await scrollToPosition(page, 22);
+    const arrived = await kites(page);
+    arrived.forEach((kite, i) => expect(kite.x - middle[i]!.x).toBeGreaterThan(15));
+    await page.evaluate(() => document.documentElement.dispatchEvent(new PointerEvent('pointerleave')));
+    await expect.poll(async () => Math.max(...(await kites(page)).map((kite, i) => Math.abs(kite.x - middle[i]!.x)))).toBeLessThan(3);
   });
 
   for (const [width, height] of sizes) {
@@ -106,6 +147,35 @@ test.describe('späti', () => {
     const turned = await page.locator('[data-door]').evaluateAll((all) => all.map((door) => new DOMMatrix(getComputedStyle(door).transform).m11));
     turned.forEach((width) => expect(width).toBeLessThan(0.3));
   });
+
+  for (const [width, height] of [[1280, 800], [2560, 1440], [3440, 1440]] as const) {
+    test(`an open door leaves the next shelf in view at ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await openStory(page);
+      await scrollToPosition(page, 25.2);
+      const box = (selector: string) => page.locator(selector).evaluateAll((all) => all.map((element) => element.getBoundingClientRect()).map(({ left, right, width }) => ({ left, right, width })));
+      const [doors, shelves] = [await box('[data-door]'), await box('[data-shelf]')];
+      for (const i of [0, 1]) expect((shelves[i]!.right - doors[i + 1]!.left) / shelves[i]!.width).toBeLessThan(0.15);
+    });
+  }
+});
+
+test('the street stands still between Lamps on and Lights out', async ({ page }) => {
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height });
+    await openStory(page);
+    await scrollToPosition(page, 27.9);
+    const boxes = await page.locator('[data-chapter="1920"] .plate, [data-chapter="2130"] .plate').evaluateAll((all) => all.map((plate) => { const { x, y, width } = plate.getBoundingClientRect(); return [x, y, width].map(Math.round).join(); }));
+    expect(new Set(boxes).size).toBe(1);
+  }
+});
+
+test('every picture of the day arrives', async ({ page }) => {
+  await openStory(page);
+  for (const at of [19, 22, 24.5, 26, 28.5]) {
+    await scrollToPosition(page, at);
+    await expect.poll(() => page.locator('.stage[data-visible="true"] img').evaluateAll((all) => all.length > 0 && all.every((image) => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
+  }
 });
 
 test.describe('lights out', () => {
@@ -168,6 +238,21 @@ for (const [width, height] of sizes) {
   });
 }
 
+for (const [width, height] of [[1280, 800], [390, 844]] as const) {
+  test(`the clock stays readable on the way into the Späti and out at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await openStory(page);
+    const weak: string[] = [];
+    for (const middle of [23.4, 25.4])
+      for (const step of [-0.05, -0.03, -0.01, 0.01, 0.03, 0.05]) {
+        await scrollToPosition(page, middle + step);
+        const ink = await contrastOf(page, await inkOf(page));
+        if (ink < 4.5) weak.push(`${(middle + step).toFixed(3)}: ${ink.toFixed(1)}`);
+      }
+    expect(weak).toEqual([]);
+  });
+}
+
 test('every word of the day fits at 320 pixels, and with doubled text', async ({ page }) => {
   for (const [width, height, text] of [[320, 568, 100], [390, 844, 200]] as const) {
     await page.setViewportSize({ width, height });
@@ -203,6 +288,9 @@ test.describe('with reduced motion', () => {
     expect(await moves('[data-yard]', 18, 20.4)).toBe(4); // Four still views.
     await page.mouse.move(100, 100);
     expect(await moves('[data-kite]', 20.6, 23.4)).toBe(1);
+    const flying = await page.locator('[data-kite]').evaluateAll((all) => all.map((kite) => kite.getBoundingClientRect()).map(({ x, y }) => ({ x, y })));
+    flying.forEach(({ x, y }) => expect(x > 0 && x < 1280 && y > 0 && y < 400).toBe(true));
+    expect(new Set(flying.map(({ x }) => Math.round(x))).size).toBe(5);
     expect(await moves('[data-door]', 23.6, 25.4)).toBe(1);
     expect(await opacity(page, '[data-door]')).toEqual([0, 0, 0]);
   });
@@ -216,4 +304,20 @@ test.describe('without JavaScript', () => {
     for (const line of ['Behind the last one, the baker sleeps.', 'The sky stayed open.', 'Everyone else goes out.']) await expect(page.getByText(line)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
   });
+});
+
+test('the names of the new chapters are readable on the plain page', async ({ page }) => {
+  // The site's own scripts never arrive, so the page falls back to its plain form.
+  await page.route(/\.js(\?|$)/, (route) => route.abort());
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveClass(/story-on/, { timeout: 10_000 });
+  const weak: string[] = [];
+  for (const id of ['1000', '1500', '1730', '1920', '2130']) {
+    const title = page.locator(`#title-${id}`);
+    await title.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+    await page.waitForLoadState('networkidle');
+    const words = await contrastOf(page, title);
+    if (words < 4.5) weak.push(`${id}: ${words.toFixed(1)}`);
+  }
+  expect(weak).toEqual([]);
 });

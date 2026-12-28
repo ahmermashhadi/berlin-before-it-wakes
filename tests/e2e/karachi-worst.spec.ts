@@ -109,6 +109,21 @@ test('a script that arrives after the fallback leaves the plain page alone', asy
   expect(faded).toBe(0);
 });
 
+test('the sunset keeps its colors on a phone held sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await openKarachi(page);
+  await scrollToPosition(page, 21);
+  const washed = await page.locator('[data-chapter="1820"] [data-wash]').evaluateAll((all) => Math.min(...all.map((wash) => wash.getBoundingClientRect().top)));
+  expect(washed).toBeGreaterThan(390 * 0.35);
+});
+
+test('the lines of the street are as large as those of other chapters on a phone held sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await openKarachi(page);
+  const size = (id: string) => page.locator(`[data-chapter="${id}"] [data-line]`).first().evaluate((line) => getComputedStyle(line).fontSize);
+  expect(await size('0445')).toBe(await size('0525'));
+});
+
 test('a missing picture breaks no scene', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));

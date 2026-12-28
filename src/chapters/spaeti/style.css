@@ -1,5 +1,5 @@
 .stage-spaeti { background: #0a0502; }
-.fridge { position: absolute; top: 10%; width: 20%; height: 62%; perspective: 1400px; }
+.fridge { position: absolute; top: 10%; width: 20%; height: 62%; perspective: max(98vw, 175svh); }
 .shelf, .door { position: absolute; inset: 0; }
 .shelf { opacity: 0.2; }
 .door { transform-origin: 0 50%; }

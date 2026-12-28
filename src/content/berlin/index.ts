@@ -16,9 +16,9 @@ export const berlin: City = {
   // Quick, because light and dark digits cancel each other out halfway.
   turns: [
     { from: 414.85, to: 415.15, into: 'day' },
-    // The dark shop, and out again.
-    { from: 1044, to: 1046, into: 'night' },
-    { from: 1153.5, to: 1155.5, into: 'day' },
+    // The dark shop, and out again. Almost a cut, because time runs fast here.
+    { from: 1044.8, to: 1045.2, into: 'night' },
+    { from: 1154.3, to: 1154.7, into: 'day' },
     { from: 1176.5, to: 1177.5, into: 'night' },
   ],
   windows,
