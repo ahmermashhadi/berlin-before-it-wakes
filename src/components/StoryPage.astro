@@ -15,6 +15,8 @@ const { city } = Astro.props;
   <script is:inline slot="head">
     // Set before the first paint. If the story never starts, fall back to the plain page.
     document.documentElement.classList.add('story-on');
+    // The first view needs no script, unless the reader returns to a later one.
+    if (!location.hash && !history.state?.position) document.documentElement.classList.add('from-start');
     setTimeout(() => {
       if (!document.documentElement.dataset.ready) document.documentElement.classList.remove('story-on');
     }, 6000);

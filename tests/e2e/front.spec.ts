@@ -109,9 +109,11 @@ test('Back shows all cities again, also when the browser kept the page', async (
 
 test('the keyboard goes to a city at once', async ({ page }) => {
   await page.goto('/');
+  await page.evaluate(() => new MutationObserver(() => sessionStorage.setItem('opened', 'yes')).observe(document.querySelector('[data-front]')!, { attributeFilter: ['data-opening'] }));
   await page.getByRole('link', { name: /Karachi/ }).focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/karachi$/);
+  expect(await page.evaluate(() => sessionStorage.getItem('opened'))).toBeNull();
 });
 
 test('a click with Command or Control leaves the page as it is', async ({ page, context }) => {
@@ -145,7 +147,7 @@ for (const [width, height] of [[1280, 800], [390, 844], [844, 390], [320, 568], 
 }
 
 test('nothing is cut off or overlaps with text twice as large', async ({ page }) => {
-  for (const [width, height] of [[1280, 800], [390, 844]] as const) {
+  for (const [width, height] of [[1280, 800], [390, 844], [320, 568], [844, 390]] as const) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await page.addStyleTag({ content: 'html { font-size: 200% }' });
@@ -164,17 +166,24 @@ test.describe('with reduced motion', () => {
     await page.goto('/');
     await page.evaluate(() => {
       const seen = new Set<string>();
+      const faint = new Set<number>();
       (window as unknown as { seen: Set<string> }).seen = seen;
       const look = () => {
         document.querySelectorAll('[data-band]:not([data-copy])').forEach((band) => seen.add(getComputedStyle(band).transform));
+        const copy = document.querySelector('[data-copy]');
+        if (copy) faint.add(Number(getComputedStyle(copy).opacity));
         requestAnimationFrame(look);
       };
       look();
-      addEventListener('pagehide', () => sessionStorage.setItem('seen', String(seen.size)));
+      addEventListener('pagehide', () => {
+        sessionStorage.setItem('seen', String(seen.size));
+        sessionStorage.setItem('between', String([...faint].filter((opacity) => opacity > 0 && opacity < 1).length));
+      });
     });
     await page.locator('[data-band="karachi"] h2').dispatchEvent('click', { detail: 1 });
     await expect(page).toHaveURL(/\/karachi$/);
     expect(await page.evaluate(() => sessionStorage.getItem('seen'))).toBe('2');
+    expect(Number(await page.evaluate(() => sessionStorage.getItem('between')))).toBeGreaterThan(3);
   });
 });
 
@@ -187,3 +196,128 @@ test.describe('without JavaScript', () => {
     await expect(page).toHaveURL(/\/berlin$/);
   });
 });
+
+test.describe('when the story does not come', () => {
+  /** Opens Berlin and waits until the page has asked for a story that never answers. */
+  async function openInVain(page: Page, stopped = false) {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    let asked = 0;
+    await page.route('**/berlin', (route) => {
+      if (route.request().isNavigationRequest()) asked++;
+    });
+    // Set up before, because nothing can be run on a page that is about to leave.
+    if (stopped) await page.evaluate(() => document.addEventListener('click', () => setTimeout(() => stop(), 2000), { once: true }));
+    await page.locator('[data-band="berlin"] h2').click({ noWaitAfter: true });
+    await expect.poll(() => asked).toBe(1);
+    if (stopped) await page.waitForTimeout(1500);
+    return () => asked;
+  }
+  const whole = async (page: Page) => {
+    await expect(page.locator('[data-front]')).not.toHaveAttribute('data-opening');
+    await expect(page.locator('.label').first()).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-corner]')).toBeHidden();
+  };
+
+  test('Escape brings the cities back', async ({ page }) => {
+    await openInVain(page);
+    await page.keyboard.press('Escape');
+    await whole(page);
+    await page.unroute('**/berlin');
+    await page.locator('[data-band="berlin"] h2').click();
+    await expect(page).toHaveURL(/\/berlin$/);
+  });
+
+  test('Escape also stops a city that is still opening', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('[data-band="berlin"] h2').click({ noWaitAfter: true });
+    await page.waitForTimeout(300);
+    await page.keyboard.press('Escape');
+    await whole(page);
+    await page.waitForTimeout(1300);
+    await expect(page).toHaveURL(/:\d+\/$/);
+  });
+
+  test('another click asks for the story again', async ({ page }) => {
+    const asked = await openInVain(page, true);
+    await page.mouse.click(640, 400);
+    await expect.poll(asked).toBe(2);
+  });
+
+  test('after a while the cities return by themselves', async ({ page }) => {
+    await openInVain(page, true);
+    await expect(page.locator('[data-front]')).not.toHaveAttribute('data-opening', { timeout: 12_000 });
+    await whole(page);
+  });
+});
+
+test('on a slow first visit the street stays in view until the story has drawn its own', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(500);
+  const session = await page.context().newCDPSession(page);
+  await session.send('Network.enable');
+  await session.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 200_000, uploadThroughput: 100_000 });
+  const frames: string[] = [];
+  session.on('Page.screencastFrame', ({ data, sessionId }) => {
+    frames.push(data);
+    void session.send('Page.screencastFrameAck', { sessionId });
+  });
+  await page.locator('[data-band="berlin"] h2').click({ noWaitAfter: true });
+  await page.waitForTimeout(800); // The lamp has come into view by now.
+  await session.send('Page.startScreencast', { format: 'jpeg', quality: 60 });
+  await page.waitForURL(/\/berlin$/);
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(500);
+  await session.send('Page.stopScreencast');
+  expect(frames.length).toBeGreaterThan(5);
+  // The right lamp of the street, in every single frame.
+  const lamp = await Promise.all(frames.map(async (frame) => {
+    const picture = sharp(Buffer.from(frame, 'base64'));
+    const { width } = await picture.metadata();
+    const share = width! / 1280;
+    // Cut out first: stats() looks at the picture as it came in.
+    const spot = await picture.extract({ left: Math.round(1170 * share), top: Math.round(458 * share), width: Math.round(16 * share), height: Math.round(16 * share) }).png().toBuffer();
+    const { channels } = await sharp(spot).stats();
+    return channels[0]!.mean;
+  }));
+  expect(Math.min(...lamp), lamp.map(Math.round).join(' ')).toBeGreaterThan(110);
+});
+
+for (const count of [3, 6, 8]) {
+  test(`the names of ${count} cities stay within their bands on a wide screen`, async ({ page }) => {
+    await page.goto('/');
+    const cut = await page.evaluate((count) => {
+      const names = ['Mexico City', 'Reykjavík', 'Paris', 'Berlin', 'Prague', 'Istanbul', 'Karachi', 'Tokyo'].slice(0, count);
+      const front = document.querySelector('[data-front]')!;
+      const first = front.querySelector<HTMLElement>('[data-band]')!;
+      const copies = names.map((name) => {
+        const copy = first.cloneNode(true) as HTMLElement;
+        copy.style.transition = 'none';
+        copy.querySelector('h2')!.textContent = name;
+        return copy;
+      });
+      front.querySelectorAll('[data-band]').forEach((band) => band.remove());
+      front.append(...copies);
+      (front as HTMLElement).style.setProperty('--count', String(count));
+      (front as HTMLElement).style.setProperty('--letters', String(Math.max(...names.map((name) => name.length))));
+      const cut: string[] = [];
+      for (let wide = -1; wide < count; wide++) {
+        const all = count + (wide < 0 ? 0 : 0.45);
+        let at = 0;
+        copies.forEach((copy, i) => {
+          const size = (i === wide ? 1.45 : 1) / all;
+          copy.style.setProperty('--at', String(at));
+          copy.style.setProperty('--size', String(size));
+          at += size;
+        });
+        copies.forEach((copy, i) => {
+          const end = copies[i + 1]?.getBoundingClientRect().x ?? innerWidth;
+          for (const word of copy.querySelectorAll('h2, time')) if (word.getBoundingClientRect().right > end) cut.push(`${names[i]}, ${wide} wide`);
+        });
+      }
+      return cut;
+    }, count);
+    expect(cut).toEqual([]);
+  });
+}

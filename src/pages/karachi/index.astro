@@ -12,12 +12,13 @@ import TheCall from '../../chapters/the-call/Chapter.astro';
 import TheEarly from '../../chapters/the-early/Chapter.astro';
 import WhiteHeat from '../../chapters/white-heat/Chapter.astro';
 import { karachi } from '../../content/karachi/index.ts';
+import { front } from '../../content/front.ts';
 
 const at = (order: number) => ({ chapter: karachi.chapters[order]!, order });
 ---
 
 <StoryPage city={karachi}>
-  <Empty {...at(0)} windows={karachi.windows} title={karachi.title} hint={karachi.hint} now />
+  <Empty {...at(0)} windows={karachi.windows} title={karachi.title} hint={karachi.hint} until={front.streets.karachi.night} now />
   <TheCall {...at(1)} />
   <Market {...at(2)} />
   <Chai {...at(3)} />

@@ -6,6 +6,8 @@ import { prefersReducedMotion } from './lib/env.ts';
 import { everyMinute, minuteNow } from './lib/now.ts';
 
 const OPENING = 1000;
+/** A story that has not come by then was stopped, or is very slow. */
+const PATIENCE = 8000;
 const DAY = 24 * 60;
 
 const front = document.querySelector<HTMLElement>('[data-front]')!;
@@ -18,6 +20,8 @@ const bands = [...front.querySelectorAll<HTMLAnchorElement>('[data-band]')].map(
 }));
 type Band = (typeof bands)[number];
 let opening = false;
+/** Set once the page has asked for a story. */
+let asked = 0;
 
 const minuteIn = (band: Band) => minuteNow(new Date(), band.city.timeZone, 0);
 
@@ -36,6 +40,12 @@ function place(element: HTMLElement, { at, size }: { at: number; size: number })
   element.style.setProperty('--size', String(size));
 }
 const spread = (active = -1) => bandsFor(bands.length, active).forEach((share, i) => place(bands[i]!.element, share));
+
+function leave(band: Band) {
+  if (!opening) return; // Called off meanwhile.
+  asked = window.setTimeout(reset, PATIENCE);
+  location.assign(band.element.href);
+}
 
 /** The band grows to the whole screen, its light turns to night, and its clock runs on to where the story begins. */
 function open(band: Band) {
@@ -70,7 +80,7 @@ function open(band: Band) {
   requestAnimationFrame(run);
   // The bands start a moment after the clock, and none may be cut short. Nothing is left to wait for after a return.
   const all = [travel, ...front.getAnimations({ subtree: true })];
-  void Promise.allSettled(all.map((animation) => animation.finished)).then(() => opening && location.assign(band.element.href));
+  void Promise.allSettled(all.map((animation) => animation.finished)).then(() => leave(band));
 }
 
 /** Without motion, the chosen street fades in over the page. */
@@ -83,12 +93,14 @@ function fade(band: Band) {
   place(copy, { at: 0, size: 1 });
   front.append(copy);
   copy.style.zIndex = '2';
-  copy.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }).finished.then(() => location.assign(band.element.href), () => {});
+  copy.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }).finished.then(() => leave(band), () => {});
 }
 
-/** Back brings the page as it was left: with one street all over it. */
+/** Shows all cities again. Needed when a story was called off, and because Back brings the page as it was left. */
 function reset() {
   opening = false;
+  clearTimeout(asked);
+  asked = 0;
   corner.getAnimations().forEach((animation) => animation.cancel());
   corner.hidden = true;
   front.querySelectorAll('[data-copy]').forEach((copy) => copy.remove());
@@ -120,6 +132,7 @@ bands.forEach((band, i) => {
   });
   element.addEventListener('blur', () => opening || spread());
   element.addEventListener('click', (event) => {
+    if (asked) return; // Still here: this click simply follows the link.
     if (opening) event.preventDefault();
     // A new tab, or the keyboard, which goes there at once.
     if (opening || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.detail === 0) return;
@@ -129,6 +142,11 @@ bands.forEach((band, i) => {
   });
 });
 document.documentElement.addEventListener('pointerleave', () => opening || spread());
+addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !opening) return;
+  stop();
+  reset();
+});
 addEventListener('pageshow', (event) => event.persisted && reset());
 
 everyMinute(tell);

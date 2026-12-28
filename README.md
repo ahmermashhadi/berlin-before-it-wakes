@@ -104,6 +104,8 @@ Not checked yet: Safari, Firefox and a real phone.
 - There is no recorded call to prayer. The chapter shows light only
 - Berlin goes on after 07:00 and ends when its four people go to bed. Karachi returns to its start, Berlin does not
 - The front page is at `/`, and Berlin moved to `/berlin`. Old links to chapters and people lead on. A link to a chapter needs JavaScript for that
+- The night picture of the front page is also part of each story's page. It stands there until the four layers of the street have loaded, so a slow first visit never goes dark
+- Escape calls off a city that is opening. If its story does not come within eight seconds, the front page returns by itself
 - Menus and footers lead to the front page instead of naming every other city
 - Berlin's title stands on its street, not on black, so the street that opens on the front page stays in view
 - In the Späti the page turns dark although it is day outside, because the shop is

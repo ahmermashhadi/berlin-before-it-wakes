@@ -1,5 +1,6 @@
 .stage-empty { background: #000; }
 .street { position: absolute; inset: 0; }
+html:not(.story-on) .until { display: none; }
 .window { position: absolute; }
 .window::before,
 .window::after { content: ''; position: absolute; opacity: 0; transition: opacity 700ms var(--ease-out); }

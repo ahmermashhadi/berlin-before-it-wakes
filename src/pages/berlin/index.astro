@@ -12,12 +12,13 @@ import Courtyards from '../../chapters/courtyards/Chapter.astro';
 import TheField from '../../chapters/the-field/Chapter.astro';
 import Spaeti from '../../chapters/spaeti/Chapter.astro';
 import { berlin } from '../../content/berlin/index.ts';
+import { front } from '../../content/front.ts';
 
 const at = (order: number) => ({ chapter: berlin.chapters[order]!, order });
 ---
 
 <StoryPage city={berlin}>
-  <Empty {...at(0)} windows={berlin.windows} title={berlin.title} hint={berlin.hint} />
+  <Empty {...at(0)} windows={berlin.windows} title={berlin.title} hint={berlin.hint} until={front.streets.berlin.night} />
   <FirstTrain {...at(1)} />
   <Market {...at(2)} />
   <Bread {...at(3)} />

@@ -39,6 +39,8 @@ const { chapter, scene, order, linesFrom } = Astro.props;
   .story-on .stage { position: fixed; inset: 0 0 auto; height: 100svh; min-height: 0; visibility: hidden; }
   .story-on .stage[data-near='false'], .story-on .stage:not([data-near]) { display: none; }
   .story-on .stage[data-visible='true'] { visibility: visible; }
+  .story-on.from-start:not([data-ready]) [data-chapter]:first-child .stage { display: block; visibility: visible; }
+  .story-on.from-start:not([data-ready]) .words { visibility: hidden; }
   .story-on .lines { display: grid; align-items: start; }
   .story-on .lines p { grid-area: 1 / 1; margin: 0; }
   .plate {

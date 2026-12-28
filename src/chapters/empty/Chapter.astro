@@ -1,4 +1,6 @@
 ---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import ChapterShell from '../../components/ChapterShell.astro';
 import Glow from '../../components/Glow.astro';
 import Media from '../../components/Media.astro';
@@ -14,13 +16,17 @@ interface Props {
   hint?: string;
   /** Windows that are always lit, by their place in the list. */
   lit?: number[];
+  /** The whole street in one small picture, shown until its four layers have loaded. */
+  until?: string;
   /** Room for the time in the city, filled in by startNow. */
   now?: boolean;
   /** Offers the way back to the first chapter with this id. */
   againTo?: string;
 }
-const { chapter, order, windows, title, hint, lit = [], now = false, againTo } = Astro.props;
+const { chapter, order, windows, title, hint, until, lit = [], now = false, againTo } = Astro.props;
 const depths = [0.1, 0.3, 0.6, 1];
+// Part of the page itself: even a kept file can arrive after the first paint, because browsers ask whether it is still current.
+const drawn = until && `data:image/webp;base64,${readFileSync(join(process.cwd(), 'public', until)).toString('base64')}`;
 ---
 
 <ChapterShell chapter={chapter} scene="empty" order={order} linesFrom={title ? 0.3 : undefined}>
@@ -37,6 +43,7 @@ const depths = [0.1, 0.3, 0.6, 1];
       ))
     }
   </div>
+  {drawn && <div class="street until" data-until><div class="plate"><img src={drawn} alt="" decoding="sync" /></div></div>}
   <Glow />
   {
     title && (

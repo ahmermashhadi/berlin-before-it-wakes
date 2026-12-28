@@ -8,6 +8,7 @@ import type { ChapterMotion } from '../../lib/story.ts';
 const REACH = 160;
 
 export function emptyStreet(stage: HTMLElement): ChapterMotion {
+  const street = stage.querySelector<HTMLElement>('[data-street]')!;
   const opening = stage.querySelector<HTMLElement>('[data-opening]');
   const now = stage.querySelector<HTMLElement>('[data-now]');
   const windows = [...stage.querySelectorAll<HTMLElement>('[data-window]')];
@@ -38,6 +39,10 @@ export function emptyStreet(stage: HTMLElement): ChapterMotion {
     addEventListener('pointermove', follow, { passive: true });
     stopCursor = () => removeEventListener('pointermove', follow);
   }
+
+  const until = stage.querySelector<HTMLElement>('[data-until]');
+  const layers = [...street.querySelectorAll('img')].map((image) => image.decode().catch(() => {}));
+  if (until) void Promise.all(layers).then(() => until.remove());
 
   move(0);
   return {
