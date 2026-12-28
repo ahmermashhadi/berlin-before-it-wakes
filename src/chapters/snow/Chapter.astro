@@ -1,0 +1,36 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The roofs before the snow, and after it. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [red, white] = chapter.media;
+/** Flakes at three distances: how many on one tile, how large, and how long a tile falls. */
+const depths = [{ count: 46, size: 1.6, falls: 15 }, { count: 26, size: 3, falls: 9 }, { count: 13, size: 5.5, falls: 5.5 }];
+const flakes = ({ count, size }: (typeof depths)[number], n: number) =>
+  Array.from({ length: count }, (_, i) => ({
+    x: `${((i * 61.8 + n * 17) % 100).toFixed(1)}%`,
+    y: `${((i * 38.2 + ((i * 13) % 7) * 3) % 100).toFixed(1)}%`,
+    r: (size * (0.6 + ((i * 5) % 7) * 0.09)).toFixed(1),
+  }));
+---
+
+<ChapterShell chapter={chapter} scene="snow" order={order}>
+  <div class="plate"><Media media={red!} /></div>
+  <div class="plate whiter" data-after><Media media={white!} /></div>
+  <div class="snowfall" data-snowfall aria-hidden="true">
+    {depths.map((depth, n) => (
+      <div class="wind" data-wind={n}>
+        <div class="flakes" style={`--falls:${depth.falls}s`}>
+          {[0, 1].map(() => <svg>{flakes(depth, n).map(({ x, y, r }) => <circle cx={x} cy={y} r={r} />)}</svg>)}
+        </div>
+      </div>
+    ))}
+  </div>
+</ChapterShell>

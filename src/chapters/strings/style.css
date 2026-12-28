@@ -1,0 +1,25 @@
+.puppet { position: absolute; right: 5vw; bottom: 5svh; height: 82svh; aspect-ratio: 520 / 500; overflow: visible; }
+.shadow { fill: rgb(0 0 0 / 0.35); }
+.cords-of-puppet { fill: rgb(244 236 214 / 0.8); }
+.hose { fill: #e9dfc8; }
+.shoe { fill: #7c2f27; }
+.joint, .button { fill: #e2b04a; }
+.coat { fill: #b23a30; }
+.patch { fill: #2f5b78; }
+.sleeve { fill: #cf4a3c; }
+.skin { fill: #e3b184; }
+.hat { fill: #2f5b78; }
+.collar { fill: #f4ecd6; }
+.nose { fill: #c98a5c; }
+.mouth { fill: none; stroke: #5a2a20; stroke-width: 4; stroke-linecap: round; }
+.cheek { fill: rgb(207 74 60 / 0.4); }
+@media (orientation: portrait) {
+  .puppet { right: auto; left: 50%; bottom: auto; top: 5.5rem; height: min(92vw, 100svh - 19rem); transform: translateX(-50%); }
+}
+@media (orientation: landscape) {
+  .story-on[data-city] .stage-strings[data-tone='bulbs'] .words { background: radial-gradient(66% 125% at 0 100%, rgb(var(--shade) / 0.94), rgb(var(--shade) / 0.86) 66%, transparent); }
+}
+@media (max-height: 500px) {
+  .story-on .stage-strings .words p { font-size: min(2.25rem, 10.5svh); }
+}
+html:not(.story-on) .puppet { display: none; }

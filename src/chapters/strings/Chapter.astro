@@ -1,0 +1,38 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The workshop. The puppet itself is drawn here, because it moves in parts. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const sides = [0, 1];
+---
+
+<ChapterShell chapter={chapter} scene="strings" order={order}>
+  <div class="plate"><Media media={chapter.media[0]!} /></div>
+  <svg class="puppet" data-puppet viewBox="-260 -330 520 500" role="img" aria-label="A wooden puppet on strings">
+    <ellipse class="shadow" cy="140" rx="130" ry="13" />
+    <g class="cords-of-puppet">{Array.from({ length: 5 }, () => <rect data-cord x="-0.8" width="1.6" height="1" />)}</g>
+    {sides.map(() => <g data-part="shin"><rect class="hose" x="-10" y="-4" width="20" height="62" rx="9" /><path class="shoe" d="M-13 54 h24 q20 4 22 16 h-46z" /></g>)}
+    {sides.map(() => <g data-part="thigh"><rect class="hose" x="-12" y="-8" width="24" height="74" rx="11" /><circle class="joint" cy="62" r="6" /></g>)}
+    <g data-part="torso">
+      <path class="coat" d="M-34 6 L-30 -112 Q0 -130 30 -112 L34 6 Q0 22 -34 6z" />
+      <path class="patch" d="M0 -121 V14 Q20 14 34 6 L30 -112 Q16 -120 0 -121z" />
+      {[-90, -62, -34].map((y) => <circle class="button" cy={y} r="5" />)}
+    </g>
+    {sides.map((side) => <g data-part="fore"><rect class="sleeve" x="-9" y="-4" width="18" height="48" rx="8" /><circle class="skin" data-hand={side} cy="52" r="11" /></g>)}
+    {sides.map(() => <g data-part="upper"><rect class="sleeve" x="-11" y="-8" width="22" height="66" rx="10" /></g>)}
+    <g data-part="head">
+      <path class="collar" d="M-40 14 L-26 -4 L-12 14 L0 -4 L12 14 L26 -4 L40 14 L0 28z" />
+      <ellipse class="skin" cy="-34" rx="33" ry="38" />
+      <path class="hat" d="M-35 -46 Q-30 -88 0 -84 Q46 -96 58 -46 Q40 -62 26 -58 Q0 -66 -35 -46z" /><circle class="button" cx="58" cy="-42" r="8" />
+      <circle cx="-12" cy="-38" r="4.5" /><circle cx="13" cy="-38" r="4.5" />
+      <path class="nose" d="M0 -34 L17 -22 L0 -20z" /><path class="mouth" d="M-14 -13 Q0 0 15 -12" /><circle class="cheek" cx="-20" cy="-22" r="6" /><circle class="cheek" cx="22" cy="-18" r="6" />
+    </g>
+  </svg>
+</ChapterShell>

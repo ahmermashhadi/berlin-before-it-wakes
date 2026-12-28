@@ -1,0 +1,24 @@
+.tower-clock { --face: min(58svh, 38vw); position: absolute; right: 6vw; top: max(15svh, 4.7rem); width: var(--face); display: grid; justify-items: center; gap: 2.5svh; }
+.windows-of-clock { display: flex; gap: 5svh; }
+.window-of-clock { position: relative; width: 10svh; height: 15svh; overflow: hidden; border-radius: 5svh 5svh 0 0; background: #1a2230; box-shadow: 0 0 0 0.9svh #8b7350; }
+.figures { position: absolute; left: 0; top: 0; width: 1200%; height: 100%; }
+.shutter { position: absolute; inset: 0; transform-origin: 0 50%; background: linear-gradient(90deg, transparent 48%, #1a2230 48% 52%, transparent 52%), #2f5b78; }
+.window-of-clock:last-child .shutter { transform-origin: 100% 50%; }
+.face { position: relative; width: var(--face); height: var(--face); }
+.face img { object-fit: contain; }
+/* The ring does not turn around the middle of the dial, but close to it, as on the real one. */
+.zodiac { position: absolute; left: 21%; top: 13%; width: 58%; height: 58%; }
+.hand-of-clock { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (orientation: portrait) {
+  .tower-clock { --face: min(80vw, 92svh - 21.4rem); right: calc(50vw - var(--face) / 2); top: calc(5rem + env(safe-area-inset-top, 0px)); gap: 1.6svh; }
+  .windows-of-clock { gap: 5vw; }
+  .window-of-clock { width: 5.4svh; height: 8svh; }
+}
+/* Beside the words, the clock stays in the light. */
+@media (orientation: landscape) {
+  .story-on[data-city] .stage-the-hour[data-tone='day'] .words { background: radial-gradient(64% 125% at 0 100%, rgb(var(--shade-day) / 0.95), rgb(var(--shade-day) / 0.88) 70%, transparent); }
+}
+@media (max-height: 500px) {
+  .story-on .stage-the-hour .words p { font-size: min(2.25rem, 10.5svh); }
+}
+html:not(.story-on) .tower-clock { display: none; }

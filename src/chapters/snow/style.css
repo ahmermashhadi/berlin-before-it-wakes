@@ -1,0 +1,17 @@
+.whiter { opacity: 0; }
+.snowfall { position: absolute; inset: 0; }
+/* Wider than the screen, so the wind never shows an edge. */
+.wind { position: absolute; inset: 0 -15vw; }
+/* Two tiles, one below the other. After one tile the picture is the same again. */
+.flakes { position: absolute; inset: -100svh 0 0; }
+.flakes svg { display: block; width: 100%; height: 100svh; fill: rgb(255 255 255 / 0.9); }
+@media (prefers-reduced-motion: no-preference) {
+  .flakes { animation: snowing var(--falls) linear infinite; }
+  .stage:not([data-visible='true']) .flakes { animation-play-state: paused; }
+  @keyframes snowing { to { transform: translateY(100svh); } }
+}
+@media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }
+@media (max-height: 500px) {
+  .story-on .stage-snow .words p { font-size: min(2.25rem, 10.5svh); max-width: 26ch; }
+}
+html:not(.story-on) :is(.snowfall, .whiter) { display: none; }

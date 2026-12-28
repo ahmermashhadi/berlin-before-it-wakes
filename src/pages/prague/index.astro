@@ -1,0 +1,34 @@
+---
+// First, because it brings the global styles, which the scenes override.
+import StoryPage from '../../components/StoryPage.astro';
+import Carp from '../../chapters/carp/Chapter.astro';
+import Empty from '../../chapters/empty/Chapter.astro';
+import LampsByHand from '../../chapters/lamps-by-hand/Chapter.astro';
+import LateSun from '../../chapters/late-sun/Chapter.astro';
+import OneTable from '../../chapters/one-table/Chapter.astro';
+import Snow from '../../chapters/snow/Chapter.astro';
+import Strings from '../../chapters/strings/Chapter.astro';
+import TheBridge from '../../chapters/the-bridge/Chapter.astro';
+import TheHour from '../../chapters/the-hour/Chapter.astro';
+import { front } from '../../content/front.ts';
+import { prague } from '../../content/prague/index.ts';
+
+const at = (order: number) => ({ chapter: prague.chapters[order]!, order });
+---
+
+<StoryPage city={prague}>
+  <Empty {...at(0)} windows={prague.windows} title={prague.title} hint={prague.hint} until={front.streets.prague.night} />
+  <TheBridge {...at(1)} />
+  <LateSun {...at(2)} />
+  <TheHour {...at(3)} />
+  <Strings {...at(4)} />
+  <Snow {...at(5)} />
+  <LampsByHand {...at(6)} />
+  <Carp {...at(7)} />
+  <OneTable {...at(8)} city={prague} />
+  <Empty {...at(9)} windows={prague.windows} />
+</StoryPage>
+
+<script>
+  import '../../prague-page.ts';
+</script>

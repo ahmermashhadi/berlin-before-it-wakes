@@ -1,0 +1,36 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Footing from '../../components/Footing.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import { LAMPS } from './motion.ts';
+import './style.css';
+
+interface Props {
+  /** The bridge by day and at night, and the lamplighter. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [day, night, lamplighter] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="lamps-by-hand" order={order}>
+  <div class="plate"><Media media={day!} /></div>
+  <div class="plate darker" data-after><Media media={night!} /></div>
+  <div class="quay" data-quay>
+    {LAMPS.map((at) => (
+      <div class="lamp-post" data-lamp style={`left:${at * 100}%`}>
+        <div class="gaslight"></div>
+        <svg viewBox="-60 0 120 400" aria-hidden="true">
+          <path class="iron" d="M-6 122 H6 L9 372 H22 V400 H-22 V372 H-9z M-34 150 h68 v7 h-68z M-20 112 h40 v12 h-40z M-26 30 L0 4 L26 30z M-3 -8 h6 v14 h-6z" />
+          <path class="lamp-glass" d="M-27 34 H27 L19 110 H-19z" />
+          <path class="flame" d="M0 104 q-13 -14 0 -40 q13 26 0 40z" />
+          <path class="iron" d="M-29 28 h58 v7 h-58z M-28 34 h4 l8 78 h-4z M28 34 h-4 l-8 78 h4z" />
+        </svg>
+      </div>
+    ))}
+    <div class="lamplighter" data-walker><Media media={lamplighter!} /></div>
+  </div>
+  <Footing />
+</ChapterShell>

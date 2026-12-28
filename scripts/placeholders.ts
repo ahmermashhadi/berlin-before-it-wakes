@@ -7,14 +7,16 @@ import sharp from 'sharp';
 import { berlin } from '../src/content/berlin/index.ts';
 import { istanbul } from '../src/content/istanbul/index.ts';
 import { karachi } from '../src/content/karachi/index.ts';
+import { prague } from '../src/content/prague/index.ts';
 import { tokyo } from '../src/content/tokyo/index.ts';
 import './placeholders/berlin.ts';
 import './placeholders/istanbul.ts';
 import './placeholders/karachi.ts';
+import './placeholders/prague.ts';
 import './placeholders/tokyo.ts';
 import { jobs, random } from './placeholders/draw.ts';
 
-const chapters = [berlin, karachi, istanbul, tokyo]
+const chapters = [berlin, karachi, istanbul, tokyo, prague]
   .flatMap((city) => city.chapters.map((chapter, n) => ({ sound: chapter.sound, n })))
   .filter(({ sound }, i, all) => all.findIndex((other) => other.sound === sound) === i); // Two chapters may share one.
 

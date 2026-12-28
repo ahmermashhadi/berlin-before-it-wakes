@@ -1,0 +1,19 @@
+.stage-the-bridge { background: #5b6a80; }
+/* Nearer statues cover farther ones, but never the words. */
+.walk { position: absolute; inset: 0; isolation: isolate; }
+/* Everything grows out of the point where the bridge ends in the fog, at 44 % of the picture. */
+.near { position: absolute; inset: 0; transform-origin: 50% calc(50% - max(100svh, 56.25vw) * 0.06); will-change: transform; }
+.statue img { position: absolute; bottom: 8svh; width: 41svh; height: 82svh; object-fit: contain; }
+.left img { left: calc(50vw - 28vw - 20.5svh); }
+.right img { left: calc(50vw + 28vw - 20.5svh); }
+.near i { position: absolute; left: 14vw; right: 14vw; bottom: 9svh; height: 0.8svh; background: rgb(28 36 50 / 0.4); }
+@media (orientation: portrait) {
+  .statue img { width: 27svh; height: 54svh; bottom: 24svh; }
+  .left img { left: calc(20vw - 13.5svh); }
+  .right img { left: calc(80vw - 13.5svh); }
+  .near i { left: -10vw; right: -10vw; bottom: 25svh; }
+}
+@media (max-height: 500px) {
+  .story-on .stage-the-bridge .words p { font-size: min(2.25rem, 10.5svh); max-width: 26ch; }
+}
+html:not(.story-on) .walk { display: none; }

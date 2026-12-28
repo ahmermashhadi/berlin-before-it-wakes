@@ -1,0 +1,23 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import { SLABS } from './walk.ts';
+import './style.css';
+
+interface Props {
+  /** The bridge in the fog, then its statues, the nearest first. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [fog, ...statues] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="the-bridge" order={order}>
+  <div class="plate"><Media media={fog!} /></div>
+  <div class="walk" data-walk>
+    {Array.from({ length: SLABS }, () => <div class="near" data-slab aria-hidden="true"><i /></div>)}
+    {statues.map((statue, i) => <div class={`near statue ${i % 2 ? 'right' : 'left'}`} data-statue style={`z-index:${statues.length - i}`}><Media media={statue} /></div>)}
+  </div>
+</ChapterShell>

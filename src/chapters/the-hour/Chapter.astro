@@ -1,0 +1,34 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The wall, the dial, the ring of the zodiac, and the twelve figures in one row. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [wall, dial, ring, figures] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="the-hour" order={order}>
+  <div class="plate"><Media media={wall!} /></div>
+  <div class="tower-clock" data-tower-clock>
+    <div class="windows-of-clock">
+      {[0, 1].map((n) => (
+        <div class="window-of-clock" data-window-of-clock>
+          <div class="figures" data-figures={n}><Media media={n ? { ...figures!, alt: '' } : figures!} /></div>
+          <div class="shutter" data-shutter></div>
+        </div>
+      ))}
+    </div>
+    <div class="face" data-face>
+      <Media media={dial!} />
+      <div class="zodiac" data-turn="ring"><Media media={ring!} /></div>
+      <svg class="hand-of-clock" data-turn="moon" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M-1.6 0 L-1 -62 H1 L1.6 0z" fill="#c9d3dc" /><circle cy="-52" r="7.5" fill="#1a2230" /><path d="M0 -59.5 a7.5 7.5 0 0 1 0 15z" fill="#eef1f4" /></svg>
+      <svg class="hand-of-clock" data-turn="sun" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M-2 14 L-1.4 -84 H1.4 L2 14z" fill="#e2b04a" /><circle cy="-66" r="8" fill="#f3c04f" /><path d="M-5 -84 L0 -95 L5 -84z" fill="#e2b04a" /><circle r="5" fill="#e2b04a" /></svg>
+    </div>
+  </div>
+</ChapterShell>

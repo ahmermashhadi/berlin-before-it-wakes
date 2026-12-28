@@ -1,0 +1,17 @@
+---
+import Media from '../../components/Media.astro';
+import type { Chapter, City } from '../../content/types.ts';
+import TheEarly from '../the-early/Chapter.astro';
+import '../first-boat/cards.css';
+
+interface Props {
+  chapter: Chapter;
+  order: number;
+  city: City;
+}
+const { chapter, order, city } = Astro.props;
+---
+
+<TheEarly chapter={chapter} order={order} city={city}>
+  <div class="plate" slot="ground"><Media media={chapter.media[0]!} /></div>
+</TheEarly>

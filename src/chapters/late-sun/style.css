@@ -1,0 +1,5 @@
+.sun-is-up { opacity: 0; }
+@media (max-height: 500px) {
+  .story-on .stage-late-sun .words p { font-size: min(2.25rem, 10.5svh); }
+}
+html:not(.story-on) .sun-is-up { display: none; }

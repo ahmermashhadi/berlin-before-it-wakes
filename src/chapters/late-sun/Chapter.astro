@@ -1,0 +1,21 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Footing from '../../components/Footing.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The river before sunrise, and the same view after it. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [night, day] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="late-sun" order={order}>
+  <div class="plate"><Media media={night!} /></div>
+  <div class="plate sun-is-up" data-after><Media media={day!} /></div>
+  <Footing />
+</ChapterShell>

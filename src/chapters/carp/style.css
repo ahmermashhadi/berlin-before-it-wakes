@@ -1,0 +1,12 @@
+/* The tub in the picture: its middle at 50 % 42 %, and the water reaches 25 % of the height from there. */
+.pond { position: absolute; left: calc(50% - 25% * 9 / 16); top: 17%; width: calc(50% * 9 / 16); aspect-ratio: 1; }
+.carp { position: absolute; left: 50%; top: 50%; width: calc(46% * var(--long)); aspect-ratio: 480 / 190; margin: calc(-9.1% * var(--long)) calc(-23% * var(--long)); }
+/* Larger than the screen, and moved to the right, beside the words. */
+@media (orientation: landscape) {
+  .stage-carp .plate { width: max(130vw, 231.1svh); height: max(130svh, 73.13vw); margin-left: calc(max(130vw, 231.1svh) / -2 + 15vw); margin-top: calc(max(130svh, 73.13vw) / -2 + 3svh); }
+  .story-on[data-city] .stage-carp .words { background: radial-gradient(60% 125% at 0 100%, rgb(var(--shade) / 0.94), rgb(var(--shade) / 0.86) 66%, transparent); }
+}
+@media (max-height: 500px) {
+  .story-on .stage-carp .words p { font-size: min(2.25rem, 10.5svh); }
+}
+html:not(.story-on) .pond { display: none; }

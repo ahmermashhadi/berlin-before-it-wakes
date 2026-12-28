@@ -3,10 +3,11 @@ import { expect, test } from 'vitest';
 import { berlin } from '../../src/content/berlin/index.ts';
 import { istanbul } from '../../src/content/istanbul/index.ts';
 import { karachi } from '../../src/content/karachi/index.ts';
+import { prague } from '../../src/content/prague/index.ts';
 import { tokyo } from '../../src/content/tokyo/index.ts';
 
 const { chapters, people } = berlin;
-const cities = [berlin, karachi, istanbul, tokyo];
+const cities = [berlin, karachi, istanbul, tokyo, prague];
 
 test('chapters follow the approved times and lengths', () => {
   expect(chapters.map((c) => [c.slug, c.startMinute, c.screens])).toEqual([
@@ -114,12 +115,28 @@ test('Tokyo follows the times and lengths of its design', () => {
   expect(tokyo.people.map((p) => p.slug)).toEqual(['guard', 'owner', 'filler', 'buyer']);
 });
 
+test('Prague follows the times and lengths of its design', () => {
+  expect(prague.chapters.map((c) => [c.id, c.startMinute, c.screens])).toEqual([
+    ['0640', 400, 2.5],
+    ['0710', 430, 3.5],
+    ['0750', 470, 2.5],
+    ['0855', 535, 3.5],
+    ['1100', 660, 3],
+    ['1330', 810, 2.5],
+    ['1545', 945, 3.5],
+    ['1800', 1080, 3],
+    ['2030', 1230, 3.5],
+    ['2330', 1410, 2],
+  ]);
+  expect(prague.people.map((p) => p.slug)).toEqual(['keeper', 'puppet-maker', 'lamplighter', 'carp-seller']);
+});
+
 test('the typeface has every letter of the stories', () => {
   const ranges = [...readFileSync('node_modules/@fontsource/barlow-condensed/500.css', 'utf8').matchAll(/unicode-range:\s*([^;]+);/g)]
     .flatMap(([, list]) => list!.split(','))
     .map((range) => range.trim().replace('U+', '').split('-').map((code) => parseInt(code, 16)))
     .map(([from, to]) => [from!, to ?? from!] as const);
-  const texts = cities.flatMap((city) => [city.name, city.title, ...city.chapters.flatMap((c) => [c.title, ...c.lines]), ...city.people.flatMap((p) => [p.name, p.role, p.text])]).join('') + 'ğĞıİşŞçÇöÖüÜ';
+  const texts = cities.flatMap((city) => [city.name, city.title, ...city.chapters.flatMap((c) => [c.title, ...c.lines]), ...city.people.flatMap((p) => [p.name, p.role, p.text])]).join('') + 'ğĞıİşŞçÇöÖüÜ' + 'áčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ';
   const missing = [...new Set(texts)].filter((letter) => !ranges.some(([from, to]) => letter.codePointAt(0)! >= from && letter.codePointAt(0)! <= to));
   expect(missing).toEqual([]);
 });

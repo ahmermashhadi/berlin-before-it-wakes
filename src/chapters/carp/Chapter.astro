@@ -1,0 +1,24 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import { CARP } from './pond.ts';
+import './style.css';
+
+interface Props {
+  /** The tub, and one carp that is used for all. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [tub, fish] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="carp" order={order}>
+  <div class="plate">
+    <Media media={tub!} />
+    <div class="pond" data-pond>
+      {Array.from({ length: CARP }, (_, i) => <div class="carp" data-carp style={`--long:${[1, 0.86, 1.08, 0.78, 0.95, 0.9, 1.02][i % 7]}`}><Media media={i ? { ...fish!, alt: '' } : fish!} /></div>)}
+    </div>
+  </div>
+</ChapterShell>
