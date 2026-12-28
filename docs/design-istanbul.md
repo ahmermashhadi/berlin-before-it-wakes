@@ -1,6 +1,6 @@
 # Istanbul, shore to shore: design
 
-**Status:** proposal, 2026-12-28. Not approved, and no code is written.
+**Status:** approved by the user on 2026-12-28. No code is written. See [the build plan](plan-istanbul.md).
 **Builds on:** [Berlin](design.md), [Karachi](design-karachi.md) and [the front page](design-arrivals.md). Their rules for motion, sound, accessibility, loading and tests apply here.
 **Title:** a working title.
 
@@ -10,7 +10,7 @@ A scroll story of one night in Istanbul, from the last light at 17:50 to the fir
 
 The water also gives the story its shape. It leaves one shore in the evening and comes back to it in the morning.
 
-Decided by the user: Istanbul comes third, with its own design. Dusk to dawn, the crossing and the fishing lines were offered as a first idea and not turned down. The rest of this page is a proposal.
+Decided by the user: Istanbul comes third, with its own design. Dusk to dawn, the crossing and the fishing lines were offered as a first idea and not turned down. The rest was proposed here and approved as a whole.
 
 ## It fails if
 
