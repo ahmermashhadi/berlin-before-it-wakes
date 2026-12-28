@@ -130,7 +130,7 @@ Not checked yet: Safari, Firefox and a real phone.
 - Let someone who reads Japanese check the signs in Tokyo, and someone who lives in each city read the words
 - Have the two new cities reviewed independently, as the others were
 - Before filming the lamplighter in Prague, ask the city for the dates: in 2026 the rounds moved from Advent to January
-- [Paris](docs/design-paris.md) and [Mexico City](docs/design-mexico-city.md): read the [build plan](docs/plan-paris-mexico-city.md), then build. After them Reykjavík
+- Look at [Paris](docs/design-paris.md) at `/paris`. It is built on the branch `build/paris-mexico-city`, but no page leads there yet and search engines are told to leave it out. Then build [Mexico City](docs/design-mexico-city.md) and the front page for seven, tasks 7 to 13 of the [plan](docs/plan-paris-mexico-city.md). After them Reykjavík
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
 
@@ -151,6 +151,8 @@ Not checked yet: Safari, Firefox and a real phone.
 
 ## Decisions
 
+- Paris goes down through one house, and the clock names the level. The day comes slowly over its first street, but the ground under the words turns in one short moment
+- Every story is 29.5 screens long, Paris and Mexico City too
 - The scroll position is kept in the browser history in screen heights, so Back and reload return to the same minute on any screen size
 - If the story script takes longer than six seconds, the plain page stays
 - With reduced motion, clips show only their poster
