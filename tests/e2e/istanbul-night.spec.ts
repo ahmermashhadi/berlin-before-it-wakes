@@ -125,7 +125,7 @@ test.describe('the strait', () => {
       await page.setViewportSize({ width, height });
       await openIstanbul(page);
       const brightness = async () => {
-        await page.waitForLoadState('networkidle');
+        await page.evaluate(() => Promise.all([...document.querySelectorAll<HTMLImageElement>('.stage[data-visible="true"] img')].map((image) => image.decode())));
         const { channels } = await sharp(await page.screenshot()).removeAlpha().stats();
         return channels.reduce((sum, channel) => sum + channel.mean, 0) / 3;
       };

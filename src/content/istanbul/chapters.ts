@@ -117,7 +117,7 @@ export const chapters: Chapter[] = [
     startMinute: 1760,
     screens: 2.5,
     lines: ['The first thing the city agrees on.'],
-    media: [image('rings/oven', 'The mouth of a brick oven, glowing')],
+    media: [image('rings/oven', 'The mouth of a brick oven, glowing'), image('rings/tray', 'A wide wooden tray'), image('rings/ring', 'Rings of bread with sesame, stacked into a tower')],
     tone: 'bulbs',
   },
   {

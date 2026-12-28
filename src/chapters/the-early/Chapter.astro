@@ -13,6 +13,7 @@ const { chapter, order, city } = Astro.props;
 ---
 
 <ChapterShell chapter={chapter} scene="the-early" order={order}>
+  <slot name="ground" />
   <ul class="cards">
     {
       city.people.map((person) => (

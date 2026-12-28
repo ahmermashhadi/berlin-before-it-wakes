@@ -1,0 +1,26 @@
+---
+import Media from '../../components/Media.astro';
+import type { Chapter, City } from '../../content/types.ts';
+import TheEarly from '../the-early/Chapter.astro';
+import './style.css';
+
+interface Props {
+  /** The deck before sunrise, and the same deck after it. */
+  chapter: Chapter;
+  order: number;
+  city: City;
+}
+const { chapter, order, city } = Astro.props;
+const [night, day] = chapter.media;
+---
+
+<TheEarly chapter={chapter} order={order} city={city}>
+  <Fragment slot="ground">
+    <div class="deck-ground">
+      <div class="plate"><Media media={night!} /></div>
+      <div class="plate sunlit" data-sunlit><Media media={day!} /></div>
+      <div class="haze haze-night"></div>
+      <div class="haze haze-day"></div>
+    </div>
+  </Fragment>
+</TheEarly>

@@ -22,6 +22,19 @@ export type Story = {
   resume(): void;
 };
 
+/** Runs several motions on one stage. */
+export const together =
+  (...mounts: ((stage: HTMLElement) => ChapterMotion)[]) =>
+  (stage: HTMLElement): ChapterMotion => {
+    const all = mounts.map((mount) => mount(stage));
+    return {
+      enter: () => all.forEach((motion) => motion.enter?.()),
+      leave: () => all.forEach((motion) => motion.leave?.()),
+      update: (progress) => all.forEach((motion) => motion.update(progress)),
+      destroy: () => all.forEach((motion) => motion.destroy()),
+    };
+  };
+
 /** Length of the cross-fade into the next chapter, in screen heights. */
 const HANDOVER = 0.2;
 

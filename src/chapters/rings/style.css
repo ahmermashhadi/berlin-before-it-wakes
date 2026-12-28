@@ -1,0 +1,16 @@
+/* Each ring lies one step higher than the one before. */
+.tower { --ring: min(30vw, 46svh); --step: 3.3svh; position: absolute; right: 9vw; bottom: 9svh; width: var(--ring); height: calc(var(--step) * 15 + var(--ring) * 0.42); }
+.tray { position: absolute; left: -12%; right: -12%; bottom: calc(var(--ring) * -0.09); }
+.tray img, .ring-of-bread img { display: block; width: 100%; height: auto; }
+.ring-of-bread { position: absolute; left: var(--aside); bottom: calc(var(--n) * var(--step)); width: 100%; aspect-ratio: 500 / 210; }
+@media (orientation: portrait) {
+  .tower { --ring: min(56vw, 34svh); --step: min(2.7svh, (100svh - 24.5rem - var(--ring) * 0.42) / 15); right: calc(50vw - var(--ring) / 2); bottom: 17rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .tower { --step: 2.9svh; bottom: 11svh; right: 13vw; }
+}
+/* Beside the words, the tower stays in the light of the oven. */
+@media (orientation: landscape) {
+  .story-on[data-city] .stage.stage-rings .words { background: radial-gradient(66% 125% at 0 100%, rgb(var(--shade) / 0.94), rgb(var(--shade) / 0.86) 70%, transparent); }
+}
+html:not(.story-on) .tower { display: none; }

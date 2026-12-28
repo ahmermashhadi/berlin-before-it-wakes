@@ -1,0 +1,15 @@
+.deck-ground { position: absolute; inset: 0; }
+.sunlit { opacity: 0; }
+.haze { position: absolute; inset: 45% 0 0; transition: opacity 250ms linear; }
+.haze-night { background: linear-gradient(to top, rgb(var(--shade) / 0.92), rgb(var(--shade) / 0.74) 55%, transparent); }
+.haze-day { background: linear-gradient(to top, rgb(var(--shade-day) / 0.96), rgb(var(--shade-day) / 0.86) 60%, transparent); opacity: 0; }
+.stage[data-light='day'] > .deck-ground .haze-day { opacity: 1; }
+.stage[data-light='day'] > .deck-ground .haze-night { opacity: 0; }
+[data-city='istanbul'] .stage-the-early .cards { position: relative; }
+[data-city='istanbul'].story-on .stage-the-early .words { background: none; }
+[data-city='istanbul'].story-on .stage-the-early[data-light='day'] .words h2 { color: #7f3608; }
+[data-city='istanbul'].story-on .stage-the-early[data-light='day'] .words p { color: var(--dark); }
+/* Each person brings their own ground, so names stay readable in any light. */
+[data-city='istanbul'] .stage-the-early .card { background: #0d2830; padding-bottom: 0.7rem; }
+[data-city='istanbul'] .stage-the-early :is(.card-name, .card-role) { padding: 0 0.8rem; }
+html:not(.story-on) :is(.haze, .sunlit) { display: none; }
