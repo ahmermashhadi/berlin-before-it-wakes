@@ -1,0 +1,18 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+---
+
+<ChapterShell chapter={chapter} scene="sixth-floor" order={order}>
+  <div class="plate"><Media media={chapter.media[0]!} /></div>
+  <div class="shade-of-room" aria-hidden="true"></div>
+  <div class="sun" data-sun aria-hidden="true"><i></i><i></i></div>
+</ChapterShell>

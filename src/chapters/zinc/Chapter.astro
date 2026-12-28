@@ -1,0 +1,20 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The bare boards, and the roofer. The sheets are drawn here, because each one moves. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [boards, roofer] = chapter.media;
+---
+
+<ChapterShell chapter={chapter} scene="zinc" order={order}>
+  <div class="plate"><Media media={boards!} /></div>
+  <div class="sheets" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <div class="sheet" data-sheet style={`--shade-of-sheet:${((i * 5) % 7) / 7}`}><div class="sky-in-zinc" data-reflection></div></div>)}</div>
+  <div class="roofer" data-roofer><Media media={roofer!} /></div>
+</ChapterShell>

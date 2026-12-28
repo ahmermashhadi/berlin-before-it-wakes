@@ -1,0 +1,5 @@
+/* The room is a little darker than its picture, so the sun can be seen in it. */
+.shade-of-room { position: absolute; inset: 0; background: linear-gradient(rgb(60 52 70 / 0.12), rgb(60 52 70 / 0.34)); }
+.sun { position: absolute; left: 0; top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6%; width: min(34svh, 34vw); height: min(34svh, 34vw); filter: blur(2px); }
+.sun i { background: linear-gradient(#fffbe2, #ffeab0); opacity: 0.82; box-shadow: 0 0 3rem 1rem rgb(255 240 190 / 0.5); }
+html:not(.story-on) :is(.sun, .shade-of-room) { display: none; }

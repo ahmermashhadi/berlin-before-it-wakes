@@ -1,0 +1,12 @@
+/* A pixel too wide, because a sixth of a screen is rarely a whole number of pixels. */
+.sheets { position: absolute; inset: 0 -1px -1px 0; display: grid; grid-template: repeat(3, 1fr) / repeat(6, 1fr); }
+.sheet { position: relative; opacity: 0; background: linear-gradient(90deg, #5f707e 0 2px, #cfd9e1 2px 5px, transparent 5px), linear-gradient(#6f7f8c 0 3px, transparent 3px), linear-gradient(115deg, #8c9ba8, #a9b6c1 45%, #8fa0ad); box-shadow: 0 0.6rem 1.2rem rgb(20 28 44 / 0.18); }
+.sheet::after { content: ''; position: absolute; inset: 0; background: #33475a; opacity: calc(var(--shade-of-sheet) * 0.14); }
+.sky-in-zinc { position: absolute; inset: 3px 0 0 5px; opacity: 0; background: linear-gradient(160deg, rgb(214 236 252 / 0.95), rgb(150 196 232 / 0.75) 45%, rgb(230 240 246 / 0.8)); }
+.roofer { position: absolute; right: 6vw; bottom: 26svh; width: min(52svh, 44vw); aspect-ratio: 1; transform-origin: 50% 94%; }
+@media (max-aspect-ratio: 1/1) {
+  .sheets { grid-template: repeat(6, 1fr) / repeat(3, 1fr); }
+  .roofer { right: 2vw; bottom: 40svh; width: 62vw; }
+}
+@media (max-height: 500px) { .roofer { bottom: 10svh; width: 66svh; } }
+html:not(.story-on) :is(.sheets, .roofer) { display: none; }

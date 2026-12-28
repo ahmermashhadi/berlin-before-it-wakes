@@ -70,9 +70,10 @@ const { chapter, scene, order, linesFrom } = Astro.props;
   :where([data-city]):not([data-city='berlin']) .stage:not([data-tone]) .words, :where([data-city]):not([data-city='berlin']) .stage[data-tone='bulbs'] .words { background: linear-gradient(to top, rgb(var(--shade) / 0.9), rgb(var(--shade) / 0.74) 55%, transparent); }
   /* Istanbul's evening keeps its copper. */
   [data-city='istanbul'] .stage[data-tone='day'] .words { background: linear-gradient(to top, rgb(var(--shade-day) / 0.92), rgb(var(--shade-day) / 0.78) 60%, transparent); }
-  /* Tokyo's days are pale already, so its words clear only their own corner. */
+  /* The days of Tokyo and Paris are pale already, so their words clear only their own corner. */
   @media (orientation: landscape) {
     [data-city='tokyo'] .stage[data-tone='day'] .words { background: radial-gradient(78% 125% at 0 100%, rgb(var(--shade-day) / 0.95), rgb(var(--shade-day) / 0.88) 62%, transparent); }
+    [data-city='paris'] .stage[data-tone='day'] .words { background: radial-gradient(82% 100% at 0 100%, rgb(var(--shade-day) / 0.95), rgb(var(--shade-day) / 0.88) 70%, transparent); }
   }
   /* The clock shows it to those who can see it. */
   .story-on .words .chapter-level { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
