@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { keyAt } from '../../src/chapters/second-floor/tune.ts';
 import { contrastOf, inkOf, openStory, scrollToPosition } from './helpers.ts';
 
 const level = async (page: Page) => {
@@ -102,7 +103,7 @@ test.describe('Sixth floor', () => {
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
       await openStory(page, '/paris');
-      const walk = [];
+      const walk: Awaited<ReturnType<typeof at>>[] = [];
       for (let progress = 0; progress <= 1; progress += 0.1) walk.push(await at(page, progress));
       walk.slice(1).forEach(({ x }, i) => expect(x).toBeGreaterThan(walk[i]!.x));
       expect(walk.at(-1)!.x - walk[0]!.x).toBeGreaterThan(width * 0.45);
@@ -119,6 +120,385 @@ test.describe('Sixth floor', () => {
       const places = new Set<number>();
       for (const progress of [0.05, 0.2, 0.35, 0.65, 0.8, 0.95]) places.add(Math.round((await at(page, progress)).x));
       expect(places.size).toBe(2);
+    });
+  });
+});
+
+const wide = [...sizes, [3440, 1000], [320, 568]] as const;
+
+test.describe('Shutters', () => {
+  const at = (page: Page, progress: number) => scrollToPosition(page, 8 + 3.5 * progress);
+  const open = (page: Page) => page.locator('[data-shutters]').evaluateAll((all) => all.map((one) => (one as HTMLElement).dataset.open === 'true'));
+
+  test('one floor after the other fills the screen', async ({ page }) => {
+    for (const [width, height] of wide) {
+      await page.setViewportSize({ width, height });
+      await openStory(page, '/paris');
+      for (const [floor, progress] of [0.1, 0.5, 0.9].entries()) {
+        await at(page, progress);
+        const box = (await boxes(page, '[data-floor]'))[floor]!;
+        expect(box.left).toBeLessThanOrEqual(0.5);
+        expect(box.top).toBeLessThanOrEqual(0.5);
+        expect(box.right).toBeGreaterThanOrEqual(width - 0.5);
+        expect(box.bottom).toBeGreaterThanOrEqual(height - 0.5);
+      }
+      for (const progress of [0, 0.31, 0.7, 1]) {
+        await at(page, progress);
+        const [house] = [await boxes(page, '[data-floor]')];
+        expect(house[0]!.top).toBeLessThanOrEqual(0.5);
+        expect(house[2]!.bottom).toBeGreaterThanOrEqual(height - 0.5);
+      }
+    }
+  });
+
+  test('they are closed when a floor arrives, and open before it leaves', async ({ page }) => {
+    await openStory(page, '/paris');
+    for (const [progress, count] of [[0, 0], [0.22, 3], [0.4, 3], [0.6, 6], [0.78, 6], [0.99, 9]] as const) {
+      await at(page, progress);
+      expect((await open(page)).filter(Boolean).length, `at ${progress}`).toBe(count);
+    }
+  });
+
+  test('a press opens one early, and it stays open', async ({ page }) => {
+    await openStory(page, '/paris');
+    await at(page, 0.41);
+    const box = (await boxes(page, '[data-shutters]'))[5]!;
+    await page.mouse.click(box.left + box.width / 2, box.top + box.height / 2);
+    expect((await open(page)).slice(3, 6)).toEqual([false, false, true]);
+    await at(page, 0.4);
+    expect((await open(page))[5]).toBe(true);
+    // The leaves no longer cover the middle of the window.
+    await expect.poll(() => page.locator('[data-shutters]').nth(5).locator('[data-leaf]').first().evaluate((leaf, middle) => leaf.getBoundingClientRect().right < middle, box.left + 5)).toBe(true);
+  });
+
+  test('a finger on a window still scrolls the page', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
+    await openStory(page, '/paris');
+    await at(page, 0.41);
+    const before = await page.evaluate(() => scrollY);
+    const session = await context.newCDPSession(page);
+    const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', y: number) => session.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: 195, y }] });
+    await touch('touchStart', 480);
+    for (let y = 460; y >= 250; y -= 23) await touch('touchMove', y);
+    await touch('touchEnd', 250);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before + 100);
+    await context.close();
+  });
+
+  test.describe('with reduced motion', () => {
+    still();
+    test('they open without swinging', async ({ page }) => {
+      await openStory(page, '/paris');
+      await at(page, 0.2);
+      expect(await page.locator('[data-leaf]').evaluateAll((all) => all.every((leaf) => leaf.getAnimations().every((one) => (one as CSSTransition).transitionProperty !== 'transform')))).toBe(true);
+    });
+  });
+});
+
+test.describe('Second floor', () => {
+  const at = (page: Page, progress: number) => scrollToPosition(page, 11.5 + 3 * progress);
+  const down = (page: Page) => page.locator('[data-key]').evaluateAll((all) => all.flatMap((key, i) => ((key as HTMLElement).dataset.down === 'true' ? [i] : [])));
+
+  test('the scroll holds down one key at a time', async ({ page }) => {
+    await openStory(page, '/paris');
+    await expect(page.locator('[data-key]')).toHaveCount(14);
+    for (let progress = 0.05; progress < 1; progress += 0.09) {
+      await at(page, progress);
+      const real = await page.evaluate(() => scrollY / document.querySelector('.stage-ruler')!.getBoundingClientRect().height);
+      const key = keyAt((real - 11.5) / 3);
+      expect(await down(page)).toEqual(key === null ? [] : [key]);
+    }
+  });
+
+  test('the key under the cursor goes down, and comes up again', async ({ page }) => {
+    await openStory(page, '/paris');
+    await at(page, 0);
+    await page.mouse.move(640, 200);
+    const box = (await boxes(page, '[data-key]'))[12]!;
+    const up = box.top;
+    await page.mouse.move(box.left + box.width / 2, box.top + 60);
+    expect(await down(page)).toEqual([12]);
+    await page.waitForTimeout(150);
+    expect((await boxes(page, '[data-key]'))[12]!.top).toBeGreaterThan(up + 2);
+    await page.mouse.move(640, 200);
+    expect(await down(page)).toEqual([]);
+  });
+
+  test('the keyboard reaches both edges and the bottom', async ({ page }) => {
+    for (const [width, height] of wide) {
+      await page.setViewportSize({ width, height });
+      await openStory(page, '/paris');
+      await at(page, 0.5);
+      const keys = await boxes(page, '[data-key]');
+      expect(keys[0]!.left).toBeLessThanOrEqual(0.5);
+      expect(keys[13]!.right).toBeGreaterThanOrEqual(width - 0.5);
+      for (const key of keys) expect(key.bottom).toBeGreaterThanOrEqual(height - 0.5);
+    }
+  });
+
+  test.describe('with reduced motion', () => {
+    still();
+    test('a key changes its color and does not move', async ({ page }) => {
+      await openStory(page, '/paris');
+      await at(page, 0);
+      const look = () => page.locator('[data-key]').evaluateAll((all) => all.map((key) => ({ moved: getComputedStyle(key).transform, color: getComputedStyle(key).backgroundColor })));
+      const before = await look();
+      await page.evaluate(() => document.querySelectorAll<HTMLElement>('[data-key]').forEach((key) => (key.dataset.down = 'true')));
+      await expect.poll(async () => (await look())[3]!.color).not.toBe(before[3]!.color);
+      expect((await look()).map(({ moved }) => moved)).toEqual(before.map(({ moved }) => moved));
+    });
+  });
+});
+
+test.describe('The stairs', () => {
+  const at = (page: Page, progress: number) => scrollToPosition(page, 14.5 + 3 * progress);
+  /** The size of every flight in pixels, how far it has turned, and whether it is drawn. */
+  const flights = (page: Page, selector = '[data-flight]') => page.locator(selector).evaluateAll((all) => all.map((one) => {
+    const { a, b } = new DOMMatrix(getComputedStyle(one).transform);
+    return { size: Math.hypot(a, b) * (one as HTMLElement).offsetWidth, turn: (Math.atan2(b, a) * 180) / Math.PI, drawn: getComputedStyle(one).visibility === 'visible' };
+  }));
+
+  test('the reader falls through the middle, and never sees an edge', async ({ page }) => {
+    for (const [width, height] of [[1280, 800], [390, 844], [3440, 1000]] as const) {
+      await page.setViewportSize({ width, height });
+      await openStory(page, '/paris');
+      let before: Awaited<ReturnType<typeof flights>> | undefined;
+      const turned = Array.from({ length: 6 }, () => 0);
+      for (let step = 0; step <= 10; step++) {
+        await at(page, Math.min(step / 10, 0.999));
+        const now = await flights(page);
+        expect(now).toHaveLength(6);
+        const drawn = now.filter((flight) => flight.drawn).sort((one, other) => other.size - one.size);
+        expect(drawn[0]!.size).toBeGreaterThanOrEqual(Math.hypot(width, height));
+        // The hole in the middle of each flight is filled by the next one, and the last by the hall.
+        const [hall] = await flights(page, '[data-hall]');
+        [...drawn, hall!].slice(1).forEach((next, i) => expect(next.size).toBeGreaterThanOrEqual(drawn[i]!.size / 1.9 - 1));
+        if (before) {
+          const last = before;
+          now.forEach((flight, i) => {
+            expect(flight.size).toBeGreaterThan(last[i]!.size);
+            const turn = (flight.turn - last[i]!.turn + 540) % 360 - 180;
+            expect(turn).toBeGreaterThan(0);
+            turned[i]! += turn;
+          });
+        }
+        before = now;
+      }
+      for (const turn of turned) expect(turn).toBeLessThanOrEqual(120);
+    }
+  });
+
+  test('the caretaker is met on the way down', async ({ page }) => {
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      await openStory(page, '/paris');
+      for (const [progress, seen] of [[0.2, false], [0.48, true], [0.6, true], [0.9, false]] as const) {
+        await at(page, progress);
+        const [one] = await boxes(page, '[data-caretaker]');
+        const [x, y] = [(one!.left + one!.right) / 2, (one!.top + one!.bottom) / 2];
+        expect(one!.shown > 0.9 && x > 0 && x < width && y > 0 && y < height, `${width}x${height} at ${progress}`).toBe(seen);
+      }
+    }
+  });
+
+  test.describe('with reduced motion', () => {
+    still();
+    test('there are three still views', async ({ page }) => {
+      await openStory(page, '/paris');
+      const views = new Set<number>();
+      for (const progress of [0.05, 0.15, 0.25, 0.42, 0.5, 0.58, 0.75, 0.85, 0.95]) {
+        await at(page, progress);
+        views.add(Math.round((await flights(page))[5]!.size));
+      }
+      expect(views.size).toBe(3);
+    });
+  });
+});
+
+test.describe('The terrace', () => {
+  const at = (page: Page, progress: number) => scrollToPosition(page, 17.5 + 2.5 * progress);
+  const standing = (page: Page) => page.locator('[data-chair]').evaluateAll((all) => all.flatMap((chair, i) => {
+    const { opacity, transform } = getComputedStyle(chair);
+    return Number(opacity) === 1 && transform === 'none' ? [i] : [];
+  }));
+
+  test('the chairs come out one after another, from the door outward', async ({ page }) => {
+    await openStory(page, '/paris');
+    await at(page, 0.05);
+    expect(await standing(page)).toEqual([]);
+    for (const progress of [0.3, 0.5, 0.7]) {
+      await at(page, progress);
+      const now = await standing(page);
+      expect(now).toEqual(now.map((_, i) => i));
+      expect(now.length).toBeGreaterThan(0);
+      expect(now.length).toBeLessThan(12);
+    }
+    await at(page, 0.85);
+    expect(await standing(page)).toHaveLength(12);
+  });
+
+  test('no chair stands on the words or beside the screen', async ({ page }) => {
+    for (const [width, height] of wide) {
+      await page.setViewportSize({ width, height });
+      await openStory(page, '/paris');
+      for (const progress of [0.45, 0.9]) {
+        await at(page, progress);
+        const words = await page.locator('[data-chapter="1930"] :is(h2, [data-line])').evaluateAll((all) => all.map((one) => {
+          const range = document.createRange();
+          range.selectNodeContents(one);
+          const { left, right, top, bottom } = range.getBoundingClientRect();
+          return { left, right, top, bottom };
+        }));
+        await at(page, 0.9);
+        for (const chair of await boxes(page, '[data-chair]')) {
+          expect(chair.left).toBeGreaterThanOrEqual(0);
+          expect(chair.right).toBeLessThanOrEqual(width);
+          for (const word of words) expect(chair.left < word.right && chair.right > word.left && chair.top < word.bottom && chair.bottom > word.top, `${width}x${height}`).toBe(false);
+        }
+      }
+    }
+  });
+
+  test.describe('with reduced motion', () => {
+    still();
+    test('the chairs are folded, then open', async ({ page }) => {
+      await openStory(page, '/paris');
+      await at(page, 0.2);
+      expect(await standing(page)).toEqual([]);
+      await at(page, 0.85);
+      expect(await standing(page)).toHaveLength(12);
+    });
+  });
+});
+
+test('the last light goes while the four are outside', async ({ page }) => {
+  await openStory(page, '/paris');
+  const chapter = page.locator('[data-chapter="2140"]');
+  for (const [progress, ink] of [[0.1, 'dark'], [0.48, 'dark'], [0.52, 'light'], [0.95, 'light']] as const) {
+    await scrollToPosition(page, 20 + 4 * progress);
+    await page.waitForTimeout(350);
+    expect(await (await inkOf(page)).getAttribute('data-ink')).toBe(ink);
+    for (const words of [chapter.locator('h2'), chapter.locator('[data-line]').first(), page.locator(`[data-clock] [data-ink="${ink}"]`), ...(await chapter.locator('.card-name, .card-role').all())]) {
+      expect(await contrastOf(page, words), `at ${progress}`).toBeGreaterThan(4.5);
+    }
+  }
+});
+
+test.describe('Below', () => {
+  const at = (page: Page, progress: number) => scrollToPosition(page, 24 + 3 * progress);
+
+  test('the ground passes upward, from the pavement to the metro', async ({ page }) => {
+    for (const [width, height] of wide) {
+      await page.setViewportSize({ width, height });
+      await openStory(page, '/paris');
+      for (const [part, progress] of [0.05, 0.35, 0.65, 0.95].entries()) {
+        await at(page, progress);
+        const all = await boxes(page, '[data-layer]');
+        expect(all.findIndex(({ top, bottom }) => top < height / 2 && bottom > height / 2), `at ${progress}`).toBe(part);
+      }
+      for (let progress = 0; progress <= 1; progress += 0.1) {
+        await at(page, Math.min(progress, 0.999));
+        const all = await boxes(page, '[data-layer]');
+        expect(all[0]!.top).toBeLessThanOrEqual(0.5);
+        expect(all[3]!.bottom).toBeGreaterThanOrEqual(height - 0.5);
+        expect(Math.max(...all.map(({ left }) => left))).toBeLessThanOrEqual(0.5);
+        expect(Math.min(...all.map(({ right }) => right))).toBeGreaterThanOrEqual(width - 0.5);
+      }
+    }
+  });
+
+  test('a lit train comes in at the end', async ({ page }) => {
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      await openStory(page, '/paris');
+      const train = async (progress: number) => {
+        await at(page, progress);
+        return (await boxes(page, '[data-train]'))[0]!;
+      };
+      expect((await train(0.75)).left).toBeGreaterThanOrEqual(width);
+      const now = await train(0.9);
+      expect(now.left).toBeLessThan(width / 2);
+      expect(now.right).toBeGreaterThan(width / 2);
+      expect(now.top).toBeGreaterThan(0);
+      expect(now.top).toBeLessThan(height * 0.8);
+    }
+  });
+
+  test.describe('with reduced motion', () => {
+    still();
+    test('the layers fade into each other', async ({ page }) => {
+      await openStory(page, '/paris');
+      const places = new Set<number>();
+      for (let progress = 0.02; progress < 1; progress += 0.07) {
+        await at(page, progress);
+        const [ground] = await boxes(page, '[data-ground]');
+        if (ground!.shown > 0) places.add(Math.round(ground!.top));
+      }
+      expect(places.size).toBe(4);
+    });
+  });
+});
+
+test.describe('The whole house', () => {
+  const at = (page: Page, progress: number) => scrollToPosition(page, 27 + 2.5 * progress);
+  /** Where a share of the height of the house is on the screen. */
+  const house = async (page: Page) => {
+    const [box] = await boxes(page, '[data-house]');
+    return { ...box!, y: (share: number) => box!.top + box!.height * share, cover: (await boxes(page, '[data-whole]'))[0]!.shown };
+  };
+
+  test('it begins on the platform, shows the house, and ends on the roofs', async ({ page }) => {
+    for (const [width, height] of wide) {
+      await page.setViewportSize({ width, height });
+      await openStory(page, '/paris');
+      await at(page, 0.05);
+      const start = await house(page);
+      expect(start.cover).toBe(1);
+      expect(start.left).toBeLessThanOrEqual(0.5);
+      expect(start.right).toBeGreaterThanOrEqual(width - 0.5);
+      expect(start.y(3510 / 4400)).toBeLessThan(height * 0.2);
+      expect(start.bottom).toBeGreaterThanOrEqual(height - 0.5);
+
+      await at(page, 0.6);
+      const whole = await house(page);
+      expect(whole.cover).toBe(1);
+      expect(whole.top).toBeGreaterThanOrEqual(0);
+      expect(whole.bottom).toBeLessThanOrEqual(height);
+      expect(whole.height).toBeGreaterThan(height * 0.85);
+
+      await at(page, 0.8);
+      expect((await house(page)).cover).toBe(0);
+    }
+  });
+
+  test('the view only ever goes away from it', async ({ page }) => {
+    await openStory(page, '/paris');
+    let last = Infinity;
+    for (let progress = 0; progress <= 0.7; progress += 0.07) {
+      await at(page, progress);
+      const { height } = await house(page);
+      expect(height).toBeLessThanOrEqual(last + 0.5);
+      last = height;
+    }
+  });
+
+  test('every window across the street is lit at the end', async ({ page }) => {
+    await openStory(page, '/paris');
+    await at(page, 0.9);
+    expect(await page.locator('[data-chapter="0130"] [data-window]').evaluateAll((all) => all.length > 5 && all.every((one) => (one as HTMLElement).dataset.lit === 'true'))).toBe(true);
+  });
+
+  test.describe('with reduced motion', () => {
+    still();
+    test('the house is one still picture', async ({ page }) => {
+      await openStory(page, '/paris');
+      const sizes = new Set<number>();
+      for (const progress of [0.02, 0.2, 0.4, 0.6]) {
+        await at(page, progress);
+        sizes.add(Math.round((await house(page)).height));
+      }
+      expect(sizes.size).toBe(1);
     });
   });
 });

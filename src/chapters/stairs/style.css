@@ -1,0 +1,10 @@
+.stage-stairs { background: #d9c9a8; }
+.stairwell { position: absolute; inset: 0; }
+/* As large as the picture is drawn at most, so the motion only ever makes it smaller. */
+.round { position: absolute; left: 50%; top: 50%; width: 290vmax; aspect-ratio: 1; transform: translate(-50%, -50%) scale(0.5); }
+.depth { position: absolute; inset: 23%; border-radius: 50%; background: #1d1420; }
+.where { position: absolute; inset: 0; transform: rotate(-125deg); }
+.caretaker { position: absolute; left: 79%; top: 41%; width: 18%; aspect-ratio: 1; transform: rotate(90deg); }
+/* On an upright screen there is only room above and below the middle. */
+@media (orientation: portrait) { .where { transform: rotate(140deg); } }
+html:not(.story-on) :is([data-flight]:not([data-place='0']), .depth) { display: none; }

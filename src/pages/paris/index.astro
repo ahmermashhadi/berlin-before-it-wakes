@@ -5,8 +5,12 @@ import ChapterShell from '../../components/ChapterShell.astro';
 import Media from '../../components/Media.astro';
 import Empty from '../../chapters/empty/Chapter.astro';
 import FirstBoat from '../../chapters/first-boat/Chapter.astro';
+import SecondFloor from '../../chapters/second-floor/Chapter.astro';
+import Shutters from '../../chapters/shutters/Chapter.astro';
 import SixthFloor from '../../chapters/sixth-floor/Chapter.astro';
+import Stairs from '../../chapters/stairs/Chapter.astro';
 import Swifts from '../../chapters/roofs/Swifts.astro';
+import Terrace from '../../chapters/terrace/Chapter.astro';
 import Zinc from '../../chapters/zinc/Chapter.astro';
 import { front } from '../../content/front.ts';
 import { morning } from '../../content/paris/chapters.ts';
@@ -21,7 +25,10 @@ const plain = (order: number) => ({ ...at(order), scene: paris.chapters[order]!.
   <Empty {...at(0)} windows={paris.windows} title={paris.title} hint={paris.hint} until={front.streets.paris.night} after={morning}><Swifts slot="over" /></Empty>
   <Zinc {...at(1)} />
   <SixthFloor {...at(2)} />
-  {[3, 4, 5, 6].map((order) => <ChapterShell {...plain(order)}><div class="plate"><Media media={paris.chapters[order]!.media[0]!} /></div></ChapterShell>)}
+  <Shutters {...at(3)} />
+  <SecondFloor {...at(4)} />
+  <Stairs {...at(5)} />
+  <Terrace {...at(6)} />
   <FirstBoat {...at(7)} city={paris} />
   <ChapterShell {...plain(8)}><div class="plate"><Media media={paris.chapters[8]!.media[0]!} /></div></ChapterShell>
   <Empty {...at(9)} windows={paris.windows} />

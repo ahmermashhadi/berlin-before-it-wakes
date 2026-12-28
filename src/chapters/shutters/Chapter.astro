@@ -1,0 +1,33 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** One picture for each floor, from the top down. All of them have their windows in the same places. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+/** Where the windows of a floor begin, in percent of its width. */
+const windows = [12, 42, 72];
+---
+
+<ChapterShell chapter={chapter} scene="shutters" order={order}>
+  <div class="plate" data-front-of-house>
+    {
+      chapter.media.map((media, floor) => (
+        <div class="floor" data-floor style={`top:${floor * 100}%`}>
+          <Media media={media} />
+          {windows.map((left) => (
+            <div class="shutters" data-shutters style={`left:${left}%`} aria-hidden="true">
+              <div class="leaf leaf-left" data-leaf />
+              <div class="leaf leaf-right" data-leaf />
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</ChapterShell>

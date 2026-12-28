@@ -1,0 +1,7 @@
+/* The reader sits at the piano. The keys run out of the picture at the bottom, so the words stand on them. */
+.keyboard { position: absolute; isolation: isolate; inset: 56% 0 0; overflow: hidden; background: #2a1711; box-shadow: inset 0 0.8rem 1rem rgb(20 8 4 / 0.5); }
+.key { position: absolute; top: 0; bottom: -6%; width: calc(100% / 14); border: solid #b9b2a4; border-width: 0 1px 0 0; background-color: #fffdf6; transition: transform 90ms ease-out, background-color 90ms ease-out; }
+.key[data-down='true'] { transform: translateY(1.6svh); background-color: #f2d9a6; }
+.sharp { position: absolute; z-index: 1; top: 0; width: 4%; height: 38%; margin-left: -2%; border-radius: 0 0 0.3rem 0.3rem; background: linear-gradient(90deg, #3a3a44, #22222a 30% 80%, #15151b); }
+@media (prefers-reduced-motion: reduce) { .key[data-down='true'] { transform: none; } }
+html:not(.story-on) .keyboard { display: none; }

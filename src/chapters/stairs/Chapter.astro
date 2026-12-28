@@ -1,0 +1,32 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** One turn of the stairs from above, the floor of the hall, and somebody on the way. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const [flight, hall, person] = chapter.media;
+const flights = 6;
+/** The person is on this flight, from the top. */
+const met = 3;
+---
+
+<ChapterShell chapter={chapter} scene="stairs" order={order}>
+  <div class="stairwell" data-stairwell>
+    <div class="round" data-hall><Media media={hall!} /></div>
+    {
+      Array.from({ length: flights }, (_, i) => flights - 1 - i).map((i) => (
+        <div class="round" data-flight data-place={i}>
+          <div class="depth" data-depth-below />
+          <Media media={i ? { ...flight!, alt: '' } : flight!} />
+          {i === met && <div class="where"><div class="caretaker" data-caretaker><Media media={person!} /></div></div>}
+        </div>
+      ))
+    }
+  </div>
+</ChapterShell>
