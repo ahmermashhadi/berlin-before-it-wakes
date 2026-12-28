@@ -1,5 +1,7 @@
 .whole { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#0f1a38, #35457a 60%, #a87f95); pointer-events: none; }
 .house { position: absolute; left: 50%; bottom: 0; height: 846svh; aspect-ratio: 2000 / 4400; transform: translate(-50%, 0); transform-origin: 50% 100%; }
+/* The view begins on white tiles, too bright for the clock. */
+.whole::after { content: ''; position: absolute; inset: 0 0 auto; height: 11rem; background: linear-gradient(rgb(var(--shade) / 0.6), rgb(var(--shade) / 0.5) 45%, transparent); }
 /* The ground on both sides of the house, from the street down. */
 .earth { position: absolute; z-index: -1; left: -500%; right: -500%; top: 77.8%; bottom: -60%; border-top: 9svh solid #8a8494; background: #3a3038; }
 /* The words clear only their own corner, so the metro stays in the picture. */

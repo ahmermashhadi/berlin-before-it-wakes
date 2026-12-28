@@ -44,7 +44,7 @@ const drawn = until && `data:image/webp;base64,${readFileSync(join(process.cwd()
             windows.map(([left, top, width, height], n) => (
               <span class="window" data-window data-lit={lit.includes(n) ? 'true' : undefined} data-always={lit.includes(n) ? '' : undefined} style={`left:${left}%;top:${top}%;width:${width}%;height:${height}%`} />
             ))}
-          {after && <div class="after" data-after><Media media={after[i]!} /></div>}
+          {after && <div class="later-light" data-after><Media media={after[i]!} /></div>}
         </div>
       ))
     }
