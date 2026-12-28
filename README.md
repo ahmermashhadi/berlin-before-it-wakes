@@ -92,7 +92,6 @@ Not checked yet: Safari, Firefox and a real phone.
 
 ## Next
 
-- Merge Istanbul from branch `build/istanbul`: [design](docs/design-istanbul.md), [plan](docs/plan-istanbul.md)
 - Check the open facts in Istanbul's design, above all whether large ships pass the strait at night, and let someone who lives there read the words
 - Next cities, in this order: Tokyo, Prague, Paris, Mexico City, Reykjavík
 - Try the site on a real phone, and in Safari and Firefox
