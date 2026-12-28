@@ -311,36 +311,55 @@ for (const [city, left, top, bright] of [['berlin', 1170, 458, 110], ['istanbul'
   expect(Math.min(...spots), spots.map(Math.round).join(' ')).toBeGreaterThan(bright);
 });
 
-for (const count of [3, 6, 8]) {
+/** Every city that was ever planned. */
+const planned = ['Mexico City', 'Reykjavík', 'Paris', 'Berlin', 'Prague', 'Istanbul', 'Karachi', 'Tokyo'];
+const seven = planned.filter((name) => name !== 'Reykjavík');
+
+/** Serves the real page with other cities on it. Every band is a copy of one that exists. */
+async function serveNames(page: Page, names: string[]) {
+  await page.route(/:\d+\/$/, async (route) => {
+    const response = await route.fetch();
+    const html = await response.text();
+    const bands = html.match(/<a [^>]*data-band=[\s\S]*?<\/a>/g)!;
+    const copies = names.map((name, i) =>
+      bands[i % bands.length]!
+        .replace(/(<h2[^>]*>)[^<]*/, `$1${name}`)
+        .replace(/--at:[^;]*;--size:[^"]*/, `--at:${i / names.length};--size:${1 / names.length}`));
+    const letters = Math.max(...names.flatMap((name) => name.split(' ')).map((word) => word.length));
+    const body = html
+      .replace(bands.join(''), copies.join(''))
+      .replace(/--count:\d+;--letters:\d+/, `--count:${names.length};--letters:${letters}`);
+    await route.fulfill({ response, body });
+  });
+  await page.goto('/');
+  await expect(bands(page)).toHaveCount(names.length);
+  await expect(page.locator('[data-time]').first()).toBeVisible();
+}
+const linesOf = (page: Page, name: string) => page.locator('h2', { hasText: name }).evaluate((title) => {
+  const range = document.createRange();
+  range.selectNodeContents(title);
+  return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size;
+});
+
+for (const count of [3, 6, 7, 8]) {
   test(`the names of ${count} cities stay within their bands on a wide screen`, async ({ page }) => {
-    await page.goto('/');
+    await serveNames(page, count === 7 ? seven : planned.slice(0, count));
     const cut = await page.evaluate((count) => {
-      const names = ['Mexico City', 'Reykjavík', 'Paris', 'Berlin', 'Prague', 'Istanbul', 'Karachi', 'Tokyo'].slice(0, count);
-      const front = document.querySelector('[data-front]')!;
-      const first = front.querySelector<HTMLElement>('[data-band]')!;
-      const copies = names.map((name) => {
-        const copy = first.cloneNode(true) as HTMLElement;
-        copy.style.transition = 'none';
-        copy.querySelector('h2')!.textContent = name;
-        return copy;
-      });
-      front.querySelectorAll('[data-band]').forEach((band) => band.remove());
-      front.append(...copies);
-      (front as HTMLElement).style.setProperty('--count', String(count));
-      (front as HTMLElement).style.setProperty('--letters', String(Math.max(...names.map((name) => name.length))));
+      const all = [...document.querySelectorAll<HTMLElement>('[data-band]')];
+      all.forEach((band) => (band.style.transition = 'none'));
       const cut: string[] = [];
       for (let wide = -1; wide < count; wide++) {
-        const all = count + (wide < 0 ? 0 : 0.45);
+        const sum = count + (wide < 0 ? 0 : 0.45);
         let at = 0;
-        copies.forEach((copy, i) => {
-          const size = (i === wide ? 1.45 : 1) / all;
-          copy.style.setProperty('--at', String(at));
-          copy.style.setProperty('--size', String(size));
+        all.forEach((band, i) => {
+          const size = (i === wide ? 1.45 : 1) / sum;
+          band.style.setProperty('--at', String(at));
+          band.style.setProperty('--size', String(size));
           at += size;
         });
-        copies.forEach((copy, i) => {
-          const end = copies[i + 1]?.getBoundingClientRect().x ?? innerWidth;
-          for (const word of copy.querySelectorAll('h2, time')) if (word.getBoundingClientRect().right > end) cut.push(`${names[i]}, ${wide} wide`);
+        all.forEach((band, i) => {
+          const end = all[i + 1]?.getBoundingClientRect().x ?? innerWidth;
+          for (const word of band.querySelectorAll('h2, time')) if (word.getBoundingClientRect().right > end) cut.push(`${band.textContent}, ${wide} wide`);
         });
       }
       return cut;
@@ -348,3 +367,63 @@ for (const count of [3, 6, 8]) {
     expect(cut).toEqual([]);
   });
 }
+
+test('seven names are large on a wide screen, and their times stand in one line', async ({ page }) => {
+  await serveNames(page, seven);
+  expect(await linesOf(page, 'Mexico City')).toBe(2);
+  expect(await linesOf(page, 'Paris')).toBe(1);
+  expect(await page.locator('h2').first().evaluate((name) => parseFloat(getComputedStyle(name).fontSize))).toBeGreaterThanOrEqual(36);
+  const tops = await page.locator('[data-time]').evaluateAll((all) => all.map((time) => time.getBoundingClientRect().top));
+  expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(1);
+});
+
+test('seven cities fit on a phone, and a small one scrolls a little', async ({ page }) => {
+  for (const [width, height, tall] of [[390, 844, 844], [360, 640, 728], [320, 568, 728]] as const) {
+    await page.setViewportSize({ width, height });
+    await serveNames(page, seven);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(tall);
+    expect(await linesOf(page, 'Mexico City')).toBe(1);
+    for (const large of [false, true]) {
+      if (large) await page.addStyleTag({ content: 'html { font-size: 200% }' });
+      await page.waitForTimeout(700);
+      const boxes = await page.locator('h1, header a, h2, [data-time]').evaluateAll((all) => all.map((word) => { const { x, y, right, bottom } = word.getBoundingClientRect(); return { x, y, right, bottom }; }));
+      boxes.forEach((a, i) => {
+        expect(a.x >= 0 && a.right <= width && a.bottom <= tall).toBe(true);
+        boxes.slice(i + 1).forEach((b) => expect(a.x < b.right && b.x < a.right && a.y < b.bottom - 1 && b.y < a.bottom - 1, `${width}, ${large}: ${JSON.stringify([a, b])}`).toBe(false));
+      });
+    }
+  }
+});
+
+test('a city opens from where it is on a page that has been scrolled', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await serveNames(page, seven);
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => scrollTo(0, 999));
+  expect(await page.evaluate(() => scrollY)).toBe(88);
+  const band = bands(page).nth(5);
+  const before = (await band.boundingBox())!.y;
+  await page.evaluate(() => {
+    const band = document.querySelectorAll('[data-band]')[5]!;
+    const seen: number[] = [];
+    Object.assign(window, { seen });
+    const look = () => { seen.push(band.getBoundingClientRect().top); requestAnimationFrame(look); };
+    document.addEventListener('click', look, { once: true, capture: true });
+  });
+  await page.route('**/{berlin,prague,istanbul,karachi,tokyo}', () => {});
+  await band.locator('h2').click({ noWaitAfter: true });
+  await page.waitForTimeout(400);
+  const seen = await page.evaluate(() => (window as unknown as { seen: number[] }).seen);
+  expect(Math.abs(seen[0]! - before)).toBeLessThan(2);
+  expect(seen.at(-1)!).toBeLessThan(before - 5); // On its way.
+  const end = await band.evaluate((one) => {
+    one.getAnimations().forEach((animation) => animation.finish());
+    return one.getBoundingClientRect().top;
+  });
+  expect(Math.abs(end)).toBeLessThan(1);
+  expect(await band.evaluate((one) => [one.style.getPropertyValue('--at'), one.style.getPropertyValue('--size')].map(Number))).toEqual([88 / 728, 640 / 728]);
+  expect(await page.evaluate(() => scrollY)).toBe(88);
+  await page.keyboard.press('Escape');
+  await expect.poll(async () => Math.abs((await band.boundingBox())!.y - before)).toBeLessThan(1);
+  expect(await page.evaluate(() => scrollY)).toBe(88);
+});

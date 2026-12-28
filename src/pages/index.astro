@@ -9,6 +9,7 @@ import { formatMinute } from '../lib/clock.ts';
 
 const fromWest = [...cities].sort((a, b) => a.place.longitude - b.place.longitude);
 const bands = bandsFor(fromWest.length);
+const longest = Math.max(...fromWest.flatMap((city) => city.name.split(' ')).map((word) => word.length));
 const old = berlin.chapters.map((chapter) => `#${chapter.id}`);
 ---
 
@@ -19,7 +20,7 @@ const old = berlin.chapters.map((chapter) => `#${chapter.id}`);
     leadOn();
     addEventListener('hashchange', leadOn);
   </script>
-  <main class="front" data-front style={`--count:${fromWest.length};--letters:${Math.max(...fromWest.map((city) => city.name.length))}`}>
+  <main class="front" data-front style={`--count:${fromWest.length};--letters:${longest}`}>
     <header>
       <h1>{front.heading}</h1>
       <a class="press" href="/about">{front.about}</a>
@@ -47,8 +48,8 @@ const old = berlin.chapters.map((chapter) => `#${chapter.id}`);
 </script>
 
 <style>
-  /* The longest name fits its band even while another band is wider. A letter is about 0.46 of its height wide. */
-  .front { --edge: min(var(--pad), 12vw / var(--count)); --name: calc((100vw / (var(--count) + 0.45) - 1.6 * var(--edge)) / (var(--letters) * 0.46)); position: relative; height: 100svh; overflow: hidden; overflow: clip; }
+  /* The longest word fits its band even while another band is wider. A letter is about 0.46 of its height wide. */
+  .front { --edge: min(var(--pad), 12vw / var(--count)); --name: calc((100vw / (var(--count) + 0.45) - 1.6 * var(--edge)) / (var(--letters) * 0.46)); --tall: 100svh; position: relative; height: var(--tall); overflow: hidden; overflow: clip; }
 
   /* Every band is as large as the screen and lies over the end of the one before it.
      So all that ever moves is where a band begins. */
@@ -64,7 +65,8 @@ const old = berlin.chapters.map((chapter) => `#${chapter.id}`);
     padding: clamp(2rem, 14svh, 9rem) var(--edge) calc(var(--pad) + env(safe-area-inset-bottom, 0px));
     background: linear-gradient(to top, rgb(var(--shade) / 0.9), rgb(var(--shade) / 0.74) 65%, transparent);
   }
-  h2 { width: max-content; font-size: min(22vw / var(--count), 26svh, var(--name)); line-height: 0.9; letter-spacing: -0.03em; }
+  /* Every word on its own line. */
+  h2 { width: min-content; font-size: min(22vw / var(--count), 26svh, var(--name)); line-height: 0.9; letter-spacing: -0.03em; }
   time { display: block; width: max-content; margin-top: 0.2em; color: var(--lamp); font-size: min(10vw / var(--count), 14svh, var(--name)); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
   time[hidden] { display: none; }
   .band:focus-visible { outline: none; }
@@ -100,18 +102,21 @@ const old = berlin.chapters.map((chapter) => `#${chapter.id}`);
   }
 
   @media (max-aspect-ratio: 1/1) {
-    .front { --edge: min(var(--pad), 8vw); }
+    /* A band never gets too low for its name and time. With many cities, a small phone scrolls a little. */
+    .front { --edge: min(var(--pad), 8vw); --tall: max(100svh, 104px * var(--count)); }
     /* Enlarged text leaves room for the first city. */
-    header { flex-wrap: nowrap; gap: 0.75rem; padding-inline: var(--edge); padding-top: calc(min(var(--pad) * 0.5, 2svh) + env(safe-area-inset-top, 0px)); }
-    h1, header a { font-size: min(1.375rem, 3.6svh, 5.8vw); padding-block: min(0.45rem, 0.85svh); }
+    header { flex-wrap: nowrap; gap: 0.75rem; padding-inline: var(--edge); padding-top: calc(min(var(--pad) * 0.5, 0.1 * var(--tall) / var(--count)) + env(safe-area-inset-top, 0px)); }
+    h1, header a { font-size: min(1.375rem, 3.6svh, 5.8vw); padding-block: min(0.45rem, 0.85svh, 0.05 * var(--tall) / var(--count)); }
     .band { transform: translateY(calc(var(--at) * 100%)); }
     .scene { transform: translateY(calc((var(--size) - 1) * 50%)); }
     /* The words stand at the end of the band, not of the screen. */
     /* However short the band, the shade is whole where the name begins. */
-    .label { --fade: calc(14svh / var(--count)); transform: translateY(calc((var(--size) - 1) * 100svh)); padding-top: var(--fade); padding-bottom: calc(min(var(--pad), 2.4svh) + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, rgb(var(--shade) / 0.74) var(--fade), rgb(var(--shade) / 0.9)); }
-    h2 { font-size: min(22vw, 26svh / var(--count)); }
-    time { font-size: min(11vw, 14svh / var(--count)); }
+    .label { --fade: calc(0.14 * var(--tall) / var(--count)); transform: translateY(calc((var(--size) - 1) * var(--tall))); padding-top: var(--fade); padding-bottom: calc(min(var(--pad), 2.4svh) + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, rgb(var(--shade) / 0.74) var(--fade), rgb(var(--shade) / 0.9)); }
+    h2 { width: max-content; font-size: min(22vw, 0.26 * var(--tall) / var(--count)); }
+    time { font-size: min(11vw, 0.14 * var(--tall) / var(--count)); }
   }
+
+  :global(html:has(.front[data-opening])) { overflow: hidden; }
 
   @media (prefers-reduced-motion: no-preference) {
     .front[data-moves] :is(.band, .scene, .label) { transition: transform 600ms var(--ease-out); }

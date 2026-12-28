@@ -12,3 +12,6 @@ export function bandsFor(count: number, active = -1): { at: number; size: number
     return band;
   });
 }
+
+/** The part of the page that is on the screen, for a page of the height `tall`. */
+export const inView = (tall: number, scrolled: number, screen: number): { at: number; size: number } => ({ at: scrolled / tall, size: screen / tall });

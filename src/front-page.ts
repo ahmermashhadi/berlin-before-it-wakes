@@ -1,5 +1,5 @@
 import { cities } from './content/cities.ts';
-import { bandsFor } from './lib/bands.ts';
+import { bandsFor, inView } from './lib/bands.ts';
 import { formatMinute } from './lib/clock.ts';
 import { dayIn } from './lib/daylight.ts';
 import { prefersReducedMotion } from './lib/env.ts';
@@ -40,6 +40,8 @@ function place(element: HTMLElement, { at, size }: { at: number; size: number })
   element.style.setProperty('--at', String(at));
   element.style.setProperty('--size', String(size));
 }
+/** Where a band covers the screen. A small phone may have scrolled the page. */
+const screenful = () => inView(front.offsetHeight, scrollY, Math.min(front.offsetHeight, document.documentElement.clientHeight));
 const spread = (active = -1) => bandsFor(bands.length, active).forEach((share, i) => place(bands[i]!.element, share));
 
 function leave(band: Band) {
@@ -60,7 +62,7 @@ function open(band: Band) {
   const chosen = bands.indexOf(band);
   // Those before it stay where they are and are covered. Those after it leave.
   bands.forEach(({ element }, i) => {
-    if (i === chosen) place(element, { at: 0, size: 1 });
+    if (i === chosen) place(element, screenful());
     else if (i > chosen) element.style.setProperty('--at', '1');
   });
   band.day.style.opacity = beginsBy(band.city.turns) === 'day' ? '1' : '0';
@@ -94,7 +96,7 @@ function fade(band: Band) {
   else day.remove();
   copy.dataset.copy = '';
   copy.inert = true;
-  place(copy, { at: 0, size: 1 });
+  place(copy, screenful());
   front.append(copy);
   copy.style.zIndex = '2';
   copy.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }).finished.then(() => leave(band), () => {});
