@@ -76,7 +76,6 @@ Not checked yet: Safari, Firefox and a real phone.
 
 ## Next
 
-- Look at Berlin's day on branch `build/berlin-day`, then decide about merging it
 - Decide about the [connecting page](docs/design-arrivals.md), then build it
 - Next cities, in this order: Istanbul, Tokyo, Prague, Paris, Mexico City, Reykjavík
 - Try the site on a real phone, and in Safari and Firefox

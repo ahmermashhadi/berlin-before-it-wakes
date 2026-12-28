@@ -1,6 +1,6 @@
 # Berlin, lamp to lamp: design and plan
 
-**Status:** direction chosen by the user on 2026-12-27 ("Continue into the day", then "keep going" while away). The recommended approach A was taken without a separate approval, so the work stays on branch `build/berlin-day` until the user has seen it.
+**Status:** direction chosen by the user on 2026-12-27 ("Continue into the day", then "keep going" while away). The recommended approach A was taken without a separate approval, so the work stayed on its own branch until the user had it merged on 2026-12-28.
 **Builds on:** [the Berlin design](design.md) and [the Karachi design](design-karachi.md). Their motion, sound, accessibility and loading rules apply.
 **Title:** a working title.
 
