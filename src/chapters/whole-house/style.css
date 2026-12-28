@@ -1,0 +1,9 @@
+.whole { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#0f1a38, #35457a 60%, #a87f95); pointer-events: none; }
+.house { position: absolute; left: 50%; bottom: 0; height: 846svh; aspect-ratio: 2000 / 4400; transform: translate(-50%, 0); transform-origin: 50% 100%; }
+/* The ground on both sides of the house, from the street down. */
+.earth { position: absolute; z-index: -1; left: -500%; right: -500%; top: 77.8%; bottom: -60%; border-top: 9svh solid #8a8494; background: #3a3038; }
+/* The words clear only their own corner, so the metro stays in the picture. */
+@media (orientation: landscape) {
+  [data-city='paris'] :is([data-chapter='0030'], [data-chapter='0130']) .stage .words { background: radial-gradient(72% 100% at 0 100%, rgb(var(--shade) / 0.92), rgb(var(--shade) / 0.8) 62%, transparent); }
+}
+html:not(.story-on) .whole { display: none; }

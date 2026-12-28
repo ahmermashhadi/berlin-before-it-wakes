@@ -1,0 +1,25 @@
+---
+import Footing from '../../components/Footing.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter, City } from '../../content/types.ts';
+import TheEarly from '../the-early/Chapter.astro';
+import '../first-boat/cards.css';
+import './style.css';
+
+interface Props {
+  /** The street in the last light, and the same street after it. */
+  chapter: Chapter;
+  order: number;
+  city: City;
+}
+const { chapter, order, city } = Astro.props;
+const [gold, violet] = chapter.media;
+---
+
+<TheEarly chapter={chapter} order={order} city={city}>
+  <Fragment slot="ground">
+    <div class="plate"><Media media={gold!} /></div>
+    <div class="plate evening" data-after><Media media={violet!} /></div>
+    <Footing />
+  </Fragment>
+</TheEarly>

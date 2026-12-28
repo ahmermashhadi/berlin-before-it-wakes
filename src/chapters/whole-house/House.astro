@@ -1,0 +1,17 @@
+---
+import Media from '../../components/Media.astro';
+import type { Media as Picture } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** The house cut open, from the chimneys down to the metro. */
+  media: Picture;
+}
+---
+
+<div class="whole" data-whole>
+  <div class="house" data-house>
+    <div class="earth"></div>
+    <Media media={Astro.props.media} />
+  </div>
+</div>

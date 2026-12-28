@@ -1,0 +1,4 @@
+.layer { position: absolute; left: 0; width: 100%; height: 100%; }
+/* Its wheels stand on the nearer rail. The part before the stage is cut off by it. */
+.train { position: absolute; left: 0; bottom: 4.6%; width: 125%; aspect-ratio: 3000 / 620; transform: translateX(-10%); }
+html:not(.story-on) .layer:not(:first-child) { display: none; }

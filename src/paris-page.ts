@@ -1,3 +1,4 @@
+import { below } from './chapters/below/motion.ts';
 import { emptyStreet } from './chapters/empty/motion.ts';
 import { swifts } from './chapters/roofs/swifts.ts';
 import { secondFloor } from './chapters/second-floor/motion.ts';
@@ -6,6 +7,7 @@ import { sixthFloor } from './chapters/sixth-floor/motion.ts';
 import { stairs } from './chapters/stairs/motion.ts';
 import { terrace } from './chapters/terrace/motion.ts';
 import { theEarly } from './chapters/the-early/motion.ts';
+import { wholeHouse } from './chapters/whole-house/motion.ts';
 import { zinc } from './chapters/zinc/motion.ts';
 import { paris } from './content/paris/index.ts';
 import { dawn } from './lib/dawn.ts';
@@ -20,6 +22,7 @@ startPage(paris, (story) => {
   story.register('1500', secondFloor);
   story.register('1730', stairs);
   story.register('1930', terrace);
-  story.register('2140', theEarly(story, paris));
-  story.register('0130', emptyStreet);
+  story.register('2140', together(dawn({ at: 0.5, to: 'night' }), theEarly(story, paris)));
+  story.register('0030', below);
+  story.register('0130', together(emptyStreet, wholeHouse));
 });

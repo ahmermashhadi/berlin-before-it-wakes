@@ -1,0 +1,2 @@
+.evening { opacity: 0; }
+html:not(.story-on) .evening { display: none; }

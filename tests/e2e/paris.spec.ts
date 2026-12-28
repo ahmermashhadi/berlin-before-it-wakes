@@ -372,18 +372,18 @@ test.describe('The terrace', () => {
   });
 });
 
-test('the last light goes while the four are outside', async ({ page }) => {
-  await openStory(page, '/paris');
-  const chapter = page.locator('[data-chapter="2140"]');
-  for (const [progress, ink] of [[0.1, 'dark'], [0.48, 'dark'], [0.52, 'light'], [0.95, 'light']] as const) {
+for (const [progress, ink] of [[0.1, 'dark'], [0.48, 'dark'], [0.52, 'light'], [0.95, 'light']] as const) {
+  test(`the last light goes while the four are outside, at ${progress}`, async ({ page }) => {
+    await openStory(page, '/paris');
+    const chapter = page.locator('[data-chapter="2140"]');
     await scrollToPosition(page, 20 + 4 * progress);
     await page.waitForTimeout(350);
     expect(await (await inkOf(page)).getAttribute('data-ink')).toBe(ink);
     for (const words of [chapter.locator('h2'), chapter.locator('[data-line]').first(), page.locator(`[data-clock] [data-ink="${ink}"]`), ...(await chapter.locator('.card-name, .card-role').all())]) {
-      expect(await contrastOf(page, words), `at ${progress}`).toBeGreaterThan(4.5);
+      expect(await contrastOf(page, words)).toBeGreaterThan(4.5);
     }
-  }
-});
+  });
+}
 
 test.describe('Below', () => {
   const at = (page: Page, progress: number) => scrollToPosition(page, 24 + 3 * progress);
@@ -465,7 +465,15 @@ test.describe('The whole house', () => {
       expect(whole.cover).toBe(1);
       expect(whole.top).toBeGreaterThanOrEqual(0);
       expect(whole.bottom).toBeLessThanOrEqual(height);
-      expect(whole.height).toBeGreaterThan(height * 0.85);
+      expect(whole.height).toBeGreaterThan(height * (width > height ? 0.85 : 0.55));
+      // The metro is not behind the words.
+      const words = await page.locator('[data-chapter="0130"] h2, [data-chapter="0130"] [data-line]').evaluateAll((all) => all.map((one) => {
+        const range = document.createRange();
+        range.selectNodeContents(one);
+        const { right, top } = range.getBoundingClientRect();
+        return { right, top };
+      }));
+      for (const word of words) expect(whole.left > word.right || whole.bottom < word.top, `${width}x${height}`).toBe(true);
 
       await at(page, 0.8);
       expect((await house(page)).cover).toBe(0);

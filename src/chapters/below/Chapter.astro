@@ -1,0 +1,21 @@
+---
+import ChapterShell from '../../components/ChapterShell.astro';
+import Media from '../../components/Media.astro';
+import type { Chapter } from '../../content/types.ts';
+import './style.css';
+
+interface Props {
+  /** Four cuts through the ground, from the top down, and the train in the last one. */
+  chapter: Chapter;
+  order: number;
+}
+const { chapter, order } = Astro.props;
+const layers = chapter.media.slice(0, 4);
+const train = chapter.media[4]!;
+---
+
+<ChapterShell chapter={chapter} scene="below" order={order}>
+  <div class="plate" data-ground>
+    {layers.map((media, i) => <div class="layer" data-layer style={`top:${i * 100}%`}><Media media={media} />{i === 3 && <div class="train" data-train><Media media={train} /></div>}</div>)}
+  </div>
+</ChapterShell>
