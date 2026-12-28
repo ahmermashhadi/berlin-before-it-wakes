@@ -18,6 +18,10 @@ npm run dev
 
 Checks: `npm run verify` runs the type check, unit tests and browser tests side by side. Browser tests use the installed Google Chrome.
 
+## Put it online
+
+Cloudflare builds `main` with `npm run build` and serves `dist/`, as set in `wrangler.jsonc`. The `name` in that file must be the name of the project in Cloudflare.
+
 ## Replace the placeholders
 
 Every picture and sound is a drawn or generated stand-in. To swap one, save your file over it in `public/media/`, with the same name and format. No code changes are needed.

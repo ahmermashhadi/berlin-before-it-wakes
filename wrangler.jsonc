@@ -1,0 +1,11 @@
+{
+  // Cloudflare only serves the finished files in dist/. Without this file, its deploy command
+  // adds an adapter of its own, which cannot build this site.
+  "name": "berlin-before-it-wakes",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Pages live at /berlin, not /berlin/.
+    "html_handling": "drop-trailing-slash"
+  }
+}
