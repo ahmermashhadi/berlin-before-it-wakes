@@ -77,7 +77,7 @@ Not checked yet: Safari, Firefox and a real phone.
 
 ## Next
 
-- Build Istanbul: [design](docs/design-istanbul.md), [plan](docs/plan-istanbul.md)
+- Finish Istanbul on branch `build/istanbul`: [design](docs/design-istanbul.md), [plan](docs/plan-istanbul.md). Tasks 1 to 4 are built, which gives its street, its people and the first three chapters. Tasks 5 to 10 are open. Until Task 9 it is at `/istanbul` only and not on the front page
 - Next cities, in this order: Istanbul, Tokyo, Prague, Paris, Mexico City, Reykjavík
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
@@ -109,4 +109,6 @@ Not checked yet: Safari, Firefox and a real phone.
 - Escape calls off a city that is opening. If its story does not come within eight seconds, the front page returns by itself
 - Menus and footers lead to the front page instead of naming every other city
 - Berlin's title stands on its street, not on black, so the street that opens on the front page stays in view
+- A story may begin by day. Istanbul's words then stand on a warm haze, so its evening keeps its copper color
+- Between day and night, Istanbul's crossing has a dusk of its own color. Fading one picture into the other alone looked gray
 - In the Späti the page turns dark although it is day outside, because the shop is

@@ -264,7 +264,11 @@ test('on a slow first visit the street stays in view until the story has drawn i
     void session.send('Page.screencastFrameAck', { sessionId });
   });
   await page.locator('[data-band="berlin"] h2').click({ noWaitAfter: true });
-  await page.waitForTimeout(800); // The lamp has come into view by now.
+  // The street has slid into place, and with it the lamp, once the clock has arrived in its corner.
+  await page.waitForFunction(() => {
+    const corner = document.querySelector<HTMLElement>('[data-corner]')!;
+    return !corner.hidden && corner.getAnimations().length === 0;
+  });
   await session.send('Page.startScreencast', { format: 'jpeg', quality: 60 });
   await page.waitForURL(/\/berlin$/);
   await page.waitForLoadState('networkidle');
