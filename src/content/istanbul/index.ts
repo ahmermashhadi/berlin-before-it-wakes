@@ -14,7 +14,7 @@ export const istanbul: City = {
   people,
   peopleChapter: '0700',
   turns: [
-    { from: 1105, to: 1106, into: 'night' },
+    { from: 1105.4, to: 1105.6, into: 'night' },
     { from: 1876, to: 1877, into: 'day' },
   ],
   windows,

@@ -10,7 +10,6 @@ const between = (progress: number, from: number, to: number) => clamp((progress 
 export function theCrossing(stage: HTMLElement): ChapterMotion {
   const part = (name: string) => stage.querySelector<HTMLElement>(`[data-${name}]`)!;
   const [behind, ahead, lit, after, rail, dim] = [part('behind'), part('ahead'), part('ahead-lit'), part('after'), part('rail'), part('dim')];
-  const [nightGround, dayGround] = [part('wash="night"'), part('wash="day"')];
   const dusk = part('dusk');
   const gulls = [...stage.querySelectorAll<SVGElement>('[data-gull]')];
   const still = prefersReducedMotion();
@@ -45,10 +44,8 @@ export function theCrossing(stage: HTMLElement): ChapterMotion {
       lit.style.opacity = String(between(progress, 0.46, 0.72));
       // Between day and night the sky is neither, but its own color.
       dusk.style.opacity = String(Math.sin(Math.PI * between(progress, 0.3, 0.74)) * 0.9);
-      const turned = between(progress, 0.44, 0.56);
-      nightGround.style.opacity = String(turned);
-      dayGround.style.opacity = String(1 - turned);
-      stage.dataset.light = turned > 0.5 ? 'night' : 'day';
+      // The ground under the words changes in one short moment, because halfway no ink could be read on it.
+      stage.dataset.light = progress > 0.5 ? 'night' : 'day';
 
       if (still) {
         behind.style.opacity = String(1 - between(progress, 0.28, 0.38));

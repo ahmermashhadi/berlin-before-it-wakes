@@ -109,6 +109,9 @@ Not checked yet: Safari, Firefox and a real phone.
 - The audio engine keeps running silently after sound is turned off
 - With reduced motion, "Start here" in Karachi leads to the right chapter, but the clock shows that chapter's first minute
 - With text twice as large on a phone, the words of the people chapter cover its lower cards
+- On a slow connection, returning to a night chapter in Istanbul shows a light band and 17:50 until the script has loaded
+- With text twice as large on a phone, the tower of bread rings in Istanbul lies in one heap
+- Two of Istanbul's tests check less than their names say: the jump through the clock menu scrolls instead, and the page without JavaScript is not checked for pictures
 
 ## Decisions
 
@@ -127,6 +130,6 @@ Not checked yet: Safari, Firefox and a real phone.
 - Berlin's title stands on its street, not on black, so the street that opens on the front page stays in view
 - A story may begin by day. Istanbul's words then stand on a warm haze, so its evening keeps its copper color
 - Between day and night, Istanbul's crossing has a dusk of its own color. Fading one picture into the other alone looked gray
-- On the first boat the ground under the words changes in one short moment at sunrise, not with the scroll, because halfway no ink could be read on it
+- On the crossing and on the first boat the ground under the words changes in one short moment, not with the scroll, because halfway no ink could be read on it
 - The pictures of a street are drawn together with the page (`decoding="sync"`). Otherwise a busy computer could show it for a moment without its nearest layer
 - In the Späti the page turns dark although it is day outside, because the shop is

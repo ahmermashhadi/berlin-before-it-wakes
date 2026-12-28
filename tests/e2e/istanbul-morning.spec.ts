@@ -81,6 +81,28 @@ test.describe('first boat', () => {
     });
   }
 
+  for (const [width, height] of [[1280, 800], [1366, 700], [1366, 600], [1280, 580], [1024, 520], [844, 390], [568, 320]] as const) {
+    test(`the cards end above the words at ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await openIstanbul(page);
+      await scrollToPosition(page, at(0.8));
+      await page.waitForTimeout(700);
+      const words = await page.locator(`${scene} .words h2`).evaluate((title) => {
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        return range.getBoundingClientRect().top;
+      });
+      const [time] = await rects(page, '[data-clock] [data-ink="dark"]');
+      const cards = await rects(page, `${scene} .card`);
+      expect(cards).toHaveLength(4);
+      for (const card of cards) {
+        expect(card.bottom).toBeLessThanOrEqual(words);
+        expect(card.right <= time!.left || card.top >= time!.bottom).toBe(true);
+      }
+      for (const part of ['h2', 'p']) expect(await contrastOf(page, page.locator(`${scene} .words ${part}`))).toBeGreaterThan(4.5);
+    });
+  }
+
   test('a card opens its person, and Escape leads back to it', async ({ page }) => {
     await openIstanbul(page);
     await scrollToPosition(page, at(0.7));

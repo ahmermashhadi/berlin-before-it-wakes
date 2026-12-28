@@ -10,9 +10,11 @@
 .gull-near { left: 62%; top: 24%; width: clamp(4.5rem, 8vw, 8rem); }
 .gull-middle { left: 26%; top: 30%; width: clamp(2.5rem, 4vw, 4rem); }
 .gull-far { left: 78%; top: 17%; width: clamp(1.5rem, 2.4vw, 2.5rem); }
-.ground { position: absolute; inset: 35% 0 0; }
+.ground { position: absolute; inset: 35% 0 0; transition: opacity 250ms linear; }
 .ground-day { background: linear-gradient(to top, rgb(var(--shade-day) / 0.95), rgb(var(--shade-day) / 0.88) 64%, transparent); }
 .ground-night { background: linear-gradient(to top, rgb(var(--shade) / 0.9), rgb(var(--shade) / 0.64) 55%, transparent); }
+.stage-the-crossing[data-light='night'] .ground-day { opacity: 0; }
+.stage-the-crossing[data-light='night'] .ground-night { opacity: 1; }
 .story-on .stage-the-crossing .words { background: none; }
 .story-on .stage-the-crossing[data-light='day'] .words h2 { color: #7f3608; }
 .story-on .stage-the-crossing[data-light='day'] .words p { color: var(--dark); }

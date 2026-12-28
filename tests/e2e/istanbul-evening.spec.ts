@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { contrastOf, openIstanbul, scrollToPosition } from './helpers.ts';
+import { inkOf, contrastOf, openIstanbul, scrollToPosition } from './helpers.ts';
 
 const box = async (page: Page, part: string) => (await page.locator(part).first().boundingBox())!;
 
@@ -37,9 +37,11 @@ test.describe('the crossing', () => {
     test(`words are readable while the light turns, at ${width}x${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await openIstanbul(page);
-      for (const progress of [0.1, 0.4, 0.62, 0.95]) {
+      for (const progress of [0.1, 0.4, 0.44, 0.46, 0.48, 0.49, 0.51, 0.52, 0.54, 0.56, 0.62, 0.95]) {
         await scrollToPosition(page, at(progress));
         await page.waitForLoadState('networkidle');
+        await page.waitForTimeout(350); // The ground under the words has changed.
+        expect(await contrastOf(page, await inkOf(page)), `clock at ${progress}`).toBeGreaterThan(4.5);
         const line = page.locator(`${scene} .words p`).nth(progress < 0.5 ? 0 : 1);
         for (const text of [page.locator(`${scene} .words h2`), line]) expect(await contrastOf(page, text), `at ${progress}`).toBeGreaterThan(4.5);
       }
