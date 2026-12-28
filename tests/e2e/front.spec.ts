@@ -6,6 +6,9 @@ const bands = (page: Page) => page.locator('[data-band]');
 const begins = (page: Page) => bands(page).evaluateAll((all) => all.map((band) => band.getBoundingClientRect()).map(({ x, y }) => ({ x: Math.round(x), y: Math.round(y) })));
 const light = (page: Page) => page.locator('[data-day]').evaluateAll((all) => all.map((day) => Number(getComputedStyle(day).opacity)));
 
+/** Berlin, Prague, Istanbul, Karachi, Tokyo: from west to east. */
+const sideBySide = [0, 256, 512, 768, 1024].map((x) => ({ x, y: 0 }));
+
 async function openFront(page: Page, moment = '2027-12-28T10:00:00Z') {
   await page.clock.install({ time: new Date(moment) });
   await page.goto('/');
@@ -15,35 +18,37 @@ async function openFront(page: Page, moment = '2027-12-28T10:00:00Z') {
 
 test('every city shows its own time and light, and both go on', async ({ page }) => {
   await openFront(page, '2027-12-28T03:30:20Z');
-  await expect(page.locator('[data-time]')).toHaveText(['04:30', '06:30', '08:30']);
-  await expect.poll(() => light(page)).toEqual([0, 0, 1]);
+  await expect(page.locator('[data-time]')).toHaveText(['04:30', '04:30', '06:30', '08:30', '12:30']);
+  await expect.poll(() => light(page)).toEqual([0, 0, 0, 1, 1]);
   await page.clock.runFor(60_000);
-  await expect(page.locator('[data-time]')).toHaveText(['04:31', '06:31', '08:31']);
+  await expect(page.locator('[data-time]')).toHaveText(['04:31', '04:31', '06:31', '08:31', '12:31']);
   await page.clock.fastForward('10:30:00');
-  await expect(page.locator('[data-time]')).toHaveText(['15:01', '17:01', '19:01']);
-  await expect.poll(async () => (await light(page))[2]).toBe(0);
+  await expect(page.locator('[data-time]')).toHaveText(['15:01', '15:01', '17:01', '19:01', '23:01']);
+  await expect.poll(async () => (await light(page)).slice(2)).toEqual([1, 0, 0]);
 });
 
 test('bands stand side by side on a wide screen and on top of each other on a phone', async ({ page }) => {
   await openFront(page);
-  expect(await begins(page)).toEqual([{ x: 0, y: 0 }, { x: 427, y: 0 }, { x: 853, y: 0 }]);
+  expect(await begins(page)).toEqual(sideBySide);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect.poll(() => begins(page)).toEqual([{ x: 0, y: 0 }, { x: 0, y: 281 }, { x: 0, y: 563 }]);
+  await expect.poll(() => begins(page)).toEqual([0, 169, 338, 506, 675].map((y) => ({ x: 0, y })));
 });
 
 test('a band widens under the cursor, and gives way again', async ({ page }) => {
   await page.goto('/');
   await page.mouse.move(200, 400);
-  await expect.poll(async () => (await begins(page))[1]!.x).toBeGreaterThan(520);
+  await expect.poll(async () => (await begins(page))[1]!.x).toBeGreaterThan(320);
   await page.mouse.move(1200, 400);
-  await expect.poll(async () => (await begins(page))[1]!.x).toBeLessThan(390);
+  await expect.poll(async () => (await begins(page))[1]!.x).toBeLessThan(245);
 });
 
 // Each is opened in the light its story does not begin in, so that light has to turn.
 for (const [name, index, path, start, moment, begins] of [
   ['Berlin', 0, '/berlin', '04:00', '2027-12-28T11:00:00Z', '0'],
-  ['Istanbul', 1, '/istanbul', '17:50', '2027-12-28T22:00:00Z', '1'],
-  ['Karachi', 2, '/karachi', '04:45', '2027-12-28T08:00:00Z', '0'],
+  ['Prague', 1, '/prague', '06:40', '2027-12-28T11:00:00Z', '0'],
+  ['Istanbul', 2, '/istanbul', '17:50', '2027-12-28T22:00:00Z', '1'],
+  ['Karachi', 3, '/karachi', '04:45', '2027-12-28T08:00:00Z', '0'],
+  ['Tokyo', 4, '/tokyo', '15:20', '2027-12-28T15:00:00Z', '1'],
 ] as const) {
   test(`${name} opens to the whole screen, and its clock runs to the start of the story`, async ({ page }) => {
     await page.clock.setFixedTime(new Date(moment));
@@ -107,7 +112,7 @@ test('Back shows all cities again, also when the browser kept the page', async (
   await expect(clock(page)).toHaveText('04:45');
   await page.goBack();
   await expect(page).toHaveURL(/:\d+\/$/);
-  await expect.poll(() => begins(page)).toEqual([{ x: 0, y: 0 }, { x: 427, y: 0 }, { x: 853, y: 0 }]);
+  await expect.poll(() => begins(page)).toEqual(sideBySide);
   // What a kept page goes through.
   await page.evaluate(() => {
     addEventListener('click', (event) => event.isTrusted || event.preventDefault());
@@ -116,7 +121,7 @@ test('Back shows all cities again, also when the browser kept the page', async (
   });
   await page.waitForTimeout(1500);
   await expect(page).toHaveURL(/:\d+\/$/);
-  expect(await begins(page)).toEqual([{ x: 0, y: 0 }, { x: 427, y: 0 }, { x: 853, y: 0 }]);
+  expect(await begins(page)).toEqual(sideBySide);
   await expect(page.locator('[data-corner]')).toBeHidden();
   await expect(page.locator('.label').first()).toHaveCSS('opacity', '1');
 });
@@ -145,7 +150,7 @@ for (const [width, height] of [[1280, 800], [390, 844], [844, 390], [320, 568], 
       await page.setViewportSize({ width, height });
       await openFront(page, moment);
       const words = await page.locator('h1, header a, h2, [data-time]').all();
-      expect(words).toHaveLength(8);
+      expect(words).toHaveLength(12);
       const boxes: { x: number; y: number; width: number; height: number }[] = [];
       for (const word of words) {
         expect(await contrastOf(page, word)).toBeGreaterThan(4.5);
@@ -199,7 +204,7 @@ test.describe('with reduced motion', () => {
     });
     await page.locator(`[data-band="${city}"] h2`).dispatchEvent('click', { detail: 1 });
     await expect(page).toHaveURL(new RegExp(`/${city}$`));
-    expect(await page.evaluate(() => sessionStorage.getItem('seen'))).toBe('3');
+    expect(await page.evaluate(() => sessionStorage.getItem('seen'))).toBe('5');
     expect(await page.evaluate(() => sessionStorage.getItem('day'))).toBe(city === 'istanbul' ? '1' : 'none');
     expect(Number(await page.evaluate(() => sessionStorage.getItem('between')))).toBeGreaterThan(3);
   });
@@ -269,8 +274,8 @@ test.describe('when the story does not come', () => {
   });
 });
 
-// A place in each street that is bright in every frame: Berlin's right lamp, and Istanbul's evening sky.
-for (const [city, left, top] of [['berlin', 1170, 458], ['istanbul', 905, 270]] as const) test(`on a slow first visit to ${city} the street stays in view until the story has drawn its own`, async ({ page }) => {
+// A place in each street that is bright in every frame, also under the shade of the title: Berlin's right lamp, Istanbul's evening sky, Prague's lamp and Tokyo's gray sky.
+for (const [city, left, top, bright] of [['berlin', 1170, 458, 110], ['istanbul', 905, 270, 110], ['prague', 893, 452, 45], ['tokyo', 700, 300, 110]] as const) test(`on a slow first visit to ${city} the street stays in view until the story has drawn its own`, async ({ page }) => {
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(500);
@@ -303,7 +308,7 @@ for (const [city, left, top] of [['berlin', 1170, 458], ['istanbul', 905, 270]] 
     const { channels } = await sharp(spot).stats();
     return channels[0]!.mean;
   }));
-  expect(Math.min(...spots), spots.map(Math.round).join(' ')).toBeGreaterThan(110);
+  expect(Math.min(...spots), spots.map(Math.round).join(' ')).toBeGreaterThan(bright);
 });
 
 for (const count of [3, 6, 8]) {

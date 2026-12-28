@@ -30,6 +30,8 @@ const drawn = until && `data:image/webp;base64,${readFileSync(join(process.cwd()
 ---
 
 <ChapterShell chapter={chapter} scene="empty" order={order} linesFrom={title ? 0.3 : undefined}>
+  {/* First, because a slow page is painted while it still arrives. */}
+  {drawn && <div class="street until" data-until><div class="plate"><img src={drawn} alt="" decoding="sync" /></div></div>}
   <div class="street" data-street>
     {
       chapter.media.map((media, i) => (
@@ -43,7 +45,6 @@ const drawn = until && `data:image/webp;base64,${readFileSync(join(process.cwd()
       ))
     }
   </div>
-  {drawn && <div class="street until" data-until><div class="plate"><img src={drawn} alt="" decoding="sync" /></div></div>}
   <Glow />
   {
     title && (

@@ -32,8 +32,8 @@ const luminance = (color: number[]) => {
  * least favorable tenth of the picture behind it. 0 when something covers the text.
  */
 export async function contrastOf(page: Page, text: Locator): Promise<number> {
-  // On a busy computer the pictures of a chapter may still be on their way.
-  await page.evaluate(() => Promise.all([...document.querySelectorAll<HTMLImageElement>('.stage[data-visible="true"] img')].map((image) => image.decode().catch(() => {}))));
+  // On a busy computer the pictures of a chapter may still be on their way. One beside the screen may never be asked for.
+  await page.evaluate(() => Promise.all([...document.querySelectorAll<HTMLImageElement>('.stage[data-visible="true"] img')].filter((image) => image.getBoundingClientRect().left < innerWidth).map((image) => image.decode().catch(() => {}))));
   const color = await text.evaluate((element) => getComputedStyle(element).color.match(/[\d.]+/g)!.slice(0, 3).map(Number));
   // The letters themselves, not the box around them, which is often as wide as the page.
   const box = await text.evaluate((element) => {

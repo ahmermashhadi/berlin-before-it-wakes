@@ -103,11 +103,12 @@ const old = berlin.chapters.map((chapter) => `#${chapter.id}`);
     .front { --edge: min(var(--pad), 8vw); }
     /* Enlarged text leaves room for the first city. */
     header { flex-wrap: nowrap; gap: 0.75rem; padding-inline: var(--edge); padding-top: calc(min(var(--pad) * 0.5, 2svh) + env(safe-area-inset-top, 0px)); }
-    h1, header a { font-size: min(1.375rem, 3.6svh); padding-block: min(0.45rem, 0.85svh); }
+    h1, header a { font-size: min(1.375rem, 3.6svh, 5.8vw); padding-block: min(0.45rem, 0.85svh); }
     .band { transform: translateY(calc(var(--at) * 100%)); }
     .scene { transform: translateY(calc((var(--size) - 1) * 50%)); }
     /* The words stand at the end of the band, not of the screen. */
-    .label { transform: translateY(calc((var(--size) - 1) * 100svh)); padding-top: calc(14svh / var(--count)); }
+    /* However short the band, the shade is whole where the name begins. */
+    .label { --fade: calc(14svh / var(--count)); transform: translateY(calc((var(--size) - 1) * 100svh)); padding-top: var(--fade); padding-bottom: calc(min(var(--pad), 2.4svh) + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, rgb(var(--shade) / 0.74) var(--fade), rgb(var(--shade) / 0.9)); }
     h2 { font-size: min(22vw, 26svh / var(--count)); }
     time { font-size: min(11vw, 14svh / var(--count)); }
   }
