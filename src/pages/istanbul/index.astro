@@ -17,8 +17,6 @@ const at = (order: number) => ({ chapter: istanbul.chapters[order]!, order });
 ---
 
 <StoryPage city={istanbul}>
-  <!-- Not linked from anywhere until the story is complete. -->
-  <meta slot="head" name="robots" content="noindex" />
   <Empty {...at(0)} windows={istanbul.windows} title={istanbul.title} hint={istanbul.hint} until={front.streets.istanbul.day} />
   <TheCrossing {...at(1)} />
   <TheLines {...at(2)} />

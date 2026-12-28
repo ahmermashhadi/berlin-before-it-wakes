@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { clock, openStory, scrollToPosition } from './helpers.ts';
 
-for (const { from, start } of [{ from: '/berlin', start: '04:00' }, { from: '/karachi', start: '04:45' }]) {
+for (const { from, start, chapters } of [{ from: '/berlin', start: '04:00', chapters: 12 }, { from: '/karachi', start: '04:45', chapters: 12 }, { from: '/istanbul', start: '17:50', chapters: 10 }]) {
   test(`the menu of ${from} leads to all cities`, async ({ page }) => {
     await openStory(page, from);
     await expect(clock(page)).toHaveText(start);
     await page.locator('[data-clock]').click();
     const menu = page.getByRole('dialog', { name: 'Chapters' });
-    await expect(menu.locator('ol').first().getByRole('link')).toHaveCount(12);
+    await expect(menu.locator('ol').first().getByRole('link')).toHaveCount(chapters);
     await menu.getByRole('link', { name: 'All cities' }).click();
     await expect(page).toHaveURL(/:\d+\/$/);
   });

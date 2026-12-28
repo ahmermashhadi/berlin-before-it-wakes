@@ -3,7 +3,7 @@ import type { Media } from '../content/types.ts';
 
 interface Props {
   media: Media;
-  /** Load straight away. Only for what the reader sees first. */
+  /** Load straight away, and never draw the page without it once it has loaded. Only for what the reader sees first. */
   eager?: boolean;
 }
 const { media, eager = false } = Astro.props;
@@ -25,6 +25,6 @@ const { media, eager = false } = Astro.props;
       />
     </Fragment>
   ) : (
-    <img src={media.src} alt={media.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+    <img src={media.src} alt={media.alt} loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} draggable="false" />
   )
 }

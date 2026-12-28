@@ -2,7 +2,7 @@ import type { Media } from './types.ts';
 
 /** Words and pictures of the front page. The street of each city, from the same place by day and at night. One of the two is the first view of its story. */
 export const front = {
-  title: 'Two cities, right now',
+  title: 'Three cities, right now',
   description: 'Scroll stories of cities, through one day each. This is what time it is in them.',
   heading: 'The same minute, everywhere.',
   about: 'About',

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const urls = ['/', '/berlin', '/karachi', '/berlin/people/driver', '/berlin/people/florist', '/berlin/people/baker', '/berlin/people/sweeper', '/about'];
+const urls = ['/', '/berlin', '/karachi', '/istanbul', '/istanbul/people/deckhand', '/istanbul/people/angler', '/istanbul/people/soup-cook', '/istanbul/people/simit-seller', '/berlin/people/driver', '/berlin/people/florist', '/berlin/people/baker', '/berlin/people/sweeper', '/about'];
 
 for (const url of urls) {
   test(`${url} loads with one main heading`, async ({ page }) => {
@@ -22,6 +22,16 @@ test.describe('without JavaScript', () => {
     await expect(links).toHaveCount(4);
     for (const link of await links.all()) await expect(link).toBeVisible();
   });
+});
+
+test('every city is found from the front page and from About, by people and search engines', async ({ page }) => {
+  for (const from of ['/', '/about']) {
+    await page.goto(from);
+    for (const city of ['/berlin', '/istanbul', '/karachi']) await expect(page.locator(`main a[href="${city}"]`)).toHaveCount(1);
+  }
+  await expect(page.locator('main')).toContainText('Istanbul, shore to shore follows one night');
+  await page.goto('/istanbul');
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });
 
 test.describe('without JavaScript, the opening', () => {

@@ -1,6 +1,6 @@
 # Istanbul, shore to shore: design
 
-**Status:** approved by the user on 2026-12-28. No code is written. See [the build plan](plan-istanbul.md).
+**Status:** approved by the user on 2026-12-28. Built on 2026-12-28. See [the build plan](plan-istanbul.md).
 **Builds on:** [Berlin](design.md), [Karachi](design-karachi.md) and [the front page](design-arrivals.md). Their rules for motion, sound, accessibility, loading and tests apply here.
 **Title:** a working title.
 

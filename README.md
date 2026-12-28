@@ -2,11 +2,11 @@
 
 The folder and package still carry the first title, Berlin before it wakes.
 
-**Goal:** cinematic scroll stories of cities: one day in Berlin from 04:00 to 22:00 at `/berlin`, and one full day in Karachi at `/karachi`. The front page at `/` shows every city in the time and light it has right now.
+**Goal:** cinematic scroll stories of cities: one day in Berlin from 04:00 to 22:00 at `/berlin`, one night in Istanbul from 17:50 to 07:40 at `/istanbul`, and one full day in Karachi at `/karachi`. The front page at `/` shows every city in the time and light it has right now.
 **Status:** active
 **Started:** 2026-12-27
 
-See [the design](docs/design.md), [the story and shoot plan](docs/story.md), [the build plan](docs/plan.md), [Berlin's day after 07:00](docs/design-berlin-day.md) and [the front page](docs/design-arrivals.md).
+See [the design](docs/design.md), [the story and shoot plan](docs/story.md), [the build plan](docs/plan.md), [Berlin's day after 07:00](docs/design-berlin-day.md) [the front page](docs/design-arrivals.md) and [Istanbul](docs/design-istanbul.md).
 
 ## Run it
 
@@ -24,7 +24,7 @@ Every picture and sound is a drawn or generated stand-in. To swap one, save your
 
 | Chapter | Files | Notes |
 |---|---|---|
-| Front page | `front/<city>-day`, `<city>-night` | 2400x1350, same tripod position. The night picture must match the first view of the story, or the street jumps when the story takes over |
+| Front page | `front/<city>-day`, `<city>-night` | 2400x1350, same tripod position. The picture the story begins with (day for Istanbul, night for the others) must match its first view, or the street jumps when the story takes over |
 | Empty | `empty/sky`, `far`, `houses`, `street` | Four layers, 2400x1350. All but `sky` need a transparent background. Window positions are in `src/content/berlin/windows.ts` |
 | First train | `first-train/viaduct`, `train` | `train` is one long side view, 4800x1000, filling its frame from top to bottom |
 | Market | `market/01` to `09` | Any proportions; pictures are cropped to fit |
@@ -54,18 +54,33 @@ Karachi's files are in `public/media/karachi/`:
 | Burns Road | `burns-road/01` to `09` | `05` opens to the whole screen: 1600x1200. The others 800x600 |
 | The four | `people/<name>`, `people/<name>-1` and so on | As in Berlin |
 
+Istanbul's files are in `public/media/istanbul/`:
+
+| Chapter | Files | Notes |
+|---|---|---|
+| Last light, The same street | `last-light/sky`, `far`, `houses`, `street`; the same four in `same-street` | As in Berlin. Both sets from the same tripod position, one in the evening and one in the morning |
+| The crossing | `the-crossing/evening`, `night`, `europe`, `asia`, `asia-lit`, `rail` | The horizon lies at 46 percent of the height. The shores are transparent, 1600x440, and stand on their lower edge |
+| The lines | `the-lines/railing`, `deck`, `water`, `fish` | Three views that follow each other downwards. `fish` is transparent and looks to the left |
+| The table | `the-table/wood`, and eleven plates | Plates are square, seen from above, transparent around the rim |
+| Last boat | `last-boat/water`, `boat` | The horizon lies at 45 percent of the height. `boat` is transparent |
+| The strait | `the-strait/houses` | Bright enough that the dark ship is felt. The ship is drawn in `src/chapters/the-strait` |
+| Soup | `soup/room` | Seen from the street. Fog and window frame are drawn in `src/chapters/soup` |
+| Rings | `rings/oven`, `tray`, `ring` | One transparent ring, 500x210, is used sixteen times |
+| First boat | `first-boat/night`, `day` | Same tripod position |
+| The four | `people/<name>`, `people/<name>-1` and so on | As in Berlin |
+
 To use a clip instead of a picture, change its entry in `src/content/` to `{ kind: 'video', src: '...mp4', poster: '...webp', alt: '...' }`. To use another file type, change the path there too. All text is in `src/content/`.
 
 `npm run placeholders` draws only stand-ins that are missing, so it never replaces your footage. Naming part of a path, such as `npm run placeholders market`, redraws every matching picture **even if you have replaced it**.
 
-Karachi's pictures and clips may weigh 6 MB together. The drawn ones weigh under 2 MB. Real footage will need small files, made for phones, to stay below that.
+Karachi's pictures and clips may weigh 6 MB together, and so may Istanbul's. The drawn ones weigh under 2 MB. Real footage will need small files, made for phones, to stay below that.
 
 Size limits: 1.5 MB before the first view on desktop, 800 KB on phones, 8 MB and 3 MB for the bread frames. `npm run verify` checks them.
 
 ## Add a city
 
 1. Copy `src/content/karachi/` and fill in its chapters, people, windows and turns of the light. Add the name to `City` in `src/content/types.ts` and the city to `src/content/cities.ts`, which gives it a band on the front page. Its time zone and place decide the time and light there. Add its two pictures to `src/content/front.ts`.
-2. Add its pages under `src/pages/` and a script such as `src/karachi-page.ts` that registers its scenes. Shared scenes: `empty`, `market`, `sunrise`, `the-early`.
+2. Add its pages under `src/pages/` and a script such as `src/karachi-page.ts` that registers its scenes. Shared scenes: `empty`, `market`, `sunrise`, `the-early`. A story begins by day when its first turn of the light leads into the night.
 3. Add its colors to `src/layouts/global.css` and its stand-ins to `scripts/placeholders/`.
 
 ## Checked so far
@@ -77,8 +92,9 @@ Not checked yet: Safari, Firefox and a real phone.
 
 ## Next
 
-- Finish Istanbul on branch `build/istanbul`: [design](docs/design-istanbul.md), [plan](docs/plan-istanbul.md). Tasks 1 to 4 are built, which gives its street, its people and the first three chapters. Tasks 5 to 10 are open. Until Task 9 it is at `/istanbul` only and not on the front page
-- Next cities, in this order: Istanbul, Tokyo, Prague, Paris, Mexico City, Reykjavík
+- Merge Istanbul from branch `build/istanbul`: [design](docs/design-istanbul.md), [plan](docs/plan-istanbul.md)
+- Check the open facts in Istanbul's design, above all whether large ships pass the strait at night, and let someone who lives there read the words
+- Next cities, in this order: Tokyo, Prague, Paris, Mexico City, Reykjavík
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
 
@@ -111,4 +127,6 @@ Not checked yet: Safari, Firefox and a real phone.
 - Berlin's title stands on its street, not on black, so the street that opens on the front page stays in view
 - A story may begin by day. Istanbul's words then stand on a warm haze, so its evening keeps its copper color
 - Between day and night, Istanbul's crossing has a dusk of its own color. Fading one picture into the other alone looked gray
+- On the first boat the ground under the words changes in one short moment at sunrise, not with the scroll, because halfway no ink could be read on it
+- The pictures of a street are drawn together with the page (`decoding="sync"`). Otherwise a busy computer could show it for a moment without its nearest layer
 - In the Späti the page turns dark although it is day outside, because the shop is

@@ -102,8 +102,8 @@ const old = berlin.chapters.map((chapter) => `#${chapter.id}`);
   @media (max-aspect-ratio: 1/1) {
     .front { --edge: min(var(--pad), 8vw); }
     /* Enlarged text leaves room for the first city. */
-    header { padding-inline: var(--edge); }
-    h1, header a { font-size: min(1.375rem, 4svh); }
+    header { flex-wrap: nowrap; gap: 0.75rem; padding-inline: var(--edge); padding-top: calc(min(var(--pad) * 0.5, 2svh) + env(safe-area-inset-top, 0px)); }
+    h1, header a { font-size: min(1.375rem, 3.6svh); padding-block: min(0.45rem, 0.85svh); }
     .band { transform: translateY(calc(var(--at) * 100%)); }
     .scene { transform: translateY(calc((var(--size) - 1) * 50%)); }
     /* The words stand at the end of the band, not of the screen. */
