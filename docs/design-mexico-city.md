@@ -1,6 +1,6 @@
 # Mexico City, by ear: design
 
-**Status:** the user chose Paris and Mexico City on 2026-12-28, after a short outline. This full design waits for approval. No site code yet.
+**Status:** the user chose Paris and Mexico City on 2026-12-28, after a short outline. This design was approved the same day. The [build plan](plan-paris-mexico-city.md) waits for approval. No site code yet.
 **Builds on:** [Berlin](design.md), [Karachi](design-karachi.md), [Istanbul](design-istanbul.md), [Tokyo](design-tokyo.md), [Prague](design-prague.md) and [the front page](design-arrivals.md). Their rules for motion, sound, accessibility, loading and tests apply here.
 **Title:** a working title.
 

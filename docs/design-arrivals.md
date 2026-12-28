@@ -45,7 +45,7 @@ Today the cities are joined by plain links. The reader should feel that the same
 
 ## Seven cities
 
-**Status:** proposed on 2026-12-28 together with [Paris](design-paris.md) and [Mexico City](design-mexico-city.md). Waits for approval.
+**Status:** proposed on 2026-12-28 together with [Paris](design-paris.md) and [Mexico City](design-mexico-city.md). Approved the same day, not built yet.
 
 From west to east: Mexico City, Paris, Berlin, Prague, Istanbul, Karachi, Tokyo.
 
