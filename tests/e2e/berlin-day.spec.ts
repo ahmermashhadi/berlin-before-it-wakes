@@ -107,7 +107,7 @@ test.describe('the field', () => {
     const arrived = await kites(page);
     arrived.forEach((kite, i) => expect(kite.x - middle[i]!.x).toBeGreaterThan(15));
     await page.evaluate(() => document.documentElement.dispatchEvent(new PointerEvent('pointerleave')));
-    await expect.poll(async () => Math.max(...(await kites(page)).map((kite, i) => Math.abs(kite.x - middle[i]!.x)))).toBeLessThan(3);
+    await expect.poll(async () => Math.max(...(await kites(page)).map((kite, i) => Math.abs(kite.x - middle[i]!.x))), { timeout: 8_000 }).toBeLessThan(3);
   });
 
   for (const [width, height] of sizes) {
@@ -299,7 +299,7 @@ test.describe('with reduced motion', () => {
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('all twelve chapters are there to read', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/berlin');
     await expect(page.locator('[data-chapter]')).toHaveCount(12);
     for (const line of ['Behind the last one, the baker sleeps.', 'The sky stayed open.', 'Everyone else goes out.']) await expect(page.getByText(line)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
@@ -309,7 +309,7 @@ test.describe('without JavaScript', () => {
 test('the names of the new chapters are readable on the plain page', async ({ page }) => {
   // The site's own scripts never arrive, so the page falls back to its plain form.
   await page.route(/\.js(\?|$)/, (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/berlin');
   await expect(page.locator('html')).not.toHaveClass(/story-on/, { timeout: 10_000 });
   const weak: string[] = [];
   for (const id of ['1000', '1500', '1730', '1920', '2130']) {

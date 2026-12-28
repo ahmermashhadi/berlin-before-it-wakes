@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process';
 import { chromium } from '@playwright/test';
 
-const path = process.argv[2] ?? '/';
+const path = process.argv[2] ?? '/berlin';
 const port = 4397;
 const server = spawn('node', ['tests/serve.ts', String(port)], { stdio: 'inherit' });
 await new Promise((done) => setTimeout(done, 500));

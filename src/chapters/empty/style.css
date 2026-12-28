@@ -8,24 +8,24 @@
 .window[data-lit='true']::before,
 .window[data-lit='true']::after { opacity: 1; }
 .opening { position: absolute; inset: 0; display: grid; place-content: center start; gap: 1.25rem; padding: var(--pad); }
-.opening h1 { font-size: clamp(3.75rem, 13vw, 13rem); max-width: 8ch; line-height: 0.86; letter-spacing: -0.03em; }
+.opening h1 { max-width: 8ch; line-height: 0.86; letter-spacing: -0.03em; }
 .opening p { font-size: 1.375rem; }
 /* The title lets clicks through to the street, this line does not. */
 .now { pointer-events: auto; justify-self: start; }
 .now button { min-height: 2.75rem; text-decoration: underline; text-decoration-color: var(--lamp); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 /* Dark enough for the title, and gone with it. */
-.opening-street { z-index: 1; pointer-events: none; background: linear-gradient(100deg, rgb(var(--shade) / 0.88), rgb(var(--shade) / 0.62) 45%, transparent 85%); }
+.opening { z-index: 1; pointer-events: none; background: linear-gradient(100deg, rgb(var(--shade) / 0.88), rgb(var(--shade) / 0.62) 45%, transparent 85%); }
 html:not(.story-on) .opening { position: relative; min-height: 100svh; background: rgb(0 0 0 / 0.55); }
 /* Larger than the screen, so moving layers never show an edge. */
 .street .plate { width: max(116vw, 206.2svh); height: max(116svh, 65.25vw); margin-left: calc(max(116vw, 206.2svh) / -2); margin-top: calc(max(116svh, 65.25vw) / -2); }
 .stage-empty .words .outlined { margin-top: 1.75rem; }
 /* With enlarged text the lines below grow, and the title makes room for them. */
-.opening-street h1 { font-size: clamp(min(3.75rem, 15.5vw), 13vw, 13rem); }
-@media (max-width: 699px) { .opening-street { padding-top: 7rem; } }
+.opening h1 { font-size: clamp(min(3.75rem, 15.5vw), 13vw, 13rem); }
+@media (max-width: 699px) { .opening { padding-top: 7rem; } }
 /* A phone held sideways: the title and both lines fit below the clock. */
 @media (max-height: 500px) {
-  .opening-street { gap: 0.5rem; align-content: end; padding-block: 0 1rem; }
-  .opening-street h1 { font-size: min(13vw, 18svh); }
+  .opening { gap: 0.5rem; align-content: end; padding-block: 0 1rem; }
+  .opening h1 { font-size: min(13vw, 18svh); }
   /* Leaves the lit windows beside the words in view. */
   [data-chapter='2130'] .words p { font-size: min(2.75rem, 12svh); }
 }

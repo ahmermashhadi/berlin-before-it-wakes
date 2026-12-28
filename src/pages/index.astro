@@ -1,36 +1,115 @@
 ---
-// First, because it brings the global styles, which the scenes override.
-import StoryPage from '../components/StoryPage.astro';
-import Empty from '../chapters/empty/Chapter.astro';
-import FirstTrain from '../chapters/first-train/Chapter.astro';
-import Market from '../chapters/market/Chapter.astro';
-import Bread from '../chapters/bread/Chapter.astro';
-import TheEarly from '../chapters/the-early/Chapter.astro';
-import Sunrise from '../chapters/sunrise/Chapter.astro';
-import Awake from '../chapters/awake/Chapter.astro';
-import Courtyards from '../chapters/courtyards/Chapter.astro';
-import TheField from '../chapters/the-field/Chapter.astro';
-import Spaeti from '../chapters/spaeti/Chapter.astro';
+import Media from '../components/Media.astro';
+import Base from '../layouts/Base.astro';
 import { berlin } from '../content/berlin/index.ts';
+import { cities } from '../content/cities.ts';
+import { front, picture } from '../content/front.ts';
+import { bandsFor } from '../lib/bands.ts';
+import { formatMinute } from '../lib/clock.ts';
 
-const at = (order: number) => ({ chapter: berlin.chapters[order]!, order });
+const fromWest = [...cities].sort((a, b) => a.place.longitude - b.place.longitude);
+const bands = bandsFor(fromWest.length);
+const old = berlin.chapters.map((chapter) => `#${chapter.id}`);
 ---
 
-<StoryPage city={berlin}>
-  <Empty {...at(0)} windows={berlin.windows} title={berlin.title} hint={berlin.hint} />
-  <FirstTrain {...at(1)} />
-  <Market {...at(2)} />
-  <Bread {...at(3)} />
-  <TheEarly {...at(4)} city={berlin} />
-  <Sunrise {...at(5)} />
-  <Awake {...at(6)} />
-  <Courtyards {...at(7)} />
-  <TheField {...at(8)} />
-  <Spaeti {...at(9)} />
-  <Sunrise {...at(10)} to="night" />
-  <Empty {...at(11)} windows={berlin.windows} from="street" lit={[5, 6, 17, 18]} />
-</StoryPage>
+<Base title={front.title} description={front.description}>
+  <script is:inline slot="head" define:vars={{ old, home: berlin.path }}>
+    // Berlin's story was here once. Links to its chapters lead on to its new address.
+    const leadOn = () => old.includes(location.hash) && location.replace(home + location.hash);
+    leadOn();
+    addEventListener('hashchange', leadOn);
+  </script>
+  <main class="front" data-front>
+    <header>
+      <h1>{front.heading}</h1>
+      <a class="press" href="/about">{front.about}</a>
+    </header>
+    {
+      fromWest.map((city, i) => (
+        <a class="band" href={city.path} data-band={city.id} data-city={city.id} data-start={formatMinute(city.chapters[0]!.startMinute)} style={`--at:${bands[i]!.at};--size:${bands[i]!.size}`}>
+          <div class="scene">
+            <div class="plate"><Media media={picture(front.streets[city.id].night)} eager /></div>
+            <div class="plate day" data-day><Media media={picture(front.streets[city.id].day)} eager /></div>
+          </div>
+          <div class="label" style={`--count:${fromWest.length}`}>
+            <h2>{city.name}</h2>
+            <time data-time hidden />
+          </div>
+        </a>
+      ))
+    }
+  </main>
+  <div class="corner" data-corner aria-hidden="true" hidden></div>
+</Base>
 
 <script>
-  import '../berlin-page.ts';
+  import '../front-page.ts';
 </script>
+
+<style>
+  .front { position: relative; height: 100svh; overflow: hidden; overflow: clip; }
+
+  /* Every band is as large as the screen and lies over the end of the one before it.
+     So all that ever moves is where a band begins. */
+  .band { position: absolute; inset: 0; overflow: hidden; background: var(--night); color: var(--light); text-decoration: none; transform: translateX(calc(var(--at) * 100%)); }
+  /* Keeps the middle of the street in the middle of what can be seen of it. */
+  .scene { position: absolute; inset: 0; transform: translateX(calc((var(--size) - 1) * 50%)); }
+  /* As large as in the stories, which begin with the same view. */
+  .plate { position: absolute; left: 50%; top: 50%; width: max(116vw, 206.2svh); height: max(116svh, 65.25vw); margin-left: calc(max(116vw, 206.2svh) / -2); margin-top: calc(max(116svh, 65.25vw) / -2); }
+  .day { opacity: 0; transition: opacity 900ms linear; }
+  .label {
+    position: absolute;
+    inset: auto 0 0;
+    padding: clamp(2rem, 14svh, 9rem) var(--pad) calc(var(--pad) + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to top, rgb(var(--shade) / 0.9), rgb(var(--shade) / 0.74) 65%, transparent);
+  }
+  h2 { width: max-content; font-size: min(22vw / var(--count), 26svh); line-height: 0.9; letter-spacing: -0.03em; }
+  time { display: block; width: max-content; margin-top: 0.2em; color: var(--lamp); font-size: min(10vw / var(--count), 14svh); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  time[hidden] { display: none; }
+  .band:focus-visible { outline: none; }
+  .band:focus-visible h2 { outline: 3px solid var(--lamp); outline-offset: 0.08em; }
+
+  header {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 2rem;
+    padding: calc(var(--pad) * 0.5 + env(safe-area-inset-top, 0px)) var(--pad) clamp(1rem, 5svh, 4rem);
+    background: linear-gradient(rgb(var(--shade) / 0.86), rgb(var(--shade) / 0.66) 55%, transparent);
+    pointer-events: none;
+  }
+  h1, header a { padding-block: 0.45rem; font-size: 1.375rem; line-height: 1.2; letter-spacing: 0; }
+  header a { pointer-events: auto; }
+
+  /* Where the clock of a story stands. */
+  .corner {
+    position: fixed;
+    z-index: 2;
+    top: calc(var(--pad) * 0.5 + env(safe-area-inset-top, 0px));
+    right: calc(var(--pad) - 0.75rem);
+    margin: 0.5rem 0.75rem;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    transform-origin: 0 0;
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    .band { transform: translateY(calc(var(--at) * 100%)); }
+    .scene { transform: translateY(calc((var(--size) - 1) * 50%)); }
+    /* The words stand at the end of the band, not of the screen. */
+    .label { transform: translateY(calc((var(--size) - 1) * 100svh)); padding-top: calc(14svh / var(--count)); }
+    h2 { font-size: min(22vw, 26svh / var(--count)); }
+    time { font-size: min(11vw, 14svh / var(--count)); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .front[data-moves] :is(.band, .scene, .label) { transition: transform 600ms var(--ease-out); }
+    .front[data-opening] :is(.band, .scene) { transition: transform 1000ms cubic-bezier(0.77, 0, 0.175, 1); }
+    .front[data-opening] :is(.label, header) { opacity: 0; transition: opacity 250ms var(--ease-out); }
+  }
+</style>

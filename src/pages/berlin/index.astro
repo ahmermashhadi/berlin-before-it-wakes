@@ -1,0 +1,36 @@
+---
+// First, because it brings the global styles, which the scenes override.
+import StoryPage from '../../components/StoryPage.astro';
+import Empty from '../../chapters/empty/Chapter.astro';
+import FirstTrain from '../../chapters/first-train/Chapter.astro';
+import Market from '../../chapters/market/Chapter.astro';
+import Bread from '../../chapters/bread/Chapter.astro';
+import TheEarly from '../../chapters/the-early/Chapter.astro';
+import Sunrise from '../../chapters/sunrise/Chapter.astro';
+import Awake from '../../chapters/awake/Chapter.astro';
+import Courtyards from '../../chapters/courtyards/Chapter.astro';
+import TheField from '../../chapters/the-field/Chapter.astro';
+import Spaeti from '../../chapters/spaeti/Chapter.astro';
+import { berlin } from '../../content/berlin/index.ts';
+
+const at = (order: number) => ({ chapter: berlin.chapters[order]!, order });
+---
+
+<StoryPage city={berlin}>
+  <Empty {...at(0)} windows={berlin.windows} title={berlin.title} hint={berlin.hint} />
+  <FirstTrain {...at(1)} />
+  <Market {...at(2)} />
+  <Bread {...at(3)} />
+  <TheEarly {...at(4)} city={berlin} />
+  <Sunrise {...at(5)} />
+  <Awake {...at(6)} />
+  <Courtyards {...at(7)} />
+  <TheField {...at(8)} />
+  <Spaeti {...at(9)} />
+  <Sunrise {...at(10)} to="night" />
+  <Empty {...at(11)} windows={berlin.windows} lit={[5, 6, 17, 18]} />
+</StoryPage>
+
+<script>
+  import '../../berlin-page.ts';
+</script>

@@ -10,7 +10,7 @@ interface Props {
 }
 const { person, city } = Astro.props;
 const next = nextPerson(city.people, person.slug);
-const back = `${city.path || '/'}#${city.peopleChapter}`;
+const back = `${city.path}#${city.peopleChapter}`;
 const backTime = formatMinute(city.chapters.find((chapter) => chapter.id === city.peopleChapter)!.startMinute);
 ---
 

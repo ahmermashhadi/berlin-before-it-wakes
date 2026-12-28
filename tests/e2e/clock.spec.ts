@@ -17,7 +17,7 @@ test('runs backward when scrolling up', async ({ page }) => {
 });
 
 test('a chapter link opens at its time', async ({ page }) => {
-  await openStory(page, '/#0530');
+  await openStory(page, '/berlin#0530');
   await expect(clock(page)).toHaveText('05:30');
 });
 
@@ -25,7 +25,7 @@ test('an unknown link opens at 04:00 without errors', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
-  await openStory(page, '/#9999');
+  await openStory(page, '/berlin#9999');
   await expect(clock(page)).toHaveText('04:00');
   expect(errors).toEqual([]);
 });

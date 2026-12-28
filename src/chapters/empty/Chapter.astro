@@ -12,8 +12,6 @@ interface Props {
   /** Left out where the street returns without its title. */
   title?: string;
   hint?: string;
-  /** What the title stands on before the reader scrolls. */
-  from?: 'black' | 'street';
   /** Windows that are always lit, by their place in the list. */
   lit?: number[];
   /** Room for the time in the city, filled in by startNow. */
@@ -21,12 +19,12 @@ interface Props {
   /** Offers the way back to the first chapter with this id. */
   againTo?: string;
 }
-const { chapter, order, windows, title, hint, from = 'black', lit = [], now = false, againTo } = Astro.props;
+const { chapter, order, windows, title, hint, lit = [], now = false, againTo } = Astro.props;
 const depths = [0.1, 0.3, 0.6, 1];
 ---
 
 <ChapterShell chapter={chapter} scene="empty" order={order} linesFrom={title ? 0.3 : undefined}>
-  <div class="street" data-street={from}>
+  <div class="street" data-street>
     {
       chapter.media.map((media, i) => (
         <div class="plate" data-depth={depths[i]}>
@@ -42,7 +40,7 @@ const depths = [0.1, 0.3, 0.6, 1];
   <Glow />
   {
     title && (
-      <div class:list={['opening', `opening-${from}`]} data-opening>
+      <div class="opening" data-opening>
         <h1>{title}</h1>
         <p>{hint}</p>
         {now && (

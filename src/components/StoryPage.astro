@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { homeOf, otherCities } from '../content/cities.ts';
 import type { City } from '../content/types.ts';
 import Overlay from '../people/Overlay.astro';
 import Clock from './Clock.astro';
@@ -33,7 +32,7 @@ const { city } = Astro.props;
     <p class="credits-heading">{city.credits.heading}</p>
     <p>{city.credits.text}</p>
     <a class="press" href="/about">{city.credits.link}</a>
-    {otherCities(city).map((other) => <a class="press" href={homeOf(other)}>{other.title}</a>)}
+    <a class="press" href="/">All cities</a>
   </footer>
   <Overlay />
   <div class="cover" data-cover aria-hidden="true"></div>

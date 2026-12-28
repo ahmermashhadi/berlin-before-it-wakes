@@ -2,11 +2,11 @@
 
 The folder and package still carry the first title, Berlin before it wakes.
 
-**Goal:** cinematic scroll stories of cities: one day in Berlin from 04:00 to 22:00 at `/`, and one full day in Karachi at `/karachi`.
+**Goal:** cinematic scroll stories of cities: one day in Berlin from 04:00 to 22:00 at `/berlin`, and one full day in Karachi at `/karachi`. The front page at `/` shows every city in the time and light it has right now.
 **Status:** active
 **Started:** 2026-12-27
 
-See [the design](docs/design.md), [the story and shoot plan](docs/story.md), [the build plan](docs/plan.md) and [Berlin's day after 07:00](docs/design-berlin-day.md).
+See [the design](docs/design.md), [the story and shoot plan](docs/story.md), [the build plan](docs/plan.md), [Berlin's day after 07:00](docs/design-berlin-day.md) and [the front page](docs/design-arrivals.md).
 
 ## Run it
 
@@ -24,6 +24,7 @@ Every picture and sound is a drawn or generated stand-in. To swap one, save your
 
 | Chapter | Files | Notes |
 |---|---|---|
+| Front page | `front/<city>-day`, `<city>-night` | 2400x1350, same tripod position. The night picture must match the first view of the story, or the street jumps when the story takes over |
 | Empty | `empty/sky`, `far`, `houses`, `street` | Four layers, 2400x1350. All but `sky` need a transparent background. Window positions are in `src/content/berlin/windows.ts` |
 | First train | `first-train/viaduct`, `train` | `train` is one long side view, 4800x1000, filling its frame from top to bottom |
 | Market | `market/01` to `09` | Any proportions; pictures are cropped to fit |
@@ -63,7 +64,7 @@ Size limits: 1.5 MB before the first view on desktop, 800 KB on phones, 8 MB and
 
 ## Add a city
 
-1. Copy `src/content/karachi/` and fill in its chapters, people, windows and turns of the light. Add the name to `City` in `src/content/types.ts` and the city to `src/content/cities.ts`, which puts it in every menu and footer.
+1. Copy `src/content/karachi/` and fill in its chapters, people, windows and turns of the light. Add the name to `City` in `src/content/types.ts` and the city to `src/content/cities.ts`, which gives it a band on the front page. Its time zone and place decide the time and light there. Add its two pictures to `src/content/front.ts`.
 2. Add its pages under `src/pages/` and a script such as `src/karachi-page.ts` that registers its scenes. Shared scenes: `empty`, `market`, `sunrise`, `the-early`.
 3. Add its colors to `src/layouts/global.css` and its stand-ins to `scripts/placeholders/`.
 
@@ -76,7 +77,7 @@ Not checked yet: Safari, Firefox and a real phone.
 
 ## Next
 
-- Decide about the [connecting page](docs/design-arrivals.md), then build it
+- Look at the front page on branch `build/front-door`, then decide about merging it
 - Next cities, in this order: Istanbul, Tokyo, Prague, Paris, Mexico City, Reykjavík
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
@@ -103,4 +104,7 @@ Not checked yet: Safari, Firefox and a real phone.
 - Karachi's clock counts on past midnight inside, so 04:45 at the start and 04:45 at the end are different places
 - There is no recorded call to prayer. The chapter shows light only
 - Berlin goes on after 07:00 and ends when its four people go to bed. Karachi returns to its start, Berlin does not
+- The front page is at `/`, and Berlin moved to `/berlin`. Old links to chapters and people lead on. A link to a chapter needs JavaScript for that
+- Menus and footers lead to the front page instead of naming every other city
+- Berlin's title stands on its street, not on black, so the street that opens on the front page stays in view
 - In the Späti the page turns dark although it is day outside, because the shop is

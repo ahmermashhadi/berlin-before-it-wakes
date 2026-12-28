@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import sharp from 'sharp';
 
 /** Opens the story and waits until the scroll runtime is running. */
-export async function openStory(page: Page, url = '/') {
+export async function openStory(page: Page, url = '/berlin') {
   await page.goto(url);
   await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
 }
@@ -45,7 +45,7 @@ export async function contrastOf(page: Page, text: Locator): Promise<number> {
   const y = Math.max(0, box.y);
   const clip = { x, y, width: Math.min(view.width, box.x + box.width) - x, height: Math.min(view.height, box.y + box.height) - y };
   const withText = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer();
-  const cover = await page.addStyleTag({ content: '.words *, [data-opening] *, [data-ink] { color: transparent !important; }' });
+  const cover = await page.addStyleTag({ content: '.words *, [data-opening] *, [data-ink], [data-front] :is(h1, h2, a, time) { color: transparent !important; }' });
   const { data, info } = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   await cover.evaluate((element) => (element as HTMLElement).remove());
   let changed = 0;

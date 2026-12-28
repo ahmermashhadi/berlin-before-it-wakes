@@ -18,10 +18,10 @@ test('nearer layers of the street move further', async ({ page }) => {
   expect(moved[3]!).toBeLessThanOrEqual(800 * 0.12);
 });
 
-test('the title gives way to the street', async ({ page }) => {
+test('the title stands on the street, and gives way to it', async ({ page }) => {
   await openStory(page);
   await expect(page.locator('[data-opening]')).toHaveCSS('opacity', '1');
-  await expect(page.locator('[data-chapter="0400"] [data-street]')).toHaveCSS('opacity', '0');
+  await expect(page.locator('[data-chapter="0400"] [data-street]')).toHaveCSS('opacity', '1');
   await scrollToPosition(page, 1);
   await expect(page.locator('[data-opening]')).toHaveCSS('opacity', '0');
   await expect(page.locator('[data-chapter="0400"] [data-street]')).toHaveCSS('opacity', '1');

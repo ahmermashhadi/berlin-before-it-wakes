@@ -73,3 +73,9 @@ a, button { touch-action: manipulation; }
   text-decoration: none;
   pointer-events: auto;
 }
+
+/* From one page to the next without a blank moment, where the browser can. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: 350ms; }
+}

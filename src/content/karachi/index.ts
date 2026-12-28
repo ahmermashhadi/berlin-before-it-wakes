@@ -24,4 +24,5 @@ export const karachi: City = {
     link: 'About this story',
   },
   timeZone: 'Asia/Karachi',
+  place: { latitude: 24.86, longitude: 67.01 },
 };

@@ -32,7 +32,7 @@ test('reloading a person and going Back returns to the same minute', async ({ pa
   await expect(clock(page)).toHaveText('06:32');
 });
 
-for (const url of ['/', '/#0615']) {
+for (const url of ['/berlin', '/berlin#0615']) {
   test(`reloading the story at ${url} keeps the minute`, async ({ page }) => {
     await openStory(page, url);
     await scrollToPosition(page, 8.5);
@@ -45,7 +45,7 @@ for (const url of ['/', '/#0615']) {
 }
 
 test('a link to 06:15 shows all the people', async ({ page }) => {
-  await openStory(page, '/#0615');
+  await openStory(page, '/berlin#0615');
   await expect(clock(page)).toHaveText('06:15');
   const faintest = () => page.locator('.cards li').evaluateAll((items) => Math.min(...items.map((item) => Number(getComputedStyle(item).opacity))));
   await expect.poll(faintest).toBeGreaterThan(0.95);
@@ -75,7 +75,7 @@ test('a script that arrives after the fallback leaves the plain page alone', asy
     await new Promise((done) => setTimeout(done, 6800));
     await route.continue();
   });
-  await page.goto('/', { waitUntil: 'load' });
+  await page.goto('/berlin', { waitUntil: 'load' });
   await page.waitForTimeout(800);
   await expect(page.locator('html')).not.toHaveClass(/story-on/);
   const faded = await page.locator('[data-line]').evaluateAll((all) => all.filter((line) => getComputedStyle(line).opacity !== '1').length);
@@ -83,7 +83,7 @@ test('a script that arrives after the fallback leaves the plain page alone', asy
 });
 
 test('posters wait until their chapter is near', async ({ page }) => {
-  await page.route('/', async (route) => {
+  await page.route('/berlin', async (route) => {
     const response = await route.fetch();
     const html = (await response.text()).replace(/<img src="(\/media\/awake\/01\.webp)"[^>]*>/, '<video data-poster="$1" muted></video>');
     expect(html).toContain('<video data-poster');
@@ -114,13 +114,13 @@ test.describe('with reduced motion', () => {
         document.documentElement.dataset.played = 'true';
       };
     });
-    await page.route('/people/baker', async (route) => {
+    await page.route('/berlin/people/baker', async (route) => {
       const response = await route.fetch();
       const body = (await response.text()).replace(/<img src="(\/media\/people\/baker\.webp)"[^>]*>/, '<video poster="$1" muted></video>');
       expect(body).toContain('<video poster');
       await route.fulfill({ response, body });
     });
-    await page.goto('/people/baker', { waitUntil: 'load' });
+    await page.goto('/berlin/people/baker', { waitUntil: 'load' });
     await page.waitForTimeout(500);
     await expect(page.locator('html')).not.toHaveAttribute('data-played', 'true');
   });
@@ -130,7 +130,7 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
   test('the train heading can be read on its picture', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/berlin');
     const title = page.locator('#title-0420');
     await title.scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);

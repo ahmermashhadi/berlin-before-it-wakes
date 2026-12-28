@@ -17,7 +17,7 @@ const at = (order: number) => ({ chapter: karachi.chapters[order]!, order });
 ---
 
 <StoryPage city={karachi}>
-  <Empty {...at(0)} windows={karachi.windows} title={karachi.title} hint={karachi.hint} from="street" now />
+  <Empty {...at(0)} windows={karachi.windows} title={karachi.title} hint={karachi.hint} now />
   <TheCall {...at(1)} />
   <Market {...at(2)} />
   <Chai {...at(3)} />
@@ -28,7 +28,7 @@ const at = (order: number) => ({ chapter: karachi.chapters[order]!, order });
   <Sunrise {...at(8)} to="night" />
   <BurnsRoad {...at(9)} />
   <TheEarly {...at(10)} city={karachi} />
-  <Empty {...at(11)} windows={karachi.windows} from="street" lit={[6, 7, 8, 22]} againTo={karachi.chapters[0]!.id} />
+  <Empty {...at(11)} windows={karachi.windows} lit={[6, 7, 8, 22]} againTo={karachi.chapters[0]!.id} />
 </StoryPage>
 
 <script>

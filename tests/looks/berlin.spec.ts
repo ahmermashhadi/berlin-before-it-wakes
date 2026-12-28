@@ -20,10 +20,19 @@ for (const { name, width, height } of [
       });
     }
 
-    for (const path of ['/people/baker', '/about']) {
+    for (const [light, moment] of [['day', '2027-12-28T09:00:00Z'], ['night', '2027-12-28T22:00:00Z']] as const) {
+      test(`front page by ${light}`, async ({ page }) => {
+        await page.clock.setFixedTime(new Date(moment));
+        await page.goto('/', { waitUntil: 'networkidle' });
+        await page.waitForTimeout(1200);
+        await expect(page).toHaveScreenshot(`${name}-front-${light}.png`, { maxDiffPixelRatio: 0.001 });
+      });
+    }
+
+    for (const path of ['/berlin/people/baker', '/about']) {
       test(path, async ({ page }) => {
         await page.goto(path, { waitUntil: 'networkidle' });
-        await expect(page).toHaveScreenshot(`${name}${path.replaceAll('/', '-')}.png`, { maxDiffPixelRatio: 0.001 });
+        await expect(page).toHaveScreenshot(`${name}${path.replace('/berlin', '').replaceAll('/', '-')}.png`, { maxDiffPixelRatio: 0.001 });
       });
     }
   });

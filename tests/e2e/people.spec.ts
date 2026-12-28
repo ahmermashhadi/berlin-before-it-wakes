@@ -16,7 +16,7 @@ async function openBaker(page: Page) {
 
 test('a portrait opens the person and gets its own address', async ({ page }) => {
   await openBaker(page);
-  await expect(page).toHaveURL(/\/people\/baker$/);
+  await expect(page).toHaveURL(/\/berlin\/people\/baker$/);
   await expect(overlay(page).getByRole('heading', { name: 'The baker' })).toBeVisible();
   await expect(overlay(page).getByRole('heading', { name: 'The baker' })).toBeFocused();
   const box = (await overlay(page).locator('[data-portrait]').boundingBox())!;
@@ -41,12 +41,12 @@ test('Escape and the back link both close it', async ({ page }) => {
   await openBaker(page);
   await page.keyboard.press('Escape');
   await expect(overlay(page)).toBeHidden();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/berlin$/);
   await card(page, 'driver').click();
   await expect(overlay(page)).toHaveAttribute('data-state', 'open');
   await overlay(page).getByRole('link', { name: /Back to/ }).click();
   await expect(overlay(page)).toBeHidden();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/berlin$/);
 });
 
 test('can be turned around while it is still opening', async ({ page }) => {
@@ -66,7 +66,7 @@ test('can be turned around while it is still opening', async ({ page }) => {
   });
   expect(states).toEqual(['opening', 'closing', 'closed']);
   await expect(overlay(page)).toBeHidden();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/berlin$/);
 });
 
 test('two quick clicks open one person once', async ({ page }) => {
@@ -76,7 +76,7 @@ test('two quick clicks open one person once', async ({ page }) => {
   await expect(page.locator('[data-overlay] .person')).toHaveCount(1);
   await page.goBack();
   await expect(overlay(page)).toBeHidden();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/berlin$/);
 });
 
 test('choosing another person while one is closing ends on the last choice', async ({ page }) => {
@@ -85,7 +85,7 @@ test('choosing another person while one is closing ends on the last choice', asy
     history.back();
     setTimeout(() => document.querySelector<HTMLElement>('[data-person-link="florist"]')!.click(), 150);
   });
-  await expect(page).toHaveURL(/\/people\/florist$/);
+  await expect(page).toHaveURL(/\/berlin\/people\/florist$/);
   await expect(overlay(page)).toHaveAttribute('data-state', 'open');
   await expect(overlay(page).getByRole('heading', { level: 1 })).toHaveText('The florist');
 });
@@ -94,15 +94,15 @@ test('the next person replaces this one, and one Back leaves', async ({ page }) 
   await openBaker(page);
   await overlay(page).locator('[data-next]').click();
   await expect(overlay(page).getByRole('heading', { level: 1 })).toHaveText('The street sweeper');
-  await expect(page).toHaveURL(/\/people\/sweeper$/);
+  await expect(page).toHaveURL(/\/berlin\/people\/sweeper$/);
   await page.goBack();
   await expect(overlay(page)).toBeHidden();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/berlin$/);
 });
 
 test('falls back to the normal page when the content cannot load', async ({ page }) => {
   await openEarly(page);
-  await page.route('**/people/baker', (route) => (route.request().resourceType() === 'fetch' ? route.abort() : route.continue()));
+  await page.route('**/berlin/people/baker', (route) => (route.request().resourceType() === 'fetch' ? route.abort() : route.continue()));
   await card(page, 'baker').click();
   await expect(page.locator('main[data-person="baker"] h1')).toBeVisible();
   await page.goBack();
@@ -113,7 +113,7 @@ test('Cmd-click keeps the browser behavior', async ({ page, context }) => {
   await openEarly(page);
   const [tab] = await Promise.all([context.waitForEvent('page'), card(page, 'baker').click({ modifiers: ['ControlOrMeta'] })]);
   await tab.waitForLoadState();
-  expect(tab.url()).toMatch(/\/people\/baker$/);
+  expect(tab.url()).toMatch(/\/berlin\/people\/baker$/);
   await expect(overlay(page)).toBeHidden();
 });
 
@@ -163,6 +163,6 @@ test('an opened person looks the same as their own page', async ({ page }) => {
     );
   await openBaker(page);
   const opened = await layout('[data-overlay]');
-  await page.goto('/people/baker');
+  await page.goto('/berlin/people/baker');
   expect(opened).toEqual(await layout('main'));
 });

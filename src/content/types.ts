@@ -30,11 +30,14 @@ export type WindowBox = [left: number, top: number, width: number, height: numbe
 /** The minutes between which the page changes to day or night. */
 export type Turn = { from: number; to: number; into: 'day' | 'night' };
 
+/** In degrees, north and east. */
+export type Place = { latitude: number; longitude: number };
+
 export type City = {
   id: 'berlin' | 'karachi';
   name: string;
-  /** Added in front of the city's addresses. */
-  path: '' | '/karachi';
+  /** Address of the city's story, and the beginning of its people's. */
+  path: '/berlin' | '/karachi';
   title: string;
   description: string;
   /** Shown under the title. */
@@ -46,7 +49,8 @@ export type City = {
   turns: Turn[];
   windows: WindowBox[];
   credits: { heading: string; text: string; link: string };
-  timeZone?: string;
+  timeZone: string;
+  place: Place;
 };
 
 export const nextPerson = (people: Person[], slug: string): Person =>

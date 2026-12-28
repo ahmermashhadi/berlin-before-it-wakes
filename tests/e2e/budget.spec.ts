@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const path of ['/', '/karachi']) {
+for (const path of ['/', '/berlin', '/karachi']) {
   for (const { name, width, height, limit } of [
     { name: 'desktop', width: 1440, height: 900, limit: 1_500_000 },
     { name: 'phone', width: 390, height: 844, limit: 800_000 },

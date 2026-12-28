@@ -74,7 +74,7 @@ test('Berlin and Karachi are equally long', () => {
   expect(length(berlin)).toBe(length(karachi));
 });
 
-test('Berlin keeps its addresses', () => {
-  expect(berlin.path).toBe('');
+test('Berlin lives next to the other cities', () => {
+  expect(berlin.path).toBe('/berlin');
   expect(berlin.peopleChapter).toBe('0615');
 });

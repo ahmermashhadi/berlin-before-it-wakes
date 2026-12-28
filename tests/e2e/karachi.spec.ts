@@ -66,9 +66,9 @@ test('closing a person stays in the same city', async ({ page }) => {
   await page.getByRole('link', { name: 'Back to 01:00' }).click();
   await expect(page).toHaveURL(/\/karachi#0100$/);
   await expect(clock(page)).toHaveText('01:00');
-  await page.goto('/people/baker');
+  await page.goto('/berlin/people/baker');
   await page.getByRole('link', { name: 'Back to 06:15' }).click();
-  await expect(page).toHaveURL(/\/#0615$/);
+  await expect(page).toHaveURL(/\/berlin#0615$/);
 });
 
 for (const { name, width, height } of [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', width: 390, height: 844 }]) {

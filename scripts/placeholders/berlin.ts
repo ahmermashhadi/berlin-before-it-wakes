@@ -2,7 +2,7 @@ import { bread } from '../../src/content/berlin/chapters.ts';
 import { FLYERS } from '../../src/chapters/the-field/flyers.ts';
 import { people } from '../../src/content/berlin/people.ts';
 import { windows } from '../../src/content/berlin/windows.ts';
-import { add, glow, H, random, tag, vertical, W } from './draw.ts';
+import { add, asOpened, glow, H, random, tag, vertical, W } from './draw.ts';
 
 // 04:00 empty street
 {
@@ -55,6 +55,8 @@ import { add, glow, H, random, tag, vertical, W } from './draw.ts';
   const sunny = (drawing: string) => Object.entries(inTheSun).reduce((all, [night, day]) => all.replaceAll(`"${night}"`, `"${day}"`), drawing);
   const unlit = sunny(street.replace(/<circle [^>]*url\(#l\)"\/>/g, '').replace(/<ellipse [^>]*\/>/g, ''))
     .replace(vertical('s', [[0, '#0a1020'], [1, '#04060d']]), vertical('s', [[0, '#a98270'], [1, '#7f5f55']]));
+  add('front/berlin-night', W, H, asOpened([sky, far, houses, street]));
+  add('front/berlin-day', W, H, `<defs>${vertical('d', [[0, '#7fb0d8'], [0.6, '#cfe0ea'], [1, '#e8e6de']])}</defs>${asOpened([`<rect width="${W}" height="${H}" fill="url(#d)"/>`, sunny(far).replaceAll('#c99a86', '#a9bccb'), sunny(houses), unlit])}`);
   add('lamps-on/day', W, H, `<defs>${vertical('d', [[0, '#8fa9c8'], [0.45, '#f1d3b0'], [0.8, '#f3a878']])}${glow('sun', '#fff0cc')}</defs><rect width="${W}" height="${H}" fill="url(#d)"/><circle cx="1500" cy="420" r="620" fill="url(#sun)"/>${sunny(far)}${sunny(houses)}${unlit}${tag(W, H, 'LAMPS ON')}`);
 }
 

@@ -17,3 +17,6 @@ export const glow = (id: string, color: string) =>
 
 export const W = 2400;
 export const H = 1350;
+
+/** The layers of a street as a story shows them first: the nearer, the lower. See src/lib/parallax.ts. */
+export const asOpened = (layers: string[]) => layers.map((layer, i) => `<g transform="translate(0 ${[0, 0.3, 0.6, 1][i]! * (6 / 116) * H})">${layer}</g>`).join('');

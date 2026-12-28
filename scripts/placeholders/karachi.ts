@@ -1,6 +1,6 @@
 import { people } from '../../src/content/karachi/people.ts';
 import { windows } from '../../src/content/karachi/windows.ts';
-import { add as draw, glow, H, random, tag, vertical, W } from './draw.ts';
+import { add as draw, asOpened, glow, H, random, tag, vertical, W } from './draw.ts';
 
 const add = (file: string, width: number, height: number, body: string, quality?: number) => draw(`karachi/${file}`, width, height, body, quality);
 const pc = (value: number, of: number) => (value / 100) * of;
@@ -24,7 +24,8 @@ const laundry = (x: number, y: number, w: number, colors: string[]) =>
 // 04:45 before
 {
   const r = random(45);
-  add('before/sky', W, H, `<defs>${vertical('g', [[0, '#03100f'], [0.55, '#0b2c31'], [1, '#1c4c4b']])}${glow('m', '#cfe3d4')}</defs><rect width="${W}" height="${H}" fill="url(#g)"/>${many(70, () => `<circle cx="${r() * W}" cy="${r() * H * 0.45}" r="${0.6 + r() * 1.5}" fill="#e6f0dc" opacity="${0.15 + r() * 0.5}"/>`)}<circle cx="1610" cy="230" r="150" fill="url(#m)" opacity=".3"/><path d="M1630 180 a54 54 0 1 0 34 92 a44 44 0 1 1 -34 -92z" fill="#efe6c8"/>`);
+  const sky = `<defs>${vertical('g', [[0, '#03100f'], [0.55, '#0b2c31'], [1, '#1c4c4b']])}${glow('m', '#cfe3d4')}</defs><rect width="${W}" height="${H}" fill="url(#g)"/>${many(70, () => `<circle cx="${r() * W}" cy="${r() * H * 0.45}" r="${0.6 + r() * 1.5}" fill="#e6f0dc" opacity="${0.15 + r() * 0.5}"/>`)}<circle cx="1610" cy="230" r="150" fill="url(#m)" opacity=".3"/><path d="M1630 180 a54 54 0 1 0 34 92 a44 44 0 1 1 -34 -92z" fill="#efe6c8"/>`;
+  add('before/sky', W, H, sky);
 
   let far = '';
   for (let x = -20; x < W; ) {
@@ -54,9 +55,21 @@ const laundry = (x: number, y: number, w: number, colors: string[]) =>
 
   const shutter = (x: number, w: number, c: string) => rect(x, 1080, w, 190, c) + many(9, (i) => rect(x, 1090 + i * 20, w, 3, '#04100f', 'opacity=".6"')) + rect(x - 8, 1040, w + 16, 42, '#0f3033');
   const wires = many(7, (i) => `<path d="M-20 ${560 + i * 22} Q600 ${700 + i * 30} 1180 ${520 + i * 12} T2420 ${600 + i * 26}" stroke="#020a0b" stroke-width="${3 + (i % 3)}" fill="none"/>`);
-  add('before/street', W, H, `<defs>${glow('l', '#f5ab45')}${vertical('s', [[0, '#061416'], [1, '#020708']])}</defs>${shutter(60, 340, '#0d2d30')}${shutter(1500, 330, '#0b282b')}${shutter(1890, 420, '#0d2d30')}<rect y="1250" width="${W}" height="100" fill="url(#s)"/>${wires}<rect x="1172" y="440" width="18" height="840" fill="#020a0b"/><rect x="1110" y="500" width="140" height="10" fill="#020a0b"/><path d="M1180 590 h-190" stroke="#020a0b" stroke-width="10"/><circle cx="985" cy="640" r="400" fill="url(#l)" opacity=".85"/><path d="M950 590 h70 l16 34 h-102z" fill="#ffe0a6"/><ellipse cx="985" cy="1290" rx="430" ry="42" fill="#f5ab45" opacity=".2"/>
+  const street = `<defs>${glow('l', '#f5ab45')}${vertical('s', [[0, '#061416'], [1, '#020708']])}</defs>${shutter(60, 340, '#0d2d30')}${shutter(1500, 330, '#0b282b')}${shutter(1890, 420, '#0d2d30')}<rect y="1250" width="${W}" height="100" fill="url(#s)"/>${wires}<rect x="1172" y="440" width="18" height="840" fill="#020a0b"/><rect x="1110" y="500" width="140" height="10" fill="#020a0b"/><path d="M1180 590 h-190" stroke="#020a0b" stroke-width="10"/><circle cx="985" cy="640" r="400" fill="url(#l)" opacity=".85"/><path d="M950 590 h70 l16 34 h-102z" fill="#ffe0a6"/><ellipse cx="985" cy="1290" rx="430" ry="42" fill="#f5ab45" opacity=".2"/>
   <g transform="translate(560 1050)"><path d="M0 196 V60 Q0 0 60 0 H250 Q290 0 306 60 L346 130 Q372 150 372 196z" fill="#0f4a40"/><path d="M84 150 V44 H196 V196 H150 Q150 150 84 150z M214 44 H262 L296 120 H214z" fill="#041214"/><path d="M0 44 Q0 -8 60 -8 H250 Q296 -8 306 44z" fill="#d9a53a"/><rect y="150" width="84" height="12" fill="#b2473a"/><rect x="214" y="138" width="132" height="8" fill="#d9a53a"/>${many(6, (i) => `<circle cx="${18 + i * 50}" cy="36" r="9" fill="${i % 2 ? '#b2473a' : '#f3ead2'}"/>`)}<circle cx="60" cy="202" r="34" fill="#010505"/><circle cx="330" cy="206" r="30" fill="#010505"/><circle cx="352" cy="146" r="11" fill="#ffe6b0"/></g>
-  <path d="M1650 1268 q10 -44 60 -40 q50 -30 70 6 q26 4 22 34z" fill="#1b2a26"/>${tag(W, H, 'STREET')}`);
+  <path d="M1650 1268 q10 -44 60 -40 q50 -30 70 6 q26 4 22 34z" fill="#1b2a26"/>${tag(W, H, 'STREET')}`;
+  add('before/street', W, H, street);
+
+  // The same street for the front page, at night and at noon
+  draw('front/karachi-night', W, H, asOpened([sky, far, houses, street]));
+  const inTheSun: Record<string, string> = {
+    '#123b3f': '#cdb893', '#0a2427': '#d9b98a', '#0c2a2d': '#e3cba2', '#08201f': '#c9a077', '#0b2629': '#dcc09a', '#143a3d': '#b08d63', '#0f3134': '#8fa3a0', '#123539': '#a89a80',
+    '#1a4548': '#a3825a', '#123639': '#8c6f4c', '#173f42': '#a98a62', '#041214': '#4b4038', '#24504f': '#d5d2c4', '#1d4b4c': '#3f8f95', '#3a3a35': '#efe6d0', '#4a3530': '#c2503c', '#0b1f22': '#6b5a44',
+    '#0d2d30': '#5f8f8a', '#0b282b': '#b5713f', '#0f3033': '#8a6a48', '#04100f': '#5a4a38', '#061416': '#b9a07a', '#020708': '#a18862', '#020a0b': '#4a4036', '#0f4a40': '#1f8a72', '#1b2a26': '#7a6448', '#ffe0a6': '#e9dfca',
+  };
+  const sunny = (drawing: string) => Object.entries(inTheSun).reduce((all, [night, day]) => all.replaceAll(night, day), drawing);
+  const unlit = sunny(street).replace(/<circle [^>]*url\(#l\)"[^>]*\/>/g, '').replace(/<ellipse cx="985" [^>]*\/>/g, '');
+  draw('front/karachi-day', W, H, `<defs>${vertical('d', [[0, '#8fc0cf'], [0.6, '#e6dcc0'], [1, '#f1dfb8']])}</defs>${asOpened([`<rect width="${W}" height="${H}" fill="url(#d)"/>`, sunny(far), sunny(houses), unlit])}`);
 }
 
 // 05:08 the call: one picture of dark roofs, and six rings of light over it

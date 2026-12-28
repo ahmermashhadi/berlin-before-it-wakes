@@ -11,14 +11,8 @@ export function minuteNow(date: Date, timeZone: string, first: number): number {
   return minute < first ? minute + 24 * 60 : minute;
 }
 
-/** Tells the time in the city under the opening title, and lets the reader start there. */
-export function startNow(story: Story, { name, chapters, timeZone }: City) {
-  const line = document.querySelector<HTMLElement>('[data-now]');
-  if (!line || !timeZone) return;
-  const text = line.querySelector<HTMLElement>('[data-now-text]')!;
-  const minute = () => minuteNow(new Date(), timeZone, chapters[0]!.startMinute);
-  const tell = () => (text.textContent = `It is ${formatMinute(minute())} in ${name}.`);
-
+/** Runs now, and whenever a new minute begins. */
+export function everyMinute(tell: () => void) {
   function wait() {
     setTimeout(() => {
       tell();
@@ -29,6 +23,17 @@ export function startNow(story: Story, { name, chapters, timeZone }: City) {
   wait();
   // Browsers let the timers of hidden pages sleep.
   document.addEventListener('visibilitychange', () => document.hidden || tell());
+}
+
+/** Tells the time in the city under the opening title, and lets the reader start there. */
+export function startNow(story: Story, { name, chapters, timeZone }: City) {
+  const line = document.querySelector<HTMLElement>('[data-now]');
+  if (!line) return;
+  const text = line.querySelector<HTMLElement>('[data-now-text]')!;
+  const minute = () => minuteNow(new Date(), timeZone, chapters[0]!.startMinute);
+  const tell = () => (text.textContent = `It is ${formatMinute(minute())} in ${name}.`);
+
+  everyMinute(tell);
   line.hidden = false;
 
   line.querySelector('button')!.addEventListener('click', (event) => {

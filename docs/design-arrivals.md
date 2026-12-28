@@ -1,6 +1,6 @@
-# The page between the cities: proposal
+# The page between the cities
 
-**Status:** proposal, 2026-12-27. Nothing is built, and the user has not chosen an approach.
+**Status:** approach A at `/` was chosen by the user on 2026-12-28 and built on branch `build/front-door`.
 
 ## Intent
 
@@ -29,7 +29,14 @@ Today the cities are joined by plain links. The reader should feel that the same
 - Only transform and opacity move. With reduced motion the chosen picture fades in instead of opening
 - Without JavaScript the bands are links with the city's name and no time
 
-## Open: which address
+## Built differently
+
+- The menus lead to the front page too, not only the footers. Eight cities would not fit in a menu
+- Berlin's title now stands on its street. It stood on black before, which would have hidden the street that had just opened
+- The keyboard goes to a story at once, as everywhere on the site
+- From the fourth city on, a phone needs bands that scroll. That is not built yet
+
+## Which address
 
 | Address | Effect |
 |---|---|

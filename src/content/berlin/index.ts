@@ -6,7 +6,7 @@ import { windows } from './windows.ts';
 export const berlin: City = {
   id: 'berlin',
   name: 'Berlin',
-  path: '',
+  path: '/berlin',
   title: 'Berlin, lamp to lamp',
   description: 'A scroll story of one day in Berlin, and the four people who wake it.',
   hint: 'Scroll to let the morning in.',
@@ -27,4 +27,6 @@ export const berlin: City = {
     text: 'A story told from 04:00 to 22:00.',
     link: 'About this story',
   },
+  timeZone: 'Europe/Berlin',
+  place: { latitude: 52.52, longitude: 13.4 },
 };

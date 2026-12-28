@@ -32,7 +32,7 @@ test('frames load one chapter ahead, not at the start', async ({ page }) => {
 });
 
 test('scrolling moves the hands forward and back', async ({ page }) => {
-  await openStory(page, '/#0530');
+  await openStory(page, '/berlin#0530');
   await expect(page.locator('[data-frames]')).toHaveAttribute('data-loaded', '120', { timeout: 8000 });
   await scrollToPosition(page, 9);
   const first = await sample(page);
@@ -64,7 +64,7 @@ test('missing frames never leave the canvas blank', async ({ page }) => {
     const number = Number(route.request().url().match(/(\d+)\.webp/)![1]);
     return number % 2 ? route.abort() : route.continue();
   });
-  await openStory(page, '/#0530');
+  await openStory(page, '/berlin#0530');
   await page.waitForLoadState('networkidle');
   for (const position of [8.5, 9.01, 9.02, 9.03, 10.4]) {
     await scrollToPosition(page, position);
@@ -78,7 +78,7 @@ test.describe('on a phone', () => {
 
   test('only the small set is requested', async ({ page }) => {
     const frames = watchFrames(page);
-    await openStory(page, '/#0530');
+    await openStory(page, '/berlin#0530');
     await expect.poll(() => frames.size, { timeout: 8000 }).toBe(60);
     expect([...frames].every((url) => url.includes('/phone/'))).toBe(true);
   });
@@ -89,7 +89,7 @@ test.describe('with reduced motion', () => {
 
   test('three still pictures replace the frames', async ({ page }) => {
     const frames = watchFrames(page);
-    await openStory(page, '/#0530');
+    await openStory(page, '/berlin#0530');
     await page.waitForLoadState('networkidle');
     expect(frames.size).toBe(3);
     const shown = () => page.locator('[data-still]').evaluateAll((stills) => stills.map((still) => Number(getComputedStyle(still).opacity)));

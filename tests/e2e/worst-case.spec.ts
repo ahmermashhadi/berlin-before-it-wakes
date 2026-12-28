@@ -4,7 +4,7 @@ import { openStory, scrollToPosition } from './helpers.ts';
 test.use({ viewport: { width: 320, height: 640 } });
 
 test('long German words stay inside a person page on a small phone', async ({ page }) => {
-  await page.goto('/people/florist');
+  await page.goto('/berlin/people/florist');
   await page.evaluate(() => {
     document.querySelector('h1')!.textContent = 'Blumengroßmarktsverkäuferin';
     document.querySelector('.person-text')!.textContent = 'Donaudampfschifffahrtsgesellschaftskapitän';
