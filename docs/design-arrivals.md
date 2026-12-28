@@ -42,3 +42,21 @@ Today the cities are joined by plain links. The reader should feel that the same
 |---|---|
 | **The page at `/`, Berlin at `/berlin` (recommended)** | The page becomes the front door. Old links such as `/#0530` and `/people/baker` need to lead on to Berlin's new address |
 | The page at `/cities` | Nothing moves, but Berlin stays the front door and few readers find the page |
+
+## Seven cities
+
+**Status:** proposed on 2026-12-28 together with [Paris](design-paris.md) and [Mexico City](design-mexico-city.md). Waits for approval.
+
+From west to east: Mexico City, Paris, Berlin, Prague, Istanbul, Karachi, Tokyo.
+
+| Screen | Today, five cities | With seven, unchanged | Proposal |
+|---|---|---|---|
+| 1280 px wide | Names 50 px | "Mexico City" pushes all names down to 27 px | The name breaks into two lines, and all names are 37 px |
+| 390x844 | Bands 169 px high | 121 px | Unchanged, still fits one screen |
+| 360x640 | Bands 128 px high | 91 px, and the heading presses on the first name | A band is never lower than 104 px. The page is 728 px high and scrolls a little |
+
+- The times of all bands stay on one line, also next to a name of two lines
+- Opening a city has to work from a page that is scrolled: the band grows from where it is on the screen
+- The pictures of five cities are 0.4 MB together, day and night. Seven are about 0.6 MB, and the limit for a phone is 0.8 MB with everything else. If it gets close, a phone first loads only the picture of the current light
+- Title and heading: "Seven cities, right now"; "The same minute, everywhere." stays
+- An eighth city needs a new layout for laptops. That is decided then, not now

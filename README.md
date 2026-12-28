@@ -130,7 +130,7 @@ Not checked yet: Safari, Firefox and a real phone.
 - Let someone who reads Japanese check the signs in Tokyo, and someone who lives in each city read the words
 - Have the two new cities reviewed independently, as the others were
 - Before filming the lamplighter in Prague, ask the city for the dates: in 2026 the rounds moved from Advent to January
-- Next cities, in this order: Paris, Mexico City, Reykjavík
+- Paris and Mexico City: read and approve [their](docs/design-paris.md) [designs](docs/design-mexico-city.md) and the front page for seven cities. After them Reykjavík
 - Try the site on a real phone, and in Safari and Firefox
 - Shoot the footage and replace the placeholders, starting with one chapter
 
